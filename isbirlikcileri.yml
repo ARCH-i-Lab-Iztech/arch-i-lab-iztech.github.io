@@ -1,0 +1,26 @@
+# İş birlikçiler (eş danışman hocalar). Her kişi "- ad:" ile başlayan bir bloktur.
+# "#" ile başlayan satırlar açıklamadır. Kullanmadığınız satırları silebilirsiniz.
+# Sıra, sayfadaki sıradır. Yeni kişi eklemek için bir bloğu kopyalayıp altına yapıştırın.
+#
+# Örnek blok:
+# - ad: "Prof. Dr. Ad Soyad"
+#   unvan_tr: "Profesör"
+#   unvan_en: "Professor"
+#   kurum_tr: "Üniversite, Fakülte"
+#   kurum_en: "University, Faculty"
+#   rol_tr: "Eş danışman"
+#   rol_en: "Co-advisor"
+#   alan_tr: "Araştırma alanları, tek satır"
+#   alan_en: "Research areas, single line"
+#   web: "https://..."
+#   scholar: "https://scholar.google.com/..."
+#   researchgate: "https://www.researchgate.net/..."
+#   foto: /assets/img/isbirlikcileri/ad-soyad.jpg
+
+- ad: "[CO-ADVISOR]"
+  rol_tr: "Eş danışman"
+  rol_en: "Co-advisor"
+
+- ad: "[CO-ADVISOR]"
+  rol_tr: "Eş danışman"
+  rol_en: "Co-advisor"

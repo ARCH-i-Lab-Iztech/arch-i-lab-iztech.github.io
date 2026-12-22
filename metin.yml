@@ -1,0 +1,57 @@
+# Sitedeki sabit arayüz yazıları (menü, düğmeler vb.)
+nav_hakkinda:   { tr: "Hakkında",   en: "About" }
+nav_arastirma:  { tr: "Araştırma",  en: "Research" }
+nav_uyeler:     { tr: "Üyeler",     en: "Members" }
+nav_isbirlikcileri: { tr: "İş birlikçileri", en: "Collaborators" }
+nav_calismalar: { tr: "Çalışmalar", en: "Work" }
+nav_haberler:   { tr: "Haberler",   en: "News" }
+ana_menu:       { tr: "Ana menü",   en: "Main menu" }
+dil:            { tr: "Dil",        en: "Language" }
+
+hakkinda:       { tr: "Hakkında",   en: "About" }
+arastirma_odagi: { tr: "Araştırma odağı", en: "Research focus" }
+vizyon:         { tr: "Vizyon",     en: "Vision" }
+calismalar:     { tr: "Çalışmalar", en: "Work" }
+son_calismalar: { tr: "Son yayınlanan çalışmalar", en: "Recently published work" }
+tum_calismalar: { tr: "Tüm çalışmalar →", en: "All work →" }
+calismalari_gor: { tr: "Çalışmaları gör", en: "See our work" }
+lab_uyeleri:    { tr: "Lab üyeleri", en: "Lab members" }
+ekibimiz:       { tr: "Ekibimiz",   en: "Our team" }
+duyurular_haberler: { tr: "Duyurular ve haberler", en: "News and announcements" }
+labdan_haberler: { tr: "Lab'dan haberler", en: "News from the lab" }
+tum_haberler:   { tr: "Tüm haberler →", en: "All news →" }
+devamini_oku:   { tr: "Devamını oku →", en: "Read more →" }
+one_cikan:      { tr: "Öne çıkan", en: "Featured" }
+sayfayi_gor:    { tr: "Sayfayı gör →", en: "View page →" }
+tum_uyeler:     { tr: "← Tüm üyeler", en: "← All members" }
+tum_haberlere_don: { tr: "← Tüm haberler", en: "← All news" }
+tumu:           { tr: "Tümü", en: "All" }
+ture_gore_suz:  { tr: "Türe göre süz", en: "Filter by type" }
+kategoriye_gore_suz: { tr: "Kategoriye göre süz", en: "Filter by category" }
+adres:          { tr: "Adres", en: "Address" }
+iletisim:       { tr: "İletişim", en: "Contact" }
+ilgili_uyeler:  { tr: "İlgili üyeler", en: "Members involved" }
+henuz_calisma_yok: { tr: "Henüz yayınlanmış çalışma yok.", en: "No published work yet." }
+henuz_haber_yok: { tr: "Henüz haber yok.", en: "No news yet." }
+henuz_uye_yok:  { tr: "Bu grupta henüz üye yok.", en: "No members in this group yet." }
+bu_turde_yok:   { tr: "Bu türde çalışma yok.", en: "Nothing of this type yet." }
+bu_kategoride_yok: { tr: "Bu kategoride haber yok.", en: "No news in this category yet." }
+konu:           { tr: "Konu", en: "Topic" }
+acilim_not:     { tr: "okunuşu Arkay · harflerin üzerine gelin ya da dokunun", en: "pronounced “Arkay” · hover over or tap a letter" }
+acilim_etiket:  { tr: "ARCH~i açılımı", en: "What ARCH~i stands for" }
+yontem:         { tr: "Yöntem", en: "Method" }
+suzgeci_temizle: { tr: "Süzgeci temizle", en: "Clear filter" }
+gosterilen:     { tr: "Gösterilen", en: "Showing" }
+konu_ile_yok:   { tr: "Bu konuda henüz çalışma yok.", en: "No work on this topic yet." }
+sahne_baslik:   { tr: "Beş yapı öğesi, dört yöntem", en: "Five building elements, four methods" }
+eleman_etiket:  { tr: "Yapı öğesi", en: "Building element" }
+sahne_aciklama: { tr: "Sahne temsilidir: üretilen yerleşimler, güneş değerleri ve tahminler tarayıcıda basit kurallarla hesaplanır. Lab'ın yöntemlerini göstermek içindir, gerçek bir analiz değildir.", en: "The scene is illustrative: generated layouts, solar values and predictions are computed in your browser with simple rules. It shows the lab's methods; it is not a real analysis." }
+yeniden_uret:   { tr: "Yeniden üret", en: "Regenerate" }
+arastirma_konulari: { tr: "Araştırma konuları", en: "Research topics" }
+onay_notu:      { tr: "Bu sayfada yalnızca Lab Head tarafından onaylanmış çalışmalar yer alır.", en: "Only work approved by the Lab Head appears on this page." }
+sayfa_bulunamadi: { tr: "Aradığınız sayfa bulunamadı.", en: "We couldn't find that page." }
+ana_sayfaya_don: { tr: "Ana sayfaya dön", en: "Back to the home page" }
+isbirlikcileri_ust: { tr: "İş birlikçileri", en: "Collaborators" }
+isbirlikcileri_baslik: { tr: "Birlikte çalıştığımız hocalar", en: "Faculty we work with" }
+isbirlikcileri_giris: { tr: "Tez ve projelerimize eş danışman olarak katkı veren hocalarımız.", en: "Faculty who contribute to our theses and projects as co-advisors." }
+henuz_isbirlikci_yok: { tr: "Henüz iş birlikçi eklenmedi.", en: "No collaborators added yet." }

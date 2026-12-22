@@ -1,0 +1,44 @@
+---
+layout: default
+permalink: /isbirlikcileri/
+baslik_sekme: İş birlikçileri
+---
+<section class="kap sayfa-bas yigin-dar">
+  <p class="ust-etiket">{% include t.html k="isbirlikcileri_ust" %}</p>
+  <h1 class="dev">{% include t.html k="isbirlikcileri_baslik" %}</h1>
+  <p class="giris-acik">{% include t.html k="isbirlikcileri_giris" %}</p>
+</section>
+
+<section class="kap bolum-grup yigin">
+  {%- if site.data.isbirlikcileri.size > 0 %}
+  <div class="kart-izgara uc">
+    {%- for c in site.data.isbirlikcileri %}
+    {%- assign isim = c.ad | remove: "Prof. " | remove: "Doç. " | remove: "Dr. " | remove: "Öğr. Üyesi " | split: " " -%}
+    <article class="uye-kart">
+      <div class="uye-ust">
+        {%- if c.foto %}
+        <img class="foto foto-orta" src="{{ c.foto | relative_url }}" alt="{{ c.ad }}" loading="lazy" width="72" height="72">
+        {%- else %}
+        <div class="foto foto-orta bas-harf" aria-hidden="true">{% if c.ad contains "[" %}?{% else %}{{ isim.first | slice: 0 }}{% if isim.size > 1 %}{{ isim.last | slice: 0 }}{% endif %}{% endif %}</div>
+        {%- endif %}
+        <div class="uye-ad">
+          <h3>{% if c.web %}<a href="{{ c.web }}">{{ c.ad }}</a>{% else %}{{ c.ad }}{% endif %}</h3>
+          {%- if c.unvan_tr %}<span class="soluk">{% include iki.html tr=c.unvan_tr en=c.unvan_en %}</span>{% endif %}
+        </div>
+      </div>
+      {%- if c.kurum_tr %}<p class="uye-alan">{% include iki.html tr=c.kurum_tr en=c.kurum_en %}</p>{% endif %}
+      {%- if c.rol_tr %}<p class="uye-alan">{% include iki.html tr=c.rol_tr en=c.rol_en %}</p>{% endif %}
+      {%- if c.alan_tr %}<p class="uye-alan">{% include iki.html tr=c.alan_tr en=c.alan_en %}</p>{% endif %}
+      <div class="uye-alt">
+        {%- if c.web %}<a href="{{ c.web }}" class="guclu">Web</a>{% endif %}
+        {%- if c.scholar %}<a href="{{ c.scholar }}" class="ikincil">Google Scholar</a>{% endif %}
+        {%- if c.researchgate %}<a href="{{ c.researchgate }}" class="ikincil">ResearchGate</a>{% endif %}
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+  {%- else %}
+  <p class="bos">{% include t.html k="henuz_isbirlikci_yok" %}</p>
+  {%- endif %}
+</section>
+<div class="bosluk-son"></div>
