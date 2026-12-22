@@ -12,5 +12,5 @@ alan_en: "Computational design and building performance"
 ozet_tr: "Hesaplamalı tasarım ve yapı performansı alanında doktora araştırmacısı; gün ışığı, görsel konfor, enerji etkin tasarım, kinetik sistemler ve makine öğrenimi üzerine çalışmaktadır."
 ozet_en: "Doctoral researcher in computational design and building performance, working on daylight, visual comfort, energy-efficient design, kinetic systems and machine learning."
 eposta: "pelinavci@iyte.edu.tr"
-# foto: /assets/img/uyeler/pelin-avci.jpg
+foto: /assets/img/uyeler/pelin-avci.jpg
 ---
