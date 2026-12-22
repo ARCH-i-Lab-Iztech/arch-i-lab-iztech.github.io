@@ -1,6 +1,6 @@
 ---
 ad: "[MEMBER]"
-kademe: uye
+kademe: yuksek-lisans
 sira: 101
 # BU SAYFA YER TUTUCUDUR. Aşağıdaki satırları doldurun; "#" kaldırınca satır etkinleşir.
 # ad: "Ad Soyad"                       # yukarıdaki ad satırını değiştirin

@@ -1,5 +1,5 @@
 # Üye dosyalarındaki "kademe:" alanının alabileceği değerler ve görünen adları.
-# Üyeler sayfası bu sırayla gruplanır.
+# Üyeler sayfası bu sırayla gruplanır. Boş gruplar sayfada görünmez.
 - id: lab-basi
   tr: "Lab Head"
   en: "Lab Head"
@@ -10,16 +10,12 @@
   en: "PhD researcher"
   grup_tr: "Doktora araştırmacıları"
   grup_en: "PhD researchers"
+# Not: id "yuksek-lisans" olarak kaldı (üye dosyalarındaki kademe: değeri bu), görünen ad değişti.
 - id: yuksek-lisans
-  tr: "Yüksek lisans araştırmacısı"
-  en: "Master's researcher"
-  grup_tr: "Yüksek lisans araştırmacıları"
-  grup_en: "Master's researchers"
-- id: uye
-  tr: "Lab üyesi"
-  en: "Lab member"
-  grup_tr: "Lab üyeleri"
-  grup_en: "Lab members"
+  tr: "Lisansüstü araştırmacı"
+  en: "Graduate researcher"
+  grup_tr: "Lisansüstü araştırmacılar"
+  grup_en: "Graduate researchers"
 - id: mezun
   tr: "Mezun"
   en: "Alumnus"
