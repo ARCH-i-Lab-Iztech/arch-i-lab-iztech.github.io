@@ -5,8 +5,8 @@
 
 title: "ARCH~i Lab"
 description: "Architectural Intelligence for Adaptive Built Environments – İYTE Mimarlık Fakültesi"
-url: "https://arch-i-lab.github.io"
-baseurl: ""
+url: "https://arch-i-lab-iztech.github.io"
+baseurl: "/archilab"
 lang: tr
 
 # --- İletişim (alt bilgide görünür) ----------------------------------
