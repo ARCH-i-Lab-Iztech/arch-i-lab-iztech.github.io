@@ -35,7 +35,7 @@
 (function () {
   var e = document.getElementById('ziyaret-sayisi');
   if (!e) return;
-  fetch('https://archilab.goatcounter.com/counter/TOTAL.json')
+  fetch('https://archilab.goatcounter.com/counter/TOTAL.json?start=2026-01-01')
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) { if (d && d.count) e.textContent = d.count; })
     .catch(function () {});
