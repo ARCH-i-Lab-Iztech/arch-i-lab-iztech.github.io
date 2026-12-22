@@ -1,5 +1,5 @@
 ---
-ad: "[CONTRIBUTER]"
+ad: "[COLLABORATORS]"
 #kademe:
 sira: 102
 # BU SAYFA YER TUTUCUDUR. Aşağıdaki satırları doldurun; "#" kaldırınca satır etkinleşir.
