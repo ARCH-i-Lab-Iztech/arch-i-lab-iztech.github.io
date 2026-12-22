@@ -1,0 +1,21 @@
+# Haber dosyalarındaki "kategori:" alanının alabileceği değerler.
+- id: duyuru
+  tr: "Duyuru"
+  en: "Announcement"
+  cogul_tr: "Duyurular"
+  cogul_en: "Announcements"
+- id: yayin
+  tr: "Yayın"
+  en: "Publication"
+  cogul_tr: "Yayınlar"
+  cogul_en: "Publications"
+- id: basari
+  tr: "Başarı"
+  en: "Achievement"
+  cogul_tr: "Başarılar"
+  cogul_en: "Achievements"
+- id: etkinlik
+  tr: "Etkinlik"
+  en: "Event"
+  cogul_tr: "Etkinlikler"
+  cogul_en: "Events"

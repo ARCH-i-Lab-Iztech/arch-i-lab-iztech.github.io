@@ -1,0 +1,1 @@
+{%- assign _tr = include.tr -%}{%- assign _en = include.en | default: include.tr -%}{%- if _tr == _en -%}{{ _tr }}{%- else -%}<span class="l-tr">{{ _tr }}</span><span class="l-en" lang="en">{{ _en }}</span>{%- endif -%}

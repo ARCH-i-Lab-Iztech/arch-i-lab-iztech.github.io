@@ -1,0 +1,54 @@
+---
+layout: default
+permalink: /uyeler/
+baslik_sekme: Üyeler
+---
+{%- assign lab = site.data.lab -%}
+<section class="kap sayfa-bas yigin-dar">
+  <p class="ust-etiket">{% include t.html k="lab_uyeleri" %}</p>
+  <h1 class="dev">{% include t.html k="ekibimiz" %}</h1>
+  <p class="giris-acik">{% include iki.html tr=lab.uyeler_giris.tr en=lab.uyeler_giris.en %}</p>
+</section>
+
+{%- assign tum = site.uyeler | sort: "sira" -%}
+
+{%- assign baslar = tum | where: "kademe", "lab-basi" -%}
+{%- for u in baslar %}
+{%- assign isim = u.ad | remove: "Prof. " | remove: "Doç. " | remove: "Dr. " | remove: "Öğr. Üyesi " | split: " " -%}
+<section class="kap bolum-ust">
+  <article class="bas-kart">
+    {%- if u.foto %}
+    <img class="foto foto-buyuk" src="{{ u.foto | relative_url }}" alt="{{ u.ad }}" width="152" height="152">
+    {%- else %}
+    <div class="foto foto-buyuk bas-harf koyu-harf" aria-hidden="true">{{ isim.first | slice: 0 }}{% if isim.size > 1 %}{{ isim.last | slice: 0 }}{% endif %}</div>
+    {%- endif %}
+    <div class="bas-metin">
+      <p class="ust-etiket vurgu-koyu">Lab Head</p>
+      <h2 class="bas-ad"><a class="koyu-link-beyaz" href="{{ u.url | relative_url }}">{{ u.ad }}</a></h2>
+      {%- if u.unvan_tr %}<p class="acik">{% include iki.html tr=u.unvan_tr en=u.unvan_en %}</p>{% endif %}
+      {%- if u.ozet_tr %}<p class="soluk-koyu okuma">{% include iki.html tr=u.ozet_tr en=u.ozet_en %}</p>{% endif %}
+      <div class="satir-baglanti">
+        <a class="koyu-vurgu-link" href="{{ u.url | relative_url }}">{% include t.html k="sayfayi_gor" %}</a>
+        {%- if u.github %}<a class="koyu-link" href="https://github.com/{{ u.github }}">GitHub: {{ u.github }}</a>{% endif %}
+      </div>
+    </div>
+  </article>
+</section>
+{%- endfor %}
+
+{%- for kd in site.data.kademeler %}
+{%- if kd.id == "lab-basi" %}{% continue %}{% endif %}
+{%- assign grup = tum | where: "kademe", kd.id -%}
+{%- if grup.size == 0 %}{% continue %}{% endif %}
+<section class="kap bolum-grup yigin">
+  <h2 class="grup-baslik">{% include iki.html tr=kd.grup_tr en=kd.grup_en %}</h2>
+  {%- if grup.size > 0 %}
+  <div class="kart-izgara uc">
+    {%- for u in grup %}{% include uye-kart.html u=u %}{% endfor %}
+  </div>
+  {%- else %}
+  <p class="bos">{% include t.html k="henuz_uye_yok" %}</p>
+  {%- endif %}
+</section>
+{%- endfor %}
+<div class="bosluk-son"></div>

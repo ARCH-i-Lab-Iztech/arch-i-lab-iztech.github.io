@@ -1,0 +1,53 @@
+---
+layout: default
+permalink: /haberler/
+baslik_sekme: Haberler
+---
+{%- assign lab = site.data.lab -%}
+{%- assign haberler = site.haberler | sort: "date" | reverse -%}
+{%- assign onde = haberler | where: "one_cikan", true | first -%}
+<section class="kap sayfa-bas yigin-dar">
+  <p class="ust-etiket">{% include t.html k="duyurular_haberler" %}</p>
+  <h1 class="dev">{% include t.html k="labdan_haberler" %}</h1>
+  <p class="giris-acik">{% include iki.html tr=lab.haberler_giris.tr en=lab.haberler_giris.en %}</p>
+</section>
+
+{%- if haberler.size > 0 %}
+<div data-suzgec-alani>
+<section class="kap">
+  {% include suzgec.html liste=site.data.kategoriler etiket="kategoriye_gore_suz" cogul=true %}
+</section>
+
+{%- if onde %}
+{%- assign kt = site.data.kategoriler | where: "id", onde.kategori | first %}
+<section class="kap bolum-ust" data-tur="{{ onde.kategori }}" data-sabit>
+  <a class="one-cikan" href="{{ onde.url | relative_url }}">
+    {%- if onde.gorsel %}<img class="one-gorsel" src="{{ onde.gorsel | relative_url }}" alt="">{% endif %}
+    <div class="one-metin">
+      <div class="satir-kucuk">
+        <span class="ust-etiket vurgu-koyu">{% include t.html k="one_cikan" %} · {% include iki.html tr=kt.tr en=kt.en %}</span>
+        <span class="soluk-koyu sayisal">{{ onde.date | date: "%d.%m.%Y" }}</span>
+      </div>
+      <h2 class="one-baslik">{% include iki.html tr=onde.baslik_tr en=onde.baslik_en %}</h2>
+      {%- if onde.ozet_tr %}<p class="acik">{% include iki.html tr=onde.ozet_tr en=onde.ozet_en %}</p>{% endif %}
+      <span class="koyu-vurgu-link">{% include t.html k="devamini_oku" %}</span>
+    </div>
+  </a>
+</section>
+{%- endif %}
+
+{%- assign yillar = haberler | group_by_exp: "h", "h.date | date: '%Y'" -%}
+{%- for y in yillar %}
+<section class="kap bolum-grup" data-yil>
+  <h2 class="grup-baslik">{{ y.name }}</h2>
+  <div class="haber-liste ustsuz">
+    {%- for h in y.items %}{% include haber-satir.html h=h ozetli=true %}{% endfor %}
+  </div>
+</section>
+{%- endfor %}
+<section class="kap"><p class="bos" data-bos hidden>{% include t.html k="bu_kategoride_yok" %}</p></section>
+</div>
+{%- else %}
+<section class="kap"><p class="bos">{% include t.html k="henuz_haber_yok" %}</p></section>
+{%- endif %}
+<div class="bosluk-son"></div>

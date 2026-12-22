@@ -1,0 +1,32 @@
+---
+layout: default
+---
+{%- assign h = page -%}
+{%- assign kt = site.data.kategoriler | where: "id", h.kategori | first -%}
+<article class="kap haber-sayfa">
+  <a class="geri" href="{{ '/haberler/' | relative_url }}">{% include t.html k="tum_haberlere_don" %}</a>
+  <header class="yigin-dar">
+    <div class="satir-kucuk">
+      <span class="haber-kat">{% include iki.html tr=kt.tr en=kt.en %}</span>
+      <span class="soluk sayisal">{{ h.date | date: "%d.%m.%Y" }}</span>
+    </div>
+    <h1 class="haber-h1">{% include iki.html tr=h.baslik_tr en=h.baslik_en %}</h1>
+    {%- if h.ozet_tr %}<p class="giris-acik">{% include iki.html tr=h.ozet_tr en=h.ozet_en %}</p>{% endif %}
+  </header>
+  {%- if h.gorsel %}
+  <img class="haber-gorsel" src="{{ h.gorsel | relative_url }}" alt="{{ h.gorsel_aciklama | default: '' }}">
+  {%- endif %}
+  <div class="okuma metin-govde">
+    <div class="l-tr">{{ content }}</div>
+    <div class="l-en" lang="en">{% if h.icerik_en %}{{ h.icerik_en | markdownify }}{% else %}{{ content }}{% endif %}</div>
+  </div>
+  {%- if h.uyeler and h.uyeler.size > 0 %}
+  <div class="ilgili">
+    <span class="soluk kucuk">{% include t.html k="ilgili_uyeler" %}:</span>
+    {%- for s in h.uyeler -%}
+      {%- assign m = site.uyeler | where: "slug", s | first -%}
+      {%- if m %} <a href="{{ m.url | relative_url }}">{{ m.ad }}</a>{% else %} {{ s }}{% endif %}{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  </div>
+  {%- endif %}
+</article>

@@ -1,0 +1,31 @@
+{%- assign u = include.u -%}
+{%- assign kd = site.data.kademeler | where: "id", u.kademe | first -%}
+{%- assign isim = u.ad | remove: "Prof. " | remove: "Doç. " | remove: "Dr. " | remove: "Öğr. Üyesi " | split: " " -%}
+{%- capture bas -%}{% if u.ad contains "[" %}?{% else %}{{ isim.first | slice: 0 }}{% if isim.size > 1 %}{{ isim.last | slice: 0 }}{% endif %}{% endif %}{%- endcapture -%}
+<article class="uye-kart">
+  <div class="uye-ust">
+    {%- if u.foto %}
+    <img class="foto foto-orta" src="{{ u.foto | relative_url }}" alt="{{ u.ad }}" loading="lazy" width="72" height="72">
+    {%- else %}
+    <div class="foto foto-orta bas-harf" aria-hidden="true">{{ bas }}</div>
+    {%- endif %}
+    <div class="uye-ad">
+      <h3><a href="{{ u.url | relative_url }}">{{ u.ad }}</a></h3>
+      <span class="soluk">{% if u.unvan_tr %}{% include iki.html tr=u.unvan_tr en=u.unvan_en %}{% else %}{% include iki.html tr=kd.tr en=kd.en %}{% endif %}</span>
+    </div>
+  </div>
+  {%- if u.alan_tr %}
+  <p class="uye-alan">{% include iki.html tr=u.alan_tr en=u.alan_en %}</p>
+  {%- endif %}
+  {%- if u.konular %}
+  <ul class="etiketler" aria-label="Konular">
+    {%- for k in u.konular %}{% assign x = site.data.konular | where: "id", k | first %}{% if x %}<li class="etiket etiket-konu">{% include iki.html tr=x.tr en=x.en %}</li>{% endif %}{% endfor %}
+  </ul>
+  {%- endif %}
+  <div class="uye-alt">
+    <a href="{{ u.url | relative_url }}" class="guclu">{% include t.html k="sayfayi_gor" %}</a>
+    {%- if u.github %}
+    <a href="https://github.com/{{ u.github }}" class="ikincil">GitHub: {{ u.github }}</a>
+    {%- endif %}
+  </div>
+</article>

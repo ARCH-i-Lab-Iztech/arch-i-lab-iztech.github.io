@@ -1,0 +1,1 @@
+Her çalışma için bu klasöre bir .md dosyası ekleyin. Şablon: sablonlar/calisma.md

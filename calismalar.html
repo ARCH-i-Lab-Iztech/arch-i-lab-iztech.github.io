@@ -1,0 +1,24 @@
+---
+layout: default
+permalink: /calismalar/
+baslik_sekme: Çalışmalar
+---
+{%- assign lab = site.data.lab -%}
+{%- assign calismalar = site.calismalar | sort: "tarih" | reverse -%}
+<section class="kap sayfa-bas yigin-dar">
+  <p class="ust-etiket">{% include t.html k="calismalar" %}</p>
+  <h1 class="dev">{% include t.html k="calismalar" %}</h1>
+  <p class="giris-acik">{% include iki.html tr=lab.calismalar_giris.tr en=lab.calismalar_giris.en %}</p>
+</section>
+
+<section class="kap bolum-son yigin" data-matris-alani>
+  {% include matris.html %}
+  {%- if calismalar.size > 0 %}
+  <div class="kart-izgara">
+    {%- for c in calismalar %}{% include calisma-kart.html c=c %}{% endfor %}
+  </div>
+  <p class="bos" data-bos hidden>{% include t.html k="konu_ile_yok" %}</p>
+  {%- else %}
+  <p class="bos">{% include t.html k="henuz_calisma_yok" %}</p>
+  {%- endif %}
+</section>

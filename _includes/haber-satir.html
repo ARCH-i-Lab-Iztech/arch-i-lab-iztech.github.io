@@ -1,0 +1,12 @@
+{%- assign h = include.h -%}
+{%- assign kt = site.data.kategoriler | where: "id", h.kategori | first -%}
+<a class="haber-satir" href="{{ h.url | relative_url }}" data-tur="{{ h.kategori }}">
+  <span class="haber-tarih">{{ h.date | date: "%d.%m.%Y" }}</span>
+  <span class="haber-kat">{% include iki.html tr=kt.tr en=kt.en %}</span>
+  <span class="haber-metin">
+    <span class="haber-baslik">{% include iki.html tr=h.baslik_tr en=h.baslik_en %}</span>
+    {%- if include.ozetli and h.ozet_tr %}
+    <span class="metin-ikinci">{% include iki.html tr=h.ozet_tr en=h.ozet_en %}</span>
+    {%- endif %}
+  </span>
+</a>

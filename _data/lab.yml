@@ -1,0 +1,62 @@
+# Ana sayfadaki lab metinleri. Her metnin Türkçe (tr) ve İngilizce (en) hali var.
+
+alt_baslik:
+  tr: "İYTE Mimarlık Fakültesi"
+  en: "IZTECH Faculty of Architecture"
+
+giris:
+  tr: "Mimarlık ile ileri hesaplamalı yöntemlerin kesiştiği noktada çalışıyoruz. Binaları ve yapılı çevreyi statik nesneler olarak değil, değişen koşullara uyum sağlayan, veriden öğrenen ve sürekli evrilen sistemler olarak ele alıyoruz."
+  en: "We work where architecture meets advanced computational methods. We treat buildings and the built environment not as static objects, but as systems that adapt to changing conditions, learn from data and keep evolving."
+
+hakkinda_baslik:
+  tr: "Mimarlık ve teknoloji arasında çift yönlü bir döngü"
+  en: "A two-way loop between architecture and technology"
+
+hakkinda:
+  tr:
+    - "ARCH~i (okunuşu: Arkay), yalnızca bir binanın zekâsına ya da teknolojik donanımına odaklanmaz. Mimarlıktan, çevresel performanstan ve yapılı çevreden elde ettiği bilgiyi teknolojik araçlara aktararak yeni akıllı sistemler geliştirir."
+    - "Ardından bu algoritmik sistemlerden öğrendiklerini yeniden mimariye, yapılı çevreye ve mekâna entegre eder."
+  en:
+    - "ARCH~i (pronounced “Arkay”) does not focus solely on the intelligence or the technological infrastructure of a building. It develops new intelligent systems by extracting knowledge from architecture, environmental performance and the built environment, and transferring it into technological frameworks."
+    - "It then integrates what it learns from these algorithmic systems back into architecture, the built environment and spatial design."
+
+boyutlar:
+  - simge: "ARCH"
+    kelime: "Architectural"
+    baslik_tr: "Fiziksel boyut: madde ve mekân"
+    baslik_en: "Physical dimension: matter and space"
+    metin_tr: "Malzemenin, strüktürün ve yapılı çevrenin somut gerçekliği. Algoritmalar ne kadar gelişirse gelişsin, nihai çıktı fiziksel mekânı ve insan yaşam kalitesini iyileştirmelidir."
+    metin_en: "The tangible reality of materials, structures and the built environment. However advanced the algorithms become, the final output must improve physical space and human quality of life."
+  - simge: "~"
+    kelime: "Adaptive"
+    baslik_tr: "Uyarlanabilir dinamik: akış ve etkileşim"
+    baslik_en: "Adaptive dynamic: flow and interaction"
+    metin_tr: "Tilde, logonun kalbidir. Yapılı çevreyi kullanıcının ve iklimin değişen ihtiyaçlarına bağlayan gerçek zamanlı veri köprüsünü, fiziksel ve dijital dünya arasındaki kesintisiz etkileşimi temsil eder."
+    metin_en: "The tilde is the heart of the logo. It stands for the real-time data bridge linking the built environment to the changing needs of users and climate, and the seamless interaction between the physical and digital worlds."
+  - simge: "i"
+    kelime: "Intelligence"
+    baslik_tr: "Bilişsel boyut: zekâ ve algoritmalar"
+    baslik_en: "Cognitive dimension: intelligence and algorithms"
+    metin_tr: "Yapay zekâ, makine öğrenimi ve karar destek sistemleri. Yapının kullanıcı davranışını anlamasını, çevresel veriyi işlemesini ve enerji verimliliği ile konforu optimize etmesini sağlar."
+    metin_en: "Artificial intelligence, machine learning and decision-support systems. They let a building understand user behaviour, process environmental data and optimise energy efficiency and comfort."
+
+odak_baslik:
+  tr: "Altı konuda, dört yöntemle çalışıyoruz"
+  en: "Six topics, four methods"
+
+
+vizyon:
+  tr: "Geleneksel karar destek mekanizmalarının sınırlarını aşarak iklimsel, kentsel ve insani değişimlere proaktif biçimde ayak uydurabilen uyarlanabilir yapılı çevrelerin yaratılmasına öncülük etmek."
+  en: "To move beyond the limits of traditional decision-support mechanisms and pioneer adaptive built environments that respond proactively to climatic, urban and human change."
+
+uyeler_giris:
+  tr: "İYTE Mimarlık Fakültesi bünyesinde, yüksek lisans ve doktora düzeyindeki araştırmacılardan oluşan bir ekibiz. Her üyenin sayfasında onaylanmış çalışmalarını bulabilirsiniz."
+  en: "We are a team of master's and doctoral researchers at the IZTECH Faculty of Architecture. Each member's page lists their approved work."
+
+haberler_giris:
+  tr: "Yıl içindeki çalışmalarımız, yayınlarımız, aldığımız ödüller ve katıldığımız etkinlikler."
+  en: "Our work through the year: publications, awards and the events we take part in."
+
+calismalar_giris:
+  tr: "Lab üyelerinin kodları, yayınları, projeleri ve veri setleri. Buradaki her çalışma Lab Head onayından geçerek yayınlanmıştır."
+  en: "Code, publications, projects and datasets by lab members. Every item here was published after the Lab Head's approval."

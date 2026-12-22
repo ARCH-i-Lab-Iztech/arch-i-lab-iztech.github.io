@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- assign sekme = page.baslik_sekme | default: page.ad | default: page.baslik_tr %}
+  <title>{% if sekme %}{{ sekme }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ page.ozet_tr | default: site.description | strip_html | truncate: 160 }}">
+  <script>
+    (function () {
+      try { if (localStorage.getItem('archi-dil') === 'en') { document.documentElement.classList.add('en'); document.documentElement.lang = 'en'; } } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Jost:wght@300;400;500&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
+  <meta property="og:title" content="{% if sekme %}{{ sekme }} · {% endif %}{{ site.title }}">
+  <meta property="og:description" content="{{ site.description }}">
+  <meta property="og:image" content="{{ '/assets/img/logo.png' | absolute_url }}">
+</head>
+<body>
+{% include header.html %}
+<main id="icerik">
+{{ content }}
+</main>
+{% include footer.html %}
+{%- if page.sahne %}
+<script src="{{ '/assets/js/sahne.js' | relative_url }}"></script>
+{%- endif %}
+<script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+</body>
+</html>

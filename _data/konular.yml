@@ -1,0 +1,32 @@
+# Lab'ın araştırma konuları. Çalışma ve üye dosyalarındaki "konu:" / "konular:" alanı bu kimlikleri kullanır.
+# Konu eklemek ya da adını değiştirmek için bu dosyayı düzenleyin (Berk Hoca onayı gerekir).
+- id: gunisigi
+  tr: "Gün ışığı ve görsel konfor"
+  en: "Daylight and visual comfort"
+  kisa_tr: "Gün ışığı erişimi, parlama, görsel kalite"
+  kisa_en: "Daylight access, glare, visual quality"
+- id: konfor
+  tr: "Termal konfor ve iç mekân kalitesi"
+  en: "Thermal comfort and indoor quality"
+  kisa_tr: "Isıl konfor, iç çevre, kullanıcı verimi"
+  kisa_en: "Thermal comfort, indoor environment, occupant productivity"
+- id: enerji
+  tr: "Enerji ve yenilenebilir sistemler"
+  en: "Energy and renewable systems"
+  kisa_tr: "Bina enerjisi, PV paneller, yenileme"
+  kisa_en: "Building energy, PV panels, retrofit"
+- id: mikroiklim
+  tr: "Kentsel mikroiklim ve dirençli mahalleler"
+  en: "Urban microclimate and resilient neighbourhoods"
+  kisa_tr: "Ada ve mahalle ölçeğinde iklim, bitki örtüsü, dirençlilik"
+  kisa_en: "Block- and neighbourhood-scale climate, vegetation, resilience"
+- id: kinetik
+  tr: "Uyarlanabilir ve kinetik cephe"
+  en: "Adaptive and kinetic facades"
+  kisa_tr: "Gölgeleme, hareketli kabuk, açılır strüktürler"
+  kisa_en: "Shading, moving envelopes, deployable structures"
+- id: uretken
+  tr: "Üretken yapay zekâ ve tasarım üretimi"
+  en: "Generative AI and design generation"
+  kisa_tr: "Plan ve biçim üretimi, öğrenen tasarım sistemleri"
+  kisa_en: "Plan and form generation, learning design systems"

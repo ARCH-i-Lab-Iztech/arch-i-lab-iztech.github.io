@@ -1,0 +1,34 @@
+{%- comment -%}
+  Konu × yöntem tablosu. Kartlara tıklamak altındaki çalışmaları süzer ve adresi (?konu=…&yontem=…) günceller.
+  Sayılar _calismalar klasöründeki dosyalardan hesaplanır.
+{%- endcomment -%}
+<div class="matris" data-matris>
+  <div class="matris-satir">
+    <p class="matris-eksen">{% include t.html k="konu" %}</p>
+    <div class="matris-kartlar alti-kart">
+      {%- for o in site.data.konular %}
+      {%- assign n = site.calismalar | where_exp: "c", "c.konu contains o.id" | size %}
+      <button type="button" class="matris-kart" data-eksen="konu" data-deger="{{ o.id }}" aria-pressed="false">
+        <span class="mk-ust"><span class="mk-ad">{% include iki.html tr=o.tr en=o.en %}</span><span class="mk-sayi sayisal">{{ n }}</span></span>
+        <span class="mk-alt">{% include iki.html tr=o.kisa_tr en=o.kisa_en %}</span>
+      </button>
+      {%- endfor %}
+    </div>
+  </div>
+  <div class="matris-satir">
+    <p class="matris-eksen">{% include t.html k="yontem" %}</p>
+    <div class="matris-kartlar dort-kart">
+      {%- for y in site.data.yontemler %}
+      {%- assign n = site.calismalar | where_exp: "c", "c.yontem contains y.id" | size %}
+      <button type="button" class="matris-kart mk-{{ y.id }}" data-eksen="yontem" data-deger="{{ y.id }}" aria-pressed="false">
+        <span class="mk-ust"><span class="mk-ad"><span class="mk-isaret" aria-hidden="true"></span>{% include iki.html tr=y.tr en=y.en %}</span><span class="mk-sayi sayisal">{{ n }}</span></span>
+        <span class="mk-alt">{% include iki.html tr=y.kisa_tr en=y.kisa_en %}</span>
+      </button>
+      {%- endfor %}
+    </div>
+  </div>
+  <p class="matris-durum" data-matris-durum hidden>
+    <span data-matris-metin></span>
+    <button type="button" class="metin-dugme" data-matris-temizle>{% include t.html k="suzgeci_temizle" %}</button>
+  </p>
+</div>

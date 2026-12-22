@@ -1,0 +1,64 @@
+---
+layout: default
+---
+{%- assign u = page -%}
+{%- assign kd = site.data.kademeler | where: "id", u.kademe | first -%}
+{%- assign isim = u.ad | remove: "Prof. " | remove: "Doç. " | remove: "Dr. " | remove: "Öğr. Üyesi " | split: " " -%}
+{%- assign uslug = page.slug -%}
+{%- assign calismalar = site.calismalar | where_exp: "c", "c.uyeler contains uslug" | sort: "tarih" | reverse -%}
+<section class="koyu-bant">
+  <div class="kap uye-bas">
+    <a class="koyu-link geri" href="{{ '/uyeler/' | relative_url }}">{% include t.html k="tum_uyeler" %}</a>
+    <div class="uye-bas-ic">
+      {%- if u.foto %}
+      <img class="foto foto-buyuk" src="{{ u.foto | relative_url }}" alt="{{ u.ad }}" width="152" height="152">
+      {%- else %}
+      <div class="foto foto-buyuk bas-harf koyu-harf" aria-hidden="true">{% if u.ad contains "[" %}?{% else %}{{ isim.first | slice: 0 }}{% if isim.size > 1 %}{{ isim.last | slice: 0 }}{% endif %}{% endif %}</div>
+      {%- endif %}
+      <div class="bas-metin">
+        <p class="ust-etiket vurgu-koyu">{% if u.unvan_tr %}{% include iki.html tr=u.unvan_tr en=u.unvan_en %}{% else %}{% include iki.html tr=kd.tr en=kd.en %}{% endif %}</p>
+        <h1 class="dev">{{ u.ad }}</h1>
+        {%- if u.alan_tr %}<p class="acik">{% include iki.html tr=u.alan_tr en=u.alan_en %}</p>{% endif %}
+        {%- if u.ozet_tr %}<p class="soluk-koyu okuma">{% include iki.html tr=u.ozet_tr en=u.ozet_en %}</p>{% endif %}
+        {%- if u.konular %}
+        <ul class="etiketler etiketler-koyu" aria-label="Konular">
+          {%- for k in u.konular %}{% assign x = site.data.konular | where: "id", k | first %}{% if x %}<li class="etiket etiket-konu">{% include iki.html tr=x.tr en=x.en %}</li>{% endif %}{% endfor %}
+        </ul>
+        {%- endif %}
+        <div class="satir-baglanti">
+          {%- if u.github %}<a class="koyu-link" href="https://github.com/{{ u.github }}">GitHub</a>{% endif %}
+          {%- if u.orcid %}<a class="koyu-link" href="https://orcid.org/{{ u.orcid }}">ORCID</a>{% endif %}
+          {%- if u.researchgate %}<a class="koyu-link" href="{{ u.researchgate }}">ResearchGate</a>{% endif %}
+          {%- if u.scholar %}<a class="koyu-link" href="{{ u.scholar }}">Google Scholar</a>{% endif %}
+          {%- if u.linkedin %}<a class="koyu-link" href="{{ u.linkedin }}">LinkedIn</a>{% endif %}
+          {%- if u.web %}<a class="koyu-link" href="{{ u.web }}">Web</a>{% endif %}
+          {%- if u.eposta %}<a class="koyu-link" href="mailto:{{ u.eposta }}">{{ u.eposta }}</a>{% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- assign govde = content | strip -%}
+{%- if govde != "" or u.icerik_en %}
+<section class="kap bolum-ust okuma metin-govde">
+  <div class="l-tr">{{ content }}</div>
+  <div class="l-en" lang="en">{% if u.icerik_en %}{{ u.icerik_en | markdownify }}{% else %}{{ content }}{% endif %}</div>
+</section>
+{%- endif %}
+
+<section class="kap bolum-son yigin" data-suzgec-alani>
+  <div class="baslik-satir">
+    <h2 class="bolum-baslik">{% include t.html k="calismalar" %}</h2>
+    {%- if calismalar.size > 0 %}{% include suzgec.html liste=site.data.turler etiket="ture_gore_suz" %}{% endif %}
+  </div>
+  <p class="soluk kucuk">{% include t.html k="onay_notu" %}</p>
+  {%- if calismalar.size > 0 %}
+  <div class="kart-izgara">
+    {%- for c in calismalar %}{% include calisma-kart.html c=c uyesiz=true %}{% endfor %}
+  </div>
+  <p class="bos" data-bos hidden>{% include t.html k="bu_turde_yok" %}</p>
+  {%- else %}
+  <p class="bos">{% include t.html k="henuz_calisma_yok" %}</p>
+  {%- endif %}
+</section>

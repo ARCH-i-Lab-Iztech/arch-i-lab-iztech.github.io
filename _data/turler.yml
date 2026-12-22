@@ -1,0 +1,21 @@
+# Çalışma dosyalarındaki "tur:" alanının alabileceği değerler.
+- id: kod
+  tr: "Kod"
+  en: "Code"
+  baglanti_tr: "GitHub'da aç →"
+  baglanti_en: "Open on GitHub →"
+- id: yayin
+  tr: "Yayın"
+  en: "Publication"
+  baglanti_tr: "Yayına git →"
+  baglanti_en: "Read the paper →"
+- id: proje
+  tr: "Proje"
+  en: "Project"
+  baglanti_tr: "Projeyi incele →"
+  baglanti_en: "View the project →"
+- id: veri
+  tr: "Veri seti"
+  en: "Dataset"
+  baglanti_tr: "Veriye git →"
+  baglanti_en: "Get the data →"

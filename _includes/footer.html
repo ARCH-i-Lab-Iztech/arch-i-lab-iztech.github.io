@@ -1,0 +1,19 @@
+<footer class="alt">
+  <div class="kap alt-ic">
+    <div class="alt-blok genis">
+      <div class="marka marka-kucuk">{% include logo-yazi.html %}</div>
+      <p class="soluk-koyu">Architectural Intelligence for Adaptive Built Environments</p>
+    </div>
+    <div class="alt-blok">
+      <span class="soluk-koyu">{% include t.html k="adres" %}</span>
+      <span>{% include iki.html tr=site.iletisim.adres_tr en=site.iletisim.adres_en %}</span>
+    </div>
+    <div class="alt-blok">
+      <span class="soluk-koyu">{% include t.html k="iletisim" %}</span>
+      {%- if site.iletisim.eposta != "" %}
+      <a href="mailto:{{ site.iletisim.eposta }}">{{ site.iletisim.eposta }}</a>
+      {%- endif %}
+      <a href="https://github.com/{{ site.iletisim.github }}">github.com/{{ site.iletisim.github }}</a>
+    </div>
+  </div>
+</footer>

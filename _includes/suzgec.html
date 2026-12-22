@@ -1,0 +1,6 @@
+<div class="suzgec" role="group" aria-label="{{ site.data.metin[include.etiket].tr }}">
+  <button type="button" data-filtre="hepsi" aria-pressed="true">{% include t.html k="tumu" %}</button>
+  {%- for x in include.liste %}
+  <button type="button" data-filtre="{{ x.id }}" aria-pressed="false">{% if include.cogul %}{% include iki.html tr=x.cogul_tr en=x.cogul_en %}{% else %}{% include iki.html tr=x.tr en=x.en %}{% endif %}</button>
+  {%- endfor %}
+</div>

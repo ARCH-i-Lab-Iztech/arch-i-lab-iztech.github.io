@@ -1,0 +1,151 @@
+---
+layout: default
+sahne: true
+---
+{%- assign lab = site.data.lab -%}
+{%- assign bas = site.uyeler | where: "kademe", "lab-basi" | first -%}
+<section class="kap acilim-bant">
+  <div class="acilim" role="group" aria-label="{{ site.data.metin.acilim_etiket.tr }} / {{ site.data.metin.acilim_etiket.en }}">
+    <span class="acilim-no" aria-hidden="true">01</span>
+    <code class="acilim-kod">
+      {%- for b in lab.boyutlar %}
+      <span class="acilim-ogel">
+        <button type="button" class="acilim-parca ap-{{ forloop.index }}" aria-expanded="false" aria-describedby="ip-{{ forloop.index }}">{{ b.simge }}</button>
+        <span role="tooltip" id="ip-{{ forloop.index }}" class="acilim-ip">
+          <span class="ip-kelime">{{ b.simge }} → {{ b.kelime }}</span>
+          <span class="ip-baslik">{% include iki.html tr=b.baslik_tr en=b.baslik_en %}</span>
+          <span class="ip-metin">{% include iki.html tr=b.metin_tr en=b.metin_en %}</span>
+        </span>
+      </span>
+      {%- endfor %}
+    </code>
+    <span class="acilim-yorum">// {% include t.html k="acilim_not" %}</span>
+  </div>
+</section>
+
+<section class="kap tanitim">
+  <div class="tanitim-sol">
+    <p class="ust-etiket">{% include iki.html tr=lab.alt_baslik.tr en=lab.alt_baslik.en %}</p>
+    <h1 class="tanitim-baslik">Architectural Intelligence for Adaptive Built&nbsp;Environments</h1>
+  </div>
+  <div class="tanitim-sag">
+    <p class="metin-ikinci">{% include iki.html tr=lab.giris.tr en=lab.giris.en %}</p>
+    <p class="soluk kucuk">Lab Head: {% if bas %}<a href="{{ bas.url | relative_url }}">{{ bas.ad }}</a>{% else %}Dr. Berk Ekici{% endif %}</p>
+  </div>
+</section>
+
+<section class="kap sahne-bolum" aria-labelledby="sahne-baslik">
+  <div class="sahne" data-sahne data-aktif-mod="bilisimsel">
+    <canvas class="sahne-tuval" role="img" aria-label="Kurallarla üretilmiş yapı öğesinin çizimi: ada, cephe, çatı, avlu ya da plan / Drawing of a rule-generated building element: block, façade, roof, courtyard or plan"></canvas>
+    <div class="sahne-panel">
+      <h2 id="sahne-baslik" class="sahne-ust">{% include t.html k="sahne_baslik" %}</h2>
+      <div class="sahne-ogeler" role="group" aria-label="{{ site.data.metin.eleman_etiket.tr }} / {{ site.data.metin.eleman_etiket.en }}">
+        {%- for e in site.data.elemanlar %}
+        <button type="button" class="ogeler-dugme" data-eleman="{{ e.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{% include iki.html tr=e.kisa_tr en=e.kisa_en %}</button>
+        {%- endfor %}
+      </div>
+      <p class="eleman-not" data-eleman-not aria-live="polite"></p>
+      <div class="sahne-sekmeler" role="tablist" aria-label="{{ site.data.metin.yontem.tr }}">
+        {%- for y in site.data.yontemler %}
+        <button type="button" role="tab" id="sekme-{{ y.id }}" class="sahne-sekme ss-{{ y.id }}" data-mod="{{ y.id }}" aria-controls="mod-{{ y.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %}>
+          <span class="sekme-no sayisal">0{{ forloop.index }}</span>
+          <span class="sekme-ad">{% include iki.html tr=y.tr en=y.en %}</span>
+        </button>
+        {%- endfor %}
+      </div>
+      {%- for y in site.data.yontemler %}
+      <div class="sahne-mod" id="mod-{{ y.id }}" role="tabpanel" aria-labelledby="sekme-{{ y.id }}" data-mod-icerik="{{ y.id }}"{% unless forloop.first %} hidden{% endunless %}>
+        <h3 class="mod-baslik">{% include iki.html tr=y.tr en=y.en %}</h3>
+        <p class="mod-metin" data-mod-metin></p>
+        {%- if y.id == "bilisimsel" %}
+        <button type="button" class="sahne-dugme" data-yeniden-uret>{% include t.html k="yeniden_uret" %}</button>
+        <div data-okuma="bilisimsel" aria-live="polite"></div>
+        {%- elsif y.id == "performans" %}
+        <div data-okuma="performans" aria-live="polite"></div>
+        <label class="kaydirici" for="gunes-yonu"><span class="l-tr">Güneşin yönü</span><span class="l-en" lang="en">Sun direction</span></label>
+        <input id="gunes-yonu" type="range" min="-20" max="110" step="1" value="25" data-gunes>
+        {%- elsif y.id == "ogrenme" %}
+        <canvas class="ag-tuval" aria-hidden="true"></canvas>
+        <div data-okuma="ogrenme" aria-live="polite"></div>
+        {%- else %}
+        <canvas class="pareto-tuval" role="img" aria-label="Pareto: yoğunluk ve güneş erişimi / density vs solar access"></canvas>
+        <div class="satir-dugmeler">
+          <button type="button" class="sahne-dugme ikincil-dugme" data-varyant="onceki" aria-label="Önceki varyant / Previous variant">←</button>
+          <button type="button" class="sahne-dugme" data-varyant="pareto">{% include iki.html tr="Pareto'da sonraki" en="Next on the front" %}</button>
+          <button type="button" class="sahne-dugme ikincil-dugme" data-varyant="sonraki" aria-label="Sonraki varyant / Next variant">→</button>
+        </div>
+        <div data-okuma="optimizasyon" aria-live="polite"></div>
+        {%- endif %}
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+  <p class="sahne-not">{% include t.html k="sahne_aciklama" %}</p>
+  <script type="application/json" id="sahne-veri">{{ site.data.elemanlar | jsonify }}</script>
+</section>
+
+<section id="arastirma" class="kap bolum-konu yigin" data-matris-alani>
+  <div class="baslik-satir">
+    <div class="baslik-blok">
+      <p class="ust-etiket">{% include t.html k="arastirma_konulari" %}</p>
+      <h2 class="bolum-baslik">{% include iki.html tr=lab.odak_baslik.tr en=lab.odak_baslik.en %}</h2>
+    </div>
+    <a class="guclu baglanti-pad" href="{{ '/calismalar/' | relative_url }}">{% include t.html k="tum_calismalar" %}</a>
+  </div>
+  {% include matris.html %}
+  {%- assign calismalar = site.calismalar | sort: "tarih" | reverse -%}
+  {%- if calismalar.size > 0 %}
+  <div class="kart-izgara">
+    {%- for c in calismalar limit: 6 %}{% include calisma-kart.html c=c %}{% endfor %}
+  </div>
+  <p class="bos" data-bos hidden>{% include t.html k="konu_ile_yok" %}</p>
+  {%- else %}
+  <p class="bos">{% include t.html k="henuz_calisma_yok" %}</p>
+  {%- endif %}
+</section>
+
+<section id="hakkinda" class="ikinci-bant">
+  <div class="kap bolum iki-kolon">
+    <div class="kolon-dar">
+      <p class="ust-etiket">{% include t.html k="hakkinda" %}</p>
+      <h2 class="bolum-baslik">{% include iki.html tr=lab.hakkinda_baslik.tr en=lab.hakkinda_baslik.en %}</h2>
+    </div>
+    <div class="kolon-genis okuma">
+      <div class="l-tr">{% for p in lab.hakkinda.tr %}<p>{{ p }}</p>{% endfor %}</div>
+      <div class="l-en" lang="en">{% for p in lab.hakkinda.en %}<p>{{ p }}</p>{% endfor %}</div>
+    </div>
+  </div>
+  <div class="kap bolum-alt">
+    <div class="boyutlar">
+      {%- for b in lab.boyutlar %}
+      <div class="boyut">
+        <div class="boyut-simge{% if b.simge == '~' %} vurgulu{% elsif b.simge == 'i' %} vurgulu italik{% endif %}" aria-hidden="true">{{ b.simge }}</div>
+        <h3>{% include iki.html tr=b.baslik_tr en=b.baslik_en %}</h3>
+        <p class="metin-ikinci">{% include iki.html tr=b.metin_tr en=b.metin_en %}</p>
+      </div>
+      {%- endfor %}
+    </div>
+    <div class="vizyon">
+      <p class="ust-etiket">{% include t.html k="vizyon" %}</p>
+      <p class="vizyon-metin">{% include iki.html tr=lab.vizyon.tr en=lab.vizyon.en %}</p>
+    </div>
+  </div>
+</section>
+
+<section class="kap bolum-son yigin">
+  <div class="baslik-satir">
+    <div class="baslik-blok">
+      <p class="ust-etiket">{% include t.html k="duyurular_haberler" %}</p>
+      <h2 class="bolum-baslik">{% include t.html k="labdan_haberler" %}</h2>
+    </div>
+    <a class="guclu baglanti-pad" href="{{ '/haberler/' | relative_url }}">{% include t.html k="tum_haberler" %}</a>
+  </div>
+  {%- assign haberler = site.haberler | sort: "date" | reverse -%}
+  {%- if haberler.size > 0 %}
+  <div class="haber-liste">
+    {%- for h in haberler limit: 3 %}{% include haber-satir.html h=h %}{% endfor %}
+  </div>
+  {%- else %}
+  <p class="bos">{% include t.html k="henuz_haber_yok" %}</p>
+  {%- endif %}
+</section>

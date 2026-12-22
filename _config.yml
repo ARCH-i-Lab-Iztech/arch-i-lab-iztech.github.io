@@ -1,0 +1,59 @@
+# =====================================================================
+#  ARCH~i Lab web sitesi – ana ayar dosyası
+#  Bu dosyadaki değişiklikler de Lab Head onayından geçer.
+# =====================================================================
+
+title: "ARCH~i Lab"
+description: "Architectural Intelligence for Adaptive Built Environments – İYTE Mimarlık Fakültesi"
+url: "https://arch-i-lab.github.io"
+baseurl: ""
+lang: tr
+
+# --- İletişim (alt bilgide görünür) ----------------------------------
+iletisim:
+  eposta: ""                       # örn. archilab@iyte.edu.tr  (boş bırakılırsa gösterilmez)
+  github: "arch-i-lab"             # GitHub organizasyon adı
+  adres_tr: "İzmir Yüksek Teknoloji Enstitüsü, Mimarlık Fakültesi, Gülbahçe, Urla, İzmir"
+  adres_en: "Izmir Institute of Technology, Faculty of Architecture, Gülbahçe, Urla, Izmir, Türkiye"
+
+# --- Renkler ---------------------------------------------------------
+# Bir renk kodunu değiştirmek bütün sitede o rengi değiştirir.
+tema:
+  zemin: "#f4f1ed"          # sayfa arka planı
+  zemin_ikinci: "#e9e4dd"   # araştırma bandı gibi ikinci arka plan
+  kart: "#ffffff"           # kartların zemini
+  koyu: "#1e1915"           # üst menü, giriş bandı ve alt bilgi
+  metin: "#241e1a"          # ana yazı rengi
+  metin_ikinci: "#4d443e"   # açıklama yazıları
+  soluk: "#655a52"          # tarih, etiket gibi küçük yazılar
+  cizgi: "#ddd6ce"          # ince ayırıcı çizgiler
+  vurgu: "#b03a28"          # açık zeminde vurgu (bağlantılar, kategori adları)
+  vurgu_koyu_zemin: "#e8705c"  # koyu zeminde vurgu (logodaki kiremit kırmızısı)
+  dugme: "#d44d39"          # ana düğme dolgusu
+
+# --- Bundan aşağısı teknik ayar; değiştirmeniz gerekmez ---------------
+collections:
+  uyeler:
+    output: true
+    permalink: /uyeler/:name/
+  calismalar:
+    output: false
+  haberler:
+    output: true
+    permalink: /haberler/:name/
+
+defaults:
+  - scope: { path: "", type: uyeler }
+    values: { layout: uye }
+  - scope: { path: "", type: haberler }
+    values: { layout: haber }
+
+markdown: kramdown
+exclude:
+  - README.md
+  - KURULUM.md
+  - CODEOWNERS
+  - sablonlar/
+  - Gemfile
+  - Gemfile.lock
+  - vendor/

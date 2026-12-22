@@ -1,0 +1,22 @@
+# Lab'ın dört araştırma yöntemi. Çalışma dosyalarındaki "yontem:" alanı bu kimlikleri kullanır.
+# Ana sayfadaki sahnenin panel metinleri _data/elemanlar.yml dosyasındadır.
+- id: bilisimsel
+  tr: "Bilişimsel tasarım"
+  en: "Computational design"
+  kisa_tr: "Kuralları tasarla, biçimi üret"
+  kisa_en: "Design the rules, generate the form"
+- id: performans
+  tr: "Performansa dayalı tasarım"
+  en: "Performance-based design"
+  kisa_tr: "Biçimi ölçerek karar ver"
+  kisa_en: "Decide by measuring form"
+- id: ogrenme
+  tr: "Makine öğrenimi"
+  en: "Machine learning"
+  kisa_tr: "Simülasyondan öğren, anında tahmin et"
+  kisa_en: "Learn from simulation, predict instantly"
+- id: optimizasyon
+  tr: "Tasarım optimizasyonu"
+  en: "Design optimization"
+  kisa_tr: "Çelişen hedefler arasında en iyiyi ara"
+  kisa_en: "Search for the best among competing goals"
