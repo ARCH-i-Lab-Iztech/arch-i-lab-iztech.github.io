@@ -41,7 +41,8 @@ collections:
   haberler:
     output: true
     permalink: /haberler/:name/
-
+  isbirlikcileri:
+    output: false
 defaults:
   - scope: { path: "", type: uyeler }
     values: { layout: uye }

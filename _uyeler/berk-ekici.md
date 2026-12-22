@@ -1,19 +1,19 @@
 ---
-ad: "Dr. Berk Ekici"
+ad: "Berk Ekici"
 kademe: lab-basi
 sira: 1
-# unvan_tr: ""          # örn. "Doç. Dr., İYTE Mimarlık Fakültesi" (boşsa "Lab Head" yazar)
-# unvan_en: ""
+unvan_tr: Dr. Öğr. Üyesi      # örn. "Doç. Dr., İYTE Mimarlık Fakültesi" (boşsa "Lab Head" yazar)
+unvan_en: Asst. Prof. Dr. 
 # konular: []          # gunisigi | konfor | enerji | mikroiklim | kinetik | uretken
 # alan_tr: ""           # araştırma alanları, tek satır
 # alan_en: ""
 # ozet_tr: ""           # iki üç cümlelik kısa tanıtım
 # ozet_en: ""
-# github: ""            # yalnızca kullanıcı adı
-# orcid: ""             # örn. 0000-0000-0000-0000
-# scholar: ""           # Google Scholar profil bağlantısı
-# researchgate: ""
-# linkedin: ""
-# eposta: ""
-# foto: /assets/img/uyeler/berk-ekici.jpg
+github: berk-ekici            # yalnızca kullanıcı adı
+orcid: 0000-0003-0406-9569     # örn. 0000-0000-0000-0000
+scholar: "https://scholar.google.com.tr/citations?user=VvjSj_4AAAAJ&hl=en&oi=ao"             
+researchgate: https://www.researchgate.net/profile/Berk-Ekici 
+linkedin: https://www.linkedin.com/in/berkekici/ 
+eposta: berkekici@iyte.edu.tr
+foto: /assets/img/uyeler/berk-ekici.jpg
 ---
