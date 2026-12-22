@@ -61,7 +61,7 @@
     var durumKutu = alan.querySelector('[data-matris-durum]');
     var durumMetin = alan.querySelector('[data-matris-metin]');
     var params = new URLSearchParams(location.search);
-    var secim = { konu: params.get('konu') || '', yontem: params.get('yontem') || '' };
+    var secim = { konu: params.get('konu') || '', yontem: params.get('yontem') || '', alt: params.get('alt') || '' };
 
     function ad(eksen, deger) {
       var k = alan.querySelector('[data-eksen="' + eksen + '"][data-deger="' + deger + '"] .mk-ad');
@@ -75,7 +75,7 @@
       ogeler.forEach(function (o) {
         var ko = (o.getAttribute('data-konu') || '').split(' ');
         var yo = (o.getAttribute('data-yontem') || '').split(' ');
-        var goster = (!secim.konu || ko.indexOf(secim.konu) > -1) && (!secim.yontem || yo.indexOf(secim.yontem) > -1);
+        var goster = (!secim.konu || ko.indexOf(secim.konu) > -1) && (!secim.yontem || yo.indexOf(secim.yontem) > -1) && (!secim.alt || o.getAttribute('data-alt') === secim.alt);
         o.hidden = !goster;
         if (goster) gorunen++;
       });
@@ -86,6 +86,7 @@
       var parca = [];
       if (secim.konu) parca.push(ad('konu', secim.konu));
       if (secim.yontem) parca.push(ad('yontem', secim.yontem));
+      if (secim.alt) parca.push(ad('alt', secim.alt));
       if (durumKutu) {
         durumKutu.hidden = parca.length === 0;
         var en = kok.classList.contains('en');
@@ -95,7 +96,7 @@
     window.archiMatrisYaz = yaz;
     function adresYaz() {
       var p = new URLSearchParams(location.search);
-      ['konu', 'yontem'].forEach(function (e) { if (secim[e]) p.set(e, secim[e]); else p.delete(e); });
+      ['konu', 'yontem', 'alt'].forEach(function (e) { if (secim[e]) p.set(e, secim[e]); else p.delete(e); });
       var q = p.toString();
       try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (e) {}
     }
@@ -108,7 +109,7 @@
       });
     });
     var temizle = alan.querySelector('[data-matris-temizle]');
-    if (temizle) temizle.addEventListener('click', function () { secim.konu = ''; secim.yontem = ''; yaz(); adresYaz(); });
+    if (temizle) temizle.addEventListener('click', function () { secim.konu = ''; secim.yontem = ''; secim.alt = ''; yaz(); adresYaz(); });
     // Sahnedeki yöntem sekmesi değişince tabloyu da o yönteme getir
     window.addEventListener('archi-yontem', function (ev) { secim.yontem = ev.detail; yaz(); adresYaz(); });
     yaz();

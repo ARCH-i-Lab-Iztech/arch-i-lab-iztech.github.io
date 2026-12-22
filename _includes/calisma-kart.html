@@ -1,13 +1,14 @@
 {%- assign c = include.c -%}
 {%- assign tt = site.data.turler | where: "id", c.tur | first -%}
+{%- assign yt = site.data.yayin-turleri | where: "id", c.yayin_turu | first -%}
 {%- if c.baglanti -%}{%- assign link = c.baglanti -%}{%- elsif c.doi -%}{%- capture link -%}https://doi.org/{{ c.doi }}{%- endcapture -%}{%- else -%}{%- assign link = nil -%}{%- endif -%}
-<article class="calisma-kart" data-tur="{{ c.tur }}" data-konu="{{ c.konu | join: ' ' }}" data-yontem="{{ c.yontem | join: ' ' }}">
+<article class="calisma-kart" data-tur="{{ c.tur }}" data-alt="{{ c.yayin_turu | default: c.tur }}" data-konu="{{ c.konu | join: ' ' }}" data-yontem="{{ c.yontem | join: ' ' }}">
   {%- if c.gorsel %}
   <img class="calisma-gorsel" src="{{ c.gorsel | relative_url }}" alt="" loading="lazy">
   {%- endif %}
   <div class="calisma-govde">
     <div class="calisma-ust">
-      <span class="cip">{% include iki.html tr=tt.tr en=tt.en %}</span>
+      <span class="cip">{% if yt %}{% include iki.html tr=yt.tr en=yt.en %}{% else %}{% include iki.html tr=tt.tr en=tt.en %}{% endif %}</span>
       {%- if c.tarih %}<span class="soluk kucuk sayisal">{{ c.tarih | date: "%Y" }}</span>{% endif %}
     </div>
     <h3>{% if link %}<a href="{{ link }}">{{ c.baslik }}</a>{% else %}{{ c.baslik }}{% endif %}</h3>

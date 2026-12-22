@@ -19,6 +19,7 @@ aciklama_en: "One or two sentence description."
 baglanti: "https://github.com/kullanici-adi/repo-adi"   # kod için GitHub reposu; proje/veri için ilgili sayfa
 
 # Yalnızca yayınlar için:
+# yayin_turu: makale          # makale | konferans | kitap-bolumu | kitap | tez
 # yazarlar: "A. Yılmaz, B. Ekici"
 # kunye: "Dergi veya konferans adı, cilt(sayı), 2026"
 # doi: "10.xxxx/xxxxx"        # baglanti boşsa DOI bağlantısı kullanılır

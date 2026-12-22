@@ -1,0 +1,16 @@
+# Yayın alt türleri. Çalışma dosyasında  yayin_turu: makale  gibi yazılır.
+- id: makale
+  tr: Makale
+  en: Journal article
+- id: konferans
+  tr: Konferans
+  en: Conference paper
+- id: kitap-bolumu
+  tr: Kitap bölümü
+  en: Book chapter
+- id: kitap
+  tr: Kitap
+  en: Book
+- id: tez
+  tr: Tez
+  en: Thesis

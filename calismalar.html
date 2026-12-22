@@ -13,6 +13,19 @@ baslik_sekme: Çalışmalar
 
 <section class="kap bolum-son yigin" data-matris-alani>
   {% include matris.html %}
+  <div class="matris-satir">
+    <p class="matris-eksen"><span class="l-tr">Yayın türü</span><span class="l-en" lang="en">Publication type</span></p>
+    <div class="matris-kartlar dort-kart">
+      {%- for y in site.data.yayin-turleri %}
+      {%- assign n = site.calismalar | where: "yayin_turu", y.id | size %}
+      {%- if n > 0 %}
+      <button type="button" class="matris-kart" data-eksen="alt" data-deger="{{ y.id }}" aria-pressed="false">
+        <span class="mk-ust"><span class="mk-ad">{% include iki.html tr=y.tr en=y.en %}</span><span class="mk-sayi sayisal">{{ n }}</span></span>
+      </button>
+      {%- endif %}
+      {%- endfor %}
+    </div>
+  </div>
   {%- if calismalar.size > 0 %}
   <div class="kart-izgara">
     {%- for c in calismalar %}{% include calisma-kart.html c=c %}{% endfor %}
