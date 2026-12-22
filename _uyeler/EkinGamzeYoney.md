@@ -23,7 +23,7 @@ linkedin: "https://www.linkedin.com/in/ekin-gamze-y%C3%B6ney-45a821109/"
 web: ""
 eposta: ""
 
-foto: /assets/img/uyeler/ayse-yilmaz.jpg   # fotoğrafı bu klasöre yükleyin; kare ve en az 400px olsun
+foto: /assets/img/uyeler/EkinGamzeYoney.jpg   # fotoğrafı bu klasöre yükleyin; kare ve en az 400px olsun
 ---
 
 Buraya isterseniz daha uzun bir özgeçmiş yazabilirsiniz (Türkçe). Boş bırakılabilir.
