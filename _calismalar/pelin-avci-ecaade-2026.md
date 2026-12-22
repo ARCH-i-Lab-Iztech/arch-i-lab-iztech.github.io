@@ -16,7 +16,7 @@ yontem: [performans, ogrenme]         # bilisimsel | performans | ogrenme | opti
 aciklama_tr: "Cephe tasarımında gün ışığı konforı ve karbon etkisini gerçek zamanlıya yakın tahmin eden, yapay sinir ağı tabanlı bir sürrogat model üzerine çalışıyor. Erken tasarım aşamasında tasarımcılara hızlı geri bildirim sunmayı hedefliyor."
 aciklama_en: "Works on an artificial neural network surrogate model that predicts facade daylight comfort and carbon impact close to real time. It aims to give designers fast feedback during early design."
 
-baglanti: "https://github.com/kullanici-adi/repo-adi"   # kod için GitHub reposu; proje/veri için ilgili sayfa
+baglanti: "https://www.researchgate.net/publication/414252939_Machine_Learning_for_Spatially_Resolved_Performance_Model_Prediction_of_Daylight_Visual_Comfort_and_Carbon_Impact"   # kod için GitHub reposu; proje/veri için ilgili sayfa
 
 # Yalnızca yayınlar için:
 yazarlar: "Avci, Pelin, et al."
