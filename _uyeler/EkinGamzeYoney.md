@@ -7,7 +7,7 @@
 
 ad: "Ekin Gamze Yöney"
 kademe: doktora        # lab-basi | doktora | yuksek-lisans | mezun | uye
-sira: 2                     # aynı gruptaki sıralama; küçük sayı önce gelir
+sira: 4                     # aynı gruptaki sıralama; küçük sayı önce gelir
 
 konular: [bilişsel performans, iç ortam kalitesi, IEQ]         # gunisigi | konfor | enerji | mikroiklim | kinetik | uretken (birden çok olabilir)
 alan_tr: "Ofis Kullanıcılarında Bilişsel Performansın Fizyolojik ve Mekânsal Verilerle Tahmini"
