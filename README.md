@@ -41,6 +41,7 @@ Bu en sık yapacağınız işlem. Örneğin kendi GitHub'ınıza yeni bir repo y
 3. Dosya adı olarak kısa bir ad yazın, sonu `.md` olsun: örneğin `gunes-kirici-optimizasyonu.md`. Türkçe karakter ve boşluk kullanmayın.
 4. Kopyaladığınız şablonu yapıştırın ve doldurun:
    - `tur:` → `kod`, `yayin`, `proje` ya da `veri`
+   - `yayin_turu:` → yalnızca yayınlar için: `makale`, `konferans`, `kitap-bolumu`, `kitap` ya da `tez` (Çalışmalar sayfasındaki "Yayın türü" düğmeleri bunu kullanır)
    - `uyeler:` → kendi üye dosyanızın adı, `.md` olmadan (ör. `[pelin-avci]`)
    - `baglanti:` → GitHub reponuzun adresi
 5. **Commit changes...** düğmesine basın. Açılan pencerede **Create a new branch...** seçili olsun ve **Propose changes**'e basın.
@@ -65,7 +66,11 @@ Görsel eklemek isterseniz (projeler için önerilir), önce `assets/img/calisma
 - **Bilgi düzenleme:** `_uyeler/` içinde kendi dosyanızı açın ve kalem simgesine tıklayın.
 - **Üye çıkarma:** Dosyayı silmek yerine `kademe:` satırını `mezun` yapabilirsiniz. Böylece kişi Mezunlar başlığı altında kalır ve çalışmaları kaybolmaz.
 
-`kademe:` şu değerlerden birini alır: `lab-basi`, `doktora`, `yuksek-lisans`, `mezun`.
+`kademe:` şu değerlerden birini alır: `lab-basi`, `doktora`, `yuksek-lisans` (lisansüstü araştırmacılar), `mezun`.
+
+## İş birlikçi (eş danışman) eklemek
+
+`sablonlar/isbirlikciler.md` dosyasını kopyalayın, `_isbirlikcileri/` klasörüne `ad-soyad.md` adıyla kaydedin ve doldurun. `sira:` küçük olan önce görünür. Kişi, İş birlikçileri sayfasında kart olarak çıkar.
 
 ## Haber ya da duyuru eklemek
 

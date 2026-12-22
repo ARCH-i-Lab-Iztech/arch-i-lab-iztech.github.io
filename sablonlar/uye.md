@@ -6,7 +6,7 @@
 # "#" ile başlayan satırlar açıklamadır, sitede görünmez. Kullanmadığınız satırları silebilirsiniz.
 
 ad: "Ayşe Yılmaz"
-kademe: yuksek-lisans        # lab-basi | doktora | yuksek-lisans | mezun | uye
+kademe: yuksek-lisans        # lab-basi | doktora | yuksek-lisans (lisansüstü) | mezun
 sira: 20                     # aynı gruptaki sıralama; küçük sayı önce gelir
 
 konular: [gunisigi]         # gunisigi | konfor | enerji | mikroiklim | kinetik | uretken (birden çok olabilir)

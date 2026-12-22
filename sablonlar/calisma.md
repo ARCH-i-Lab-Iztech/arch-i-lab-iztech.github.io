@@ -5,11 +5,12 @@
 # "#" ile başlayan satırlar açıklamadır. Kullanmadığınız satırları silebilirsiniz.
 
 baslik: "Çalışmanın adı"
-tur: kod                     # kod | yayin | proje | veri
+tur: kod                     # kod | yayin | proje | veri   (yayın ise aşağıdaki "yayin_turu" satırını da doldurun)
 tarih: 2026-11-17            # yayın ya da yükleme tarihi (YYYY-AA-GG)
 uyeler: [ayse-yilmaz]        # üye dosyalarının adları (.md olmadan); birden çok: [ayse-yilmaz, pelin-avci]
 
 # Konu etiketleri: ana sayfadaki "Konu × Yöntem" tablosu bunlara göre süzer ve sayar.
+# Yalnızca aşağıda yazılı değerler geçerlidir; başka bir yazım etiket olarak görünmez.
 konu: [mikroiklim]           # gunisigi | konfor | enerji | mikroiklim | kinetik | uretken   (birden çok olabilir: [gunisigi, enerji])
 yontem: [bilisimsel]         # bilisimsel | performans | ogrenme | optimizasyon   (birden çok olabilir)
 
@@ -18,8 +19,8 @@ aciklama_en: "One or two sentence description."
 
 baglanti: "https://github.com/kullanici-adi/repo-adi"   # kod için GitHub reposu; proje/veri için ilgili sayfa
 
-# Yalnızca yayınlar için:
-# yayin_turu: makale          # makale | konferans | kitap-bolumu | kitap | tez
+# Yalnızca yayınlar için (tur: yayin ise bu satırların başındaki "#" işaretini kaldırın):
+# yayin_turu: makale          # makale | konferans | kitap-bolumu | kitap | tez  (Çalışmalar sayfasındaki "Yayın türü" düğmeleri buna göre süzer)
 # yazarlar: "A. Yılmaz, B. Ekici"
 # kunye: "Dergi veya konferans adı, cilt(sayı), 2026"
 # doi: "10.xxxx/xxxxx"        # baglanti boşsa DOI bağlantısı kullanılır
