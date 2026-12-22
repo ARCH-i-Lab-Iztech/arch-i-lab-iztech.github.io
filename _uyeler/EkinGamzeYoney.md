@@ -15,7 +15,7 @@ alan_en: "Thesis topic or research area, one line"
 ozet_tr: "İki üç cümlelik kısa tanıtım."
 ozet_en: "A short two or three sentence introduction."
 
-github: "ekin"      # yalnızca kullanıcı adı, bağlantı değil
+github: "ekomastik"      # yalnızca kullanıcı adı, bağlantı değil
 orcid: "[0000-0000-0000-0000]"
 scholar: "https://scholar.google.com/citations?user=GQxmvKkAAAAJ&hl=en&oi=ao"                  # Google Scholar profil bağlantısı
 researchgate: ""
