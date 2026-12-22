@@ -27,6 +27,20 @@
 {{ content }}
 </main>
 {% include footer.html %}
+  <div class="kap" style="text-align:right;padding:10px 0 18px;font:12px/1.4 'IBM Plex Mono',ui-monospace,monospace;color:#655a52">
+  <span class="l-tr">Ziyaret</span><span class="l-en" lang="en">Visits</span>: <span id="ziyaret-sayisi">–</span>
+</div>
+<script data-goatcounter="https://archilab.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  var e = document.getElementById('ziyaret-sayisi');
+  if (!e) return;
+  fetch('https://archilab.goatcounter.com/counter/TOTAL.json')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) { if (d && d.count) e.textContent = d.count; })
+    .catch(function () {});
+})();
+</script>
 {%- if page.sahne %}
 <script src="{{ '/assets/js/sahne.js' | relative_url }}"></script>
 {%- endif %}
