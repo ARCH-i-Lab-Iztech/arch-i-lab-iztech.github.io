@@ -11,7 +11,8 @@ sira: 1
 # ozet_en: ""
 # github: ""            # yalnızca kullanıcı adı
 # orcid: ""             # örn. 0000-0000-0000-0000
-# scholar: ""           # https://scholar.google.com.tr/citations?user=VvjSj_4AAAAJ&hl=en&oi=ao  researchgate: ""
+# scholar: ""           # https://scholar.google.com.tr/citations?user=VvjSj_4AAAAJ&hl=en&oi=ao  
+# researchgate: ""
 # linkedin: ""
 # eposta: ""
 # foto: /assets/img/uyeler/berk-ekici.jpg
