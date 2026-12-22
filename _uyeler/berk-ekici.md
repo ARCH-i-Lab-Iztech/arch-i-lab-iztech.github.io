@@ -15,5 +15,5 @@ scholar: "https://scholar.google.com.tr/citations?user=VvjSj_4AAAAJ&hl=en&oi=ao"
 # researchgate: ""
 # linkedin: ""
 # eposta: ""
-# foto: /assets/img/uyeler/berk-ekici.jpg
+foto: /assets/img/uyeler/berk-ekici.jpg
 ---
