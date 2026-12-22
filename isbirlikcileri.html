@@ -10,9 +10,10 @@ baslik_sekme: İş birlikçileri
 </section>
 
 <section class="kap bolum-grup yigin">
-  {%- if site.data.isbirlikcileri.size > 0 %}
+  {%- if site.isbirlikcileri.size > 0 %}
   <div class="kart-izgara uc">
-    {%- for c in site.data.isbirlikcileri %}
+    {%- assign liste = site.isbirlikcileri | sort: "sira" %}
+    {%- for c in liste %}
     {%- assign isim = c.ad | remove: "Prof. " | remove: "Doç. " | remove: "Dr. " | remove: "Öğr. Üyesi " | split: " " -%}
     <article class="uye-kart">
       <div class="uye-ust">
