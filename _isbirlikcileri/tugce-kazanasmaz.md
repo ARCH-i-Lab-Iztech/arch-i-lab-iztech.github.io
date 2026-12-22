@@ -16,5 +16,5 @@ konular: [gunisigi, gorsel konfor, enerji etkin tasarim]         # gunisigi | ko
 #orcid: ""
 scholar: "https://scholar.google.com.tr/citations?user=LYFXg0UAAAAJ&hl=tr"
 researchgate: "https://www.researchgate.net/profile/Tugce-Kazanasmaz"
-foto: ""
+foto: /assets/img/uyeler/zehra-tugce-kazanasmaz.jpg   # fotoğrafı bu klasöre yükleyin; kare ve en az 400px olsun
 ---
