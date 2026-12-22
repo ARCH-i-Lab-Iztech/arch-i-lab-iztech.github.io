@@ -25,16 +25,4 @@
   rol_tr: "Eş danışman"
   rol_en: "Co-advisor"
 
-- ad: "Prof. Dr. Ad Soyad"
-  unvan_tr: "Profesör"
-  unvan_en: "Professor"
-  kurum_tr: "İzmir Yüksek Teknoloji Enstitüsü"
-  kurum_en: "Izmir Institute of Technology"
-  rol_tr: "Eş danışman"
-  rol_en: "Co-advisor"
-  alan_tr: "Hesaplamalı tasarım"
-  alan_en: "Computational design"
-  web: "https://..."
-  scholar: "https://scholar.google.com/..."
-  researchgate: ""
-  foto: ""
+
