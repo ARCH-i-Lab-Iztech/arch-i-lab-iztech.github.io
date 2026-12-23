@@ -4,7 +4,7 @@ kademe: doktora
 sira: 103
 # BU SAYFA YER TUTUCUDUR. Aşağıdaki satırları doldurun; "#" kaldırınca satır etkinleşir.
 ad: "Sevim Sevde Güngör"                       # yukarıdaki ad satırını değiştirin
-kademe: yuksek-lisans                # doktora | yuksek-lisans | mezun
+kademe: doktora               # doktora | yuksek-lisans | mezun
 konular: [gunisigi, enerji, konfor]          # gunisigi | konfor | enerji | mikroiklim | kinetik | uretken
 # alan_tr: ""
 # alan_en: ""
