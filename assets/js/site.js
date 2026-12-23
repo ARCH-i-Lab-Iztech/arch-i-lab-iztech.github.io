@@ -69,7 +69,6 @@
     }
     var araKutu = alan.querySelector('[data-ara-kutu]');
     var sayEl = alan.querySelector('[data-say]');
-    var gruplar = alan.querySelectorAll('[data-yil-grup]');
     var zaman = alan.querySelector('[data-zaman]');
     var yillar = [], yilSayi = {};
     ogeler.forEach(function (o) {
@@ -155,12 +154,6 @@
         var goster = (!secim.konu || ko.indexOf(secim.konu) > -1) && (!secim.yontem || yo.indexOf(secim.yontem) > -1) && (!secim.alt || o.getAttribute('data-alt') === secim.alt) && yilTamam && araTamam;
         o.hidden = !goster;
         if (goster) gorunen++;
-      });
-      gruplar.forEach(function (g) {
-        var n = g.querySelectorAll('[data-konu]:not([hidden])').length;
-        g.hidden = n === 0;
-        var sy = g.querySelector('[data-yil-sayi]');
-        if (sy) sy.textContent = en ? (n + (n === 1 ? ' work' : ' works')) : (n + ' çalışma');
       });
       if (sayEl) sayEl.textContent = en ? (gorunen + ' / ' + ogeler.length + ' works listed') : (gorunen + ' / ' + ogeler.length + ' çalışma listeleniyor');
       if (araKutu) araKutu.placeholder = araKutu.getAttribute(en ? 'data-ph-en' : 'data-ph-tr');

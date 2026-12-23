@@ -4,7 +4,7 @@ kademe: lab-basi
 sira: 1
 unvan_tr: Öğretim Üyesi      # örn. "Doç. Dr., İYTE Mimarlık Fakültesi" (boşsa "Lab Head" yazar)
 unvan_en: Assistant Professor  
-# konular: []          # gunisigi | konfor | enerji | mikroiklim | kinetik | uretken
+# konular: []          # gunisigi | konfor | enerji | mikroiklim | kinetik | uretken | aydinlatma | bilissel | cfd
 # alan_tr: ""           # araştırma alanları, tek satır
 # alan_en: ""
 # ozet_tr: ""           # iki üç cümlelik kısa tanıtım
@@ -16,4 +16,9 @@ researchgate: https://www.researchgate.net/profile/Berk-Ekici
 linkedin: https://www.linkedin.com/in/berkekici/ 
 eposta: berkekici@iyte.edu.tr
 foto: /assets/img/uyeler/berk-ekici.jpg
+# --- Labdaki süre (isteğe bağlı; satırın başındaki "#" işaretini kaldırınca etkinleşir) ---
+# baslangic: 2024           # lab'a katıldığı yıl  → "2024'ten beri"
+# bitis: 2026               # ayrıldıysa / mezun olduysa yıl → "2024–2026 arasında lab üyesi"
+# onceki_tr: ""             # örn. "Önceden yüksek lisans (2021–2023)"; kartta italik görünür
+# onceki_en: ""             # örn. "Previously MSc student (2021–2023)"
 ---

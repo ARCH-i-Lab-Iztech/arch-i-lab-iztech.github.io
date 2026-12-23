@@ -417,8 +417,3 @@ html { scroll-behavior: smooth; }
 .ara input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 15px; color: var(--metin); padding: 10px 0; outline: none; }
 .say { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--soluk); }
 
-.yil-baslik { display: flex; align-items: center; gap: 14px; margin: 34px 0 14px; }
-.yil-baslik h3 { margin: 0; font-family: var(--font-baslik); font-weight: 300; font-size: 34px; line-height: 1; }
-.yil-baslik > span:last-child { font-family: var(--mono); font-size: 12px; color: var(--soluk); }
-.yil-baslik::after { content: ""; flex: 1; height: 1px; background: var(--cizgi); order: 9; }
-.yil-baslik .yd { width: 11px; height: 11px; border-radius: 50%; background: var(--vurgu); flex: none; }
