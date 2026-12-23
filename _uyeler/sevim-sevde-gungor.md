@@ -1,15 +1,15 @@
 ---
 ad: "Sevim Sevde Güngör"
-kademe: MASTER RESEARCHER
+kademe: yuksek-lisans
 sira: 103
 # BU SAYFA YER TUTUCUDUR. Aşağıdaki satırları doldurun; "#" kaldırınca satır etkinleşir.
 ad: "Sevim Sevde Güngör"                       # yukarıdaki ad satırını değiştirin
 kademe: yuksek-lisans                # doktora | yuksek-lisans | mezun
-# konular: [gunisigi, enerji]          # gunisigi | konfor | enerji | mikroiklim | kinetik | uretken
+konular: [gunisigi, enerji, konfor]          # gunisigi | konfor | enerji | mikroiklim | kinetik | uretken
 # alan_tr: ""
 # alan_en: ""
-# ozet_tr: ""
-# ozet_en: ""
+ozet_tr: "Gün ışığı ve aydınlatma hesaplamaları, enerji performansı, kullanıcı konforu, sanal gerçeklik simülasyonları ve akıllı ev sistemleri üzerine çalışan yüksek lisans araştırmacısı."
+ozet_en: "Master's researcher working on daylighting and lighting calculations, energy performance, occupant comfort, virtual reality simulations, and smart home systems."
 github: "SevimSevde"
 orcid: "0009-0004-9889-2162"
 scholar: "https://scholar.google.com/citations?user=Ur4gyDoAAAAJ&hl=tr"
