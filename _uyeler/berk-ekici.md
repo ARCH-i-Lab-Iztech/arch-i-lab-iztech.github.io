@@ -1,9 +1,9 @@
 ---
-ad: "Berk Ekici"
+ad: "Dr. Berk Ekici"
 kademe: lab-basi
 sira: 1
-unvan_tr: Dr. Öğr. Üyesi      # örn. "Doç. Dr., İYTE Mimarlık Fakültesi" (boşsa "Lab Head" yazar)
-unvan_en: Asst. Prof. Dr. 
+unvan_tr: Öğretim Üyesi      # örn. "Doç. Dr., İYTE Mimarlık Fakültesi" (boşsa "Lab Head" yazar)
+unvan_en: Assistant Professor  
 # konular: []          # gunisigi | konfor | enerji | mikroiklim | kinetik | uretken
 # alan_tr: ""           # araştırma alanları, tek satır
 # alan_en: ""

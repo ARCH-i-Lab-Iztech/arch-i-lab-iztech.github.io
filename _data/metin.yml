@@ -2,8 +2,8 @@
 nav_hakkinda:   { tr: "Hakkında",   en: "About" }
 nav_arastirma:  { tr: "Araştırma",  en: "Research" }
 nav_uyeler:     { tr: "Üyeler",     en: "Members" }
-nav_isbirlikcileri: { tr: "İş birlikçileri", en: "Collaborators" }
-nav_calismalar: { tr: "Çalışmalar", en: "Work" }
+nav_isbirlikcileri: { tr: "İşbirliği", en: "Collaboration" }
+nav_calismalar: { tr: "Çalışmalar", en: "Works" }
 nav_haberler:   { tr: "Haberler",   en: "News" }
 ana_menu:       { tr: "Ana menü",   en: "Main menu" }
 dil:            { tr: "Dil",        en: "Language" }
@@ -51,7 +51,7 @@ arastirma_konulari: { tr: "Araştırma konuları", en: "Research topics" }
 onay_notu:      { tr: "Bu sayfada yalnızca Lab Head tarafından onaylanmış çalışmalar yer alır.", en: "Only work approved by the Lab Head appears on this page." }
 sayfa_bulunamadi: { tr: "Aradığınız sayfa bulunamadı.", en: "We couldn't find that page." }
 ana_sayfaya_don: { tr: "Ana sayfaya dön", en: "Back to the home page" }
-isbirlikcileri_ust: { tr: "İş birlikçileri", en: "Collaborators" }
-isbirlikcileri_baslik: { tr: "Birlikte çalıştığımız hocalar", en: "Faculty we work with" }
-isbirlikcileri_giris: { tr: "Tez ve projelerimize eş danışman olarak katkı veren hocalarımız.", en: "Faculty who contribute to our theses and projects as co-advisors." }
+isbirlikcileri_ust: { tr: "İşbirliği", en: "Collaboration" }
+isbirlikcileri_baslik: { tr: "İşbirliği yaptığımız hocalarımız", en: "Faculty we work with" }
+isbirlikcileri_giris: { tr: "Projeler, tezler ve yayınlarda birlikte çalıştığımız hocalarımız ", en: "Faculty we have worked with on projects, theses, and publications." }
 henuz_isbirlikci_yok: { tr: "Henüz iş birlikçi eklenmedi.", en: "No collaborators added yet." }

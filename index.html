@@ -88,13 +88,13 @@ sahne: true
   <script type="application/json" id="sahne-veri">{{ site.data.elemanlar | jsonify }}</script>
 </section>
 
-<section id="arastirma" class="kap bolum-konu yigin" data-matris-alani>
+<section id="research" class="kap bolum-konu yigin" data-matris-alani>
   <div class="baslik-satir">
     <div class="baslik-blok">
       <p class="ust-etiket">{% include t.html k="arastirma_konulari" %}</p>
       <h2 class="bolum-baslik">{% include iki.html tr=lab.odak_baslik.tr en=lab.odak_baslik.en %}</h2>
     </div>
-    <a class="guclu baglanti-pad" href="{{ '/calismalar/' | relative_url }}">{% include t.html k="tum_calismalar" %}</a>
+    <a class="guclu baglanti-pad" href="{{ '/works/' | relative_url }}">{% include t.html k="tum_calismalar" %}</a>
   </div>
   {% include matris.html %}
   {%- assign calismalar = site.calismalar | sort: "tarih" | reverse -%}
@@ -108,7 +108,7 @@ sahne: true
   {%- endif %}
 </section>
 
-<section id="hakkinda" class="ikinci-bant">
+<section id="about" class="ikinci-bant">
   <div class="kap bolum iki-kolon">
     <div class="kolon-dar">
       <p class="ust-etiket">{% include t.html k="hakkinda" %}</p>
@@ -142,7 +142,7 @@ sahne: true
       <p class="ust-etiket">{% include t.html k="duyurular_haberler" %}</p>
       <h2 class="bolum-baslik">{% include t.html k="labdan_haberler" %}</h2>
     </div>
-    <a class="guclu baglanti-pad" href="{{ '/haberler/' | relative_url }}">{% include t.html k="tum_haberler" %}</a>
+    <a class="guclu baglanti-pad" href="{{ '/news/' | relative_url }}">{% include t.html k="tum_haberler" %}</a>
   </div>
   {%- assign haberler = site.haberler | sort: "date" | reverse -%}
   {%- if haberler.size > 0 %}

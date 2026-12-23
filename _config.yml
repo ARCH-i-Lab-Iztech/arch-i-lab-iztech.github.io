@@ -11,10 +11,10 @@ lang: tr
 
 # --- İletişim (alt bilgide görünür) ----------------------------------
 iletisim:
-  eposta: ""                       # örn. archilab@iyte.edu.tr  (boş bırakılırsa gösterilmez)
-  github: "arch-i-lab"             # GitHub organizasyon adı
-  adres_tr: "İzmir Yüksek Teknoloji Enstitüsü, Mimarlık Fakültesi, Gülbahçe, Urla, İzmir"
-  adres_en: "Izmir Institute of Technology, Faculty of Architecture, Gülbahçe, Urla, Izmir, Türkiye"
+  eposta: "berkekici@iyte.edu.tr"                       # örn. archilab@iyte.edu.tr  (boş bırakılırsa gösterilmez)
+  github: "ARCH-i-Lab-Iztech"             # GitHub organizasyon adı
+  adres_tr: "İzmir Yüksek Teknoloji Enstitüsü, Mimarlık Fakültesi, Gülbahçe, 35430 Urla, İzmir, Türkiye"
+  adres_en: "Izmir Institute of Technology, Faculty of Architecture, Gülbahçe, 35430 Urla, Izmir, Türkiye"
 
 # --- Renkler ---------------------------------------------------------
 # Bir renk kodunu değiştirmek bütün sitede o rengi değiştirir.
@@ -35,12 +35,12 @@ tema:
 collections:
   uyeler:
     output: true
-    permalink: /uyeler/:name/
+    permalink: /members/:name/
   calismalar:
     output: false
   haberler:
     output: true
-    permalink: /haberler/:name/
+    permalink: /news/:name/
   isbirlikcileri:
     output: false
 defaults:

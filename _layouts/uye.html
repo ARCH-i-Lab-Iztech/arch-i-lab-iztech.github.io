@@ -8,7 +8,7 @@ layout: default
 {%- assign calismalar = site.calismalar | where_exp: "c", "c.uyeler contains uslug" | sort: "tarih" | reverse -%}
 <section class="koyu-bant">
   <div class="kap uye-bas">
-    <a class="koyu-link geri" href="{{ '/uyeler/' | relative_url }}">{% include t.html k="tum_uyeler" %}</a>
+    <a class="koyu-link geri" href="{{ '/members/' | relative_url }}">{% include t.html k="tum_uyeler" %}</a>
     <div class="uye-bas-ic">
       {%- if u.foto %}
       <img class="foto foto-buyuk" src="{{ u.foto | relative_url }}" alt="{{ u.ad }}" width="152" height="152">

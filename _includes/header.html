@@ -4,12 +4,12 @@
   <div class="kap ust-ic">
     <a class="marka" href="{{ '/' | relative_url }}">{% include logo-yazi.html %}</a>
     <nav class="menu" aria-label="Ana menü">
-      <a href="{{ '/#hakkinda' | relative_url }}">{% include t.html k="nav_hakkinda" %}</a>
-      <a href="{{ '/#arastirma' | relative_url }}">{% include t.html k="nav_arastirma" %}</a>
-      <a href="{{ '/uyeler/' | relative_url }}"{% if u contains '/uyeler/' %} aria-current="page"{% endif %}>{% include t.html k="nav_uyeler" %}</a>
-      <a href="{{ '/isbirlikcileri/' | relative_url }}"{% if u contains '/isbirlikcileri/' %} aria-current="page"{% endif %}>{% include t.html k="nav_isbirlikcileri" %}</a>
-      <a href="{{ '/calismalar/' | relative_url }}"{% if u contains '/calismalar/' %} aria-current="page"{% endif %}>{% include t.html k="nav_calismalar" %}</a>
-      <a href="{{ '/haberler/' | relative_url }}"{% if u contains '/haberler/' %} aria-current="page"{% endif %}>{% include t.html k="nav_haberler" %}</a>
+      <a href="{{ '/#about' | relative_url }}">{% include t.html k="nav_hakkinda" %}</a>
+      <a href="{{ '/#research' | relative_url }}">{% include t.html k="nav_arastirma" %}</a>
+      <a href="{{ '/members/' | relative_url }}"{% if u contains '/members/' %} aria-current="page"{% endif %}>{% include t.html k="nav_uyeler" %}</a>
+      <a href="{{ '/collaboration/' | relative_url }}"{% if u contains '/collaboration/' %} aria-current="page"{% endif %}>{% include t.html k="nav_isbirlikcileri" %}</a>
+      <a href="{{ '/works/' | relative_url }}"{% if u contains '/work/' %} aria-current="page"{% endif %}>{% include t.html k="nav_calismalar" %}</a>
+      <a href="{{ '/news/' | relative_url }}"{% if u contains '/news/' %} aria-current="page"{% endif %}>{% include t.html k="nav_haberler" %}</a>
       <div class="dil" role="group" aria-label="Dil / Language">
         <button type="button" data-dil="tr" aria-pressed="true">TR</button>
         <button type="button" data-dil="en" aria-pressed="false">EN</button>
