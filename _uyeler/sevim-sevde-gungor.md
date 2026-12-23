@@ -12,9 +12,9 @@ kademe: yuksek-lisans                # doktora | yuksek-lisans | mezun
 # ozet_en: ""
 github: "SevimSevde"
 orcid: "0009-0004-9889-2162"
-# scholar: "https://scholar.google.com/citations?user=Ur4gyDoAAAAJ&hl=tr"
+scholar: "https://scholar.google.com/citations?user=Ur4gyDoAAAAJ&hl=tr"
 # researchgate: ""
-# linkedin: ""
+linkedin: "https://www.linkedin.com/in/sevim-sevde-g%C3%BCng%C3%B6r-668244268/"
 # eposta: ""
-# foto: /assets/img/uyeler/uye-03.jpg
+foto: /assets/img/uyeler/sevim-sevde-gungor.jpg
 ---
