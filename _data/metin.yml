@@ -43,7 +43,7 @@ yontem:         { tr: "Yöntem", en: "Method" }
 suzgeci_temizle: { tr: "Süzgeci temizle", en: "Clear filter" }
 gosterilen:     { tr: "Gösterilen", en: "Showing" }
 konu_ile_yok:   { tr: "Bu konuda henüz çalışma yok.", en: "No work on this topic yet." }
-sahne_baslik:   { tr: "Beş yapı öğesi, dört yöntem", en: "Five building elements, four methods" }
+sahne_baslik:   { tr: "Beş yapı öğesi, beş yöntem", en: "Five building elements, five methods" }
 eleman_etiket:  { tr: "Yapı öğesi", en: "Building element" }
 sahne_aciklama: { tr: "Sahne temsilidir: üretilen yerleşimler, güneş değerleri ve tahminler tarayıcıda basit kurallarla hesaplanır. Lab'ın yöntemlerini göstermek içindir, gerçek bir analiz değildir.", en: "The scene is illustrative: generated layouts, solar values and predictions are computed in your browser with simple rules. It shows the lab's methods; it is not a real analysis." }
 yeniden_uret:   { tr: "Yeniden üret", en: "Regenerate" }

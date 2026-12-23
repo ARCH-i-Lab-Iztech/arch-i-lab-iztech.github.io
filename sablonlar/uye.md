@@ -9,7 +9,7 @@ ad: "Ayşe Yılmaz"
 kademe: yuksek-lisans        # lab-basi | doktora | yuksek-lisans (lisansüstü) | mezun
 sira: 20                     # aynı gruptaki sıralama; küçük sayı önce gelir
 
-konular: [gunisigi]         # gunisigi | konfor | enerji | mikroiklim | kinetik | uretken (birden çok olabilir)
+konular: [gunisigi]         # gunisigi | konfor | enerji | mikroiklim | kinetik | uretken | aydinlatma | bilissel | cfd (birden çok olabilir)
 alan_tr: "Tez konusu veya araştırma alanı, tek satır"
 alan_en: "Thesis topic or research area, one line"
 ozet_tr: "İki üç cümlelik kısa tanıtım."

@@ -30,3 +30,18 @@
   en: "Generative AI and design generation"
   kisa_tr: "Plan ve biçim üretimi, öğrenen tasarım sistemleri"
   kisa_en: "Plan and form generation, learning design systems"
+- id: aydinlatma
+  tr: "Aydınlatma ve ışık ortamı"
+  en: "Lighting and luminous environment"
+  kisa_tr: "Yapay aydınlatma, ışık kalitesi, görsel ortam"
+  kisa_en: "Electric lighting, light quality, visual environment"
+- id: bilissel
+  tr: "Bilişsel performans"
+  en: "Cognitive performance"
+  kisa_tr: "Mekânın dikkat, odaklanma ve verime etkisi"
+  kisa_en: "How space affects attention, focus and productivity"
+- id: cfd
+  tr: "Hesaplamalı akışkanlar dinamiği (CFD)"
+  en: "Computational fluid dynamics (CFD)"
+  kisa_tr: "Rüzgâr, hava akışı, havalandırma simülasyonu"
+  kisa_en: "Wind, airflow and ventilation simulation"

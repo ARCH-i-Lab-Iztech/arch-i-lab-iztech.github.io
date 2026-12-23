@@ -1,4 +1,4 @@
-# Lab'ın dört araştırma yöntemi. Çalışma dosyalarındaki "yontem:" alanı bu kimlikleri kullanır.
+# Lab'ın beş araştırma yöntemi. Çalışma dosyalarındaki "yontem:" alanı bu kimlikleri kullanır.
 # Ana sayfadaki sahnenin panel metinleri _data/elemanlar.yml dosyasındadır.
 - id: bilisimsel
   tr: "Bilişimsel tasarım"
@@ -20,3 +20,8 @@
   en: "Design optimization"
   kisa_tr: "Çelişen hedefler arasında en iyiyi ara"
   kisa_en: "Search for the best among competing goals"
+- id: vr
+  tr: "Sanal gerçeklik (VR)"
+  en: "Virtual reality (VR)"
+  kisa_tr: "Tasarımın içinde dolaş, göz hizasında karar ver"
+  kisa_en: "Walk inside the design, decide at eye level"

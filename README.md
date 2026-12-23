@@ -26,7 +26,7 @@ Kod bilmenize gerek yok. Bütün içerik basit metin dosyalarında duruyor.
 | `_haberler/` | Her haber/duyuru için bir dosya |
 | `assets/img/` | Fotoğraflar ve görseller (`uyeler/`, `calismalar/`, `haberler/`) |
 | `_data/lab.yml` | Ana sayfadaki lab metinleri (Hakkında, Vizyon) |
-| `_data/yontemler.yml`, `_data/konular.yml` | Dört yöntem ve altı araştırma konusu; adları ve kısa açıklamaları |
+| `_data/yontemler.yml`, `_data/konular.yml` | Beş yöntem ve dokuz araştırma konusu; adları ve kısa açıklamaları |
 | `_data/elemanlar.yml` | Ana sayfadaki sahnenin beş yapı öğesi (ada, cephe, çatı, avlu, plan) ve her öğe için panel metinleri |
 | `assets/js/sahne.js` | Ana sayfadaki etkileşimli ada sahnesi |
 | `_config.yml` | Renkler ve iletişim bilgileri |
@@ -53,8 +53,8 @@ Bitti. Berk Hoca onaylayınca çalışma hem sizin sayfanızda hem Çalışmalar
 
 Ana sayfadaki **Konu × Yöntem** tablosu çalışmaları bu iki satıra göre sayar ve süzer:
 
-- `konu:` → `gunisigi`, `konfor`, `enerji` (PV dahil), `mikroiklim`, `kinetik`, `uretken` (üretken yapay zekâ)
-- `yontem:` → `bilisimsel`, `performans`, `ogrenme` (makine öğrenimi), `optimizasyon`
+- `konu:` → `gunisigi`, `konfor`, `enerji` (PV dahil), `mikroiklim`, `kinetik`, `uretken` (üretken yapay zekâ), `aydinlatma` (aydınlatma ve ışık ortamı), `bilissel` (bilişsel performans), `cfd` (hesaplamalı akışkanlar dinamiği)
+- `yontem:` → `bilisimsel`, `performans`, `ogrenme` (makine öğrenimi), `optimizasyon`, `vr` (sanal gerçeklik)
 
 Birden çok değer yazılabilir: `yontem: [ogrenme, performans]`. Tablodaki bir karta tıklanınca adres de değişir (örneğin `?yontem=ogrenme`). Bu adresi paylaşırsanız sayfa doğrudan o konuyla açılır.
 
@@ -93,4 +93,4 @@ Dosyadaki bir yazım hatası (örneğin kapanmayan bir tırnak) sitenin güncell
 
 ## Ana sayfadaki sahne
 
-Sahne beş yapı öğesini (ada, cephe, çatı, avlu, plan) dört yöntemle gösterir. Panel metinleri `_data/elemanlar.yml` dosyasındadır; çizimler `assets/js/sahne.js` içinde, tarayıcıda üretilir. Sahnedeki sayılar temsilidir, gerçek bir analizin çıktısı değildir. Adrese `?eleman=cati&yontem=ogrenme` eklenirse sayfa doğrudan o öğe ve yöntemle açılır (öğe kodları: `ada`, `cephe`, `cati`, `avlu`, `plan`).
+Sahne beş yapı öğesini (ada, cephe, çatı, avlu, plan) beş yöntemle (bilişimsel tasarım, performans, makine öğrenimi, optimizasyon, VR) gösterir. Panel metinleri `_data/elemanlar.yml` dosyasındadır; çizimler `assets/js/sahne.js` içinde, tarayıcıda üretilir. Sahnedeki sayılar temsilidir, gerçek bir analizin çıktısı değildir. Adrese `?eleman=cati&yontem=ogrenme` eklenirse sayfa doğrudan o öğe ve yöntemle açılır (öğe kodları: `ada`, `cephe`, `cati`, `avlu`, `plan`).

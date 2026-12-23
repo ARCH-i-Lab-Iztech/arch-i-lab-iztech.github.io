@@ -1,6 +1,6 @@
 /* ARCH~i Lab – ana sayfa sahnesi
    Tarayıcıda, kurallarla beş yapı öğesi çizer: ada, cephe, çatı, avlu ve plan.
-   Dört yöntem sekmesi her öğenin davranışını değiştirir.
+   Beş yöntem sekmesi her öğenin davranışını değiştirir.
    Değerler temsilidir; gerçek bir analiz değildir. */
 (function () {
   var kok = document.querySelector('[data-sahne]');
@@ -53,7 +53,7 @@
   var KAT = 3.2;
   var C30 = Math.cos(Math.PI / 6), S30 = 0.5;
   var gorunum = { s: 4, ox: 0, oy: 0 };
-  function P(x, y, z) { return [gorunum.ox + (x - y) * C30 * gorunum.s, gorunum.oy + (x + y) * S30 * gorunum.s - z * gorunum.s]; }
+  function P(x, y, z) { if (x && x.length) { z = x[2]; y = x[1]; x = x[0]; } return [gorunum.ox + (x - y) * C30 * gorunum.s, gorunum.oy + (x + y) * S30 * gorunum.s - z * gorunum.s]; }
   function cokgen(noktalar, dolgu, kenar, kalinlik) {
     ctx.beginPath();
     noktalar.forEach(function (p, i) { if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); });
@@ -114,7 +114,7 @@
     return gol;
   }
 
-  var durum = { eleman: 'ada', mod: 'bilisimsel', model: null, derece: 25, buyume: 1, vurgulu: -1, seed: 0, carpan: null, secili: 0, varyant: {} };
+  var durum = { eleman: 'ada', mod: 'bilisimsel', model: null, derece: 25, bakis: 35, bakisElle: false, buyume: 1, vurgulu: -1, seed: 0, carpan: null, secili: 0, varyant: {} };
   var EL = {};
   var ease = function (g) { return 1 - Math.pow(1 - g, 3); };
 
@@ -880,12 +880,61 @@
     e.ogeler(durum.model).forEach(function (o, i) { yaziKutu(pj(o.w), o.yazi, i === durum.vurgulu); });
     ctx.restore();
   }
+
+  // ---- VR: göz hizasında bakış (görüş alanı konisi) -----------------------------
+  var VR_YARICAP = { ada: 17, cephe: 9, cati: 11, avlu: 13, plan: 3.4 }, VR_GORUS = 110, VR_GOZ = 1.6;
+  // Gözlemcinin durduğu nokta [x, y, zemin yüksekliği]: cephede cephenin önü, çatıda çatı terasının üstü
+  function vrNokta() {
+    return { ada: [W / 2, D / 2, 0], cephe: [CW / 2, CD + 8, 0], cati: [RW / 2, RD / 2, RH], avlu: [AW / 2, AD / 2, 0], plan: [PW / 2, PD / 2, 0] }[durum.eleman];
+  }
+  function vrKoni(a) {
+    var d = ((a - durum.bakis) % 360 + 540) % 360 - 180;
+    return Math.abs(d) <= VR_GORUS / 2;
+  }
+  function vrGorunen(m) {
+    var e = aktif(), mc = vrNokta(), r = VR_YARICAP[durum.eleman] || 10, liste = e.ogeler ? e.ogeler(m) : [], n = 0;
+    liste.forEach(function (o) {
+      var dx = o.w[0] - mc[0], dy = o.w[1] - mc[1];
+      if (Math.hypot(dx, dy) <= r * 2.4 && vrKoni(Math.atan2(dy, dx) * 180 / Math.PI)) n++;
+    });
+    return [n, liste.length];
+  }
+  function vrCiz() {
+    var e = aktif(), pj = e.proje || P, mc = vrNokta(), r = VR_YARICAP[durum.eleman] || 10, z = mc[2];
+    var a0 = durum.bakis * Math.PI / 180, yari = VR_GORUS / 2 * Math.PI / 180, adim = 28, i, q;
+    ctx.save();
+    ctx.beginPath(); q = pj([mc[0], mc[1], z]); ctx.moveTo(q[0], q[1]);
+    for (i = 0; i <= adim; i++) {
+      var a = a0 - yari + i * 2 * yari / adim;
+      q = pj([mc[0] + Math.cos(a) * r, mc[1] + Math.sin(a) * r, z]); ctx.lineTo(q[0], q[1]);
+    }
+    ctx.closePath(); ctx.fillStyle = 'rgba(91,74,138,0.20)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(91,74,138,0.75)'; ctx.lineWidth = 1.2; ctx.stroke();
+    var ok = pj([mc[0] + Math.cos(a0) * r * 1.15, mc[1] + Math.sin(a0) * r * 1.15, z]), z0 = pj([mc[0], mc[1], z]), z1 = pj([mc[0], mc[1], z + VR_GOZ * 1.6]);
+    ctx.setLineDash([4, 4]); ctx.strokeStyle = '#5b4a8a'; ctx.beginPath(); ctx.moveTo(z1[0], z1[1]); ctx.lineTo(ok[0], ok[1]); ctx.stroke(); ctx.setLineDash([]);
+    ctx.strokeStyle = '#241e1a'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(z0[0], z0[1]); ctx.lineTo(z1[0], z1[1]); ctx.stroke();
+    var vx = ok[0] - z1[0], vy = ok[1] - z1[1], vl = Math.hypot(vx, vy) || 1; vx /= vl; vy /= vl;
+    ctx.save(); ctx.translate(z1[0], z1[1]); ctx.rotate(Math.atan2(vy, vx));
+    ctx.fillStyle = '#5b4a8a'; ctx.strokeStyle = '#241e1a'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.rect(-5, -7, 12, 14); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(4, -5, 2.5, 10);
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(z0[0], z0[1], 3, 0, Math.PI * 2); ctx.fillStyle = '#241e1a'; ctx.fill();
+    ctx.font = '500 11px "IBM Plex Mono", ui-monospace, monospace'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#5b4a8a'; ctx.fillText('VR · ' + VR_GORUS + '° · ' + fmt(VR_GOZ, 1) + ' m', z1[0] + 12, z1[1] - 8);
+    ctx.restore();
+  }
+  function vrOkuma(m) {
+    var g = vrGorunen(m), d = Math.round(durum.bakis);
+    return dl([[t('Bakış yönü', 'Gaze'), d + '°'], [t('Görüş alanı', 'Field of view'), VR_GORUS + '°'], [t('Göz yüksekliği', 'Eye height'), fmt(VR_GOZ, 1) + ' m'], [t('Görüşteki öğe', 'Elements in view'), g[0] + ' / ' + g[1]]]);
+  }
   function ciz() {
     if (!durum.model) return;
     var boyut = olcekle();
     ctx.clearRect(0, 0, boyut.gen, boyut.yuk);
     aktif().ciz(durum.model, boyut);
     if (durum.mod === 'performans') gunesOku(boyut);
+    if (durum.mod === 'vr') vrCiz();
     if (durum.mod === 'ogrenme' && durum.buyume >= 1) etiketler();
   }
   var buyumeBasla = 0, buyumeNo = 0;
@@ -928,9 +977,9 @@
   function paneliGuncelle() {
     var m = durum.model; if (!m) return;
     var e = aktif(), o;
-    ['bilisimsel', 'performans', 'ogrenme', 'optimizasyon'].forEach(function (mod) {
+    ['bilisimsel', 'performans', 'ogrenme', 'optimizasyon', 'vr'].forEach(function (mod) {
       o = el('[data-okuma="' + mod + '"]'); if (!o) return;
-      var h = e.okuma(mod, m);
+      var h = mod === 'vr' ? vrOkuma(m) : e.okuma(mod, m);
       if (mod === 'performans') h = '<div class="rampa" aria-hidden="true"></div><div class="rampa-uc"><span>' + t(e.rampa[0][0], e.rampa[0][1]) + '</span><span>' + t(e.rampa[1][0], e.rampa[1][1]) + '</span></div>' + h;
       if (mod === 'ogrenme' && h == null) h = varsayilanOgrenme(m);
       o.innerHTML = h || '';
@@ -1110,6 +1159,19 @@
     durum.derece = +gunesKaydir.value;
     yenidenHesapla(); ciz(); paneliGuncelle();
   });
+
+  var bakisKaydir = el('[data-bakis]');
+  if (bakisKaydir) bakisKaydir.addEventListener('input', function () {
+    durum.bakis = +bakisKaydir.value; durum.bakisElle = true;
+    ciz(); var o = el('[data-okuma="vr"]'); if (o && durum.model) o.innerHTML = vrOkuma(durum.model);
+  });
+  // VR modunda, kullanıcı kaydırıcıya dokunana kadar bakış yavaşça döner
+  setInterval(function () {
+    if (durum.mod !== 'vr' || durum.bakisElle || azHareket || document.hidden || !durum.model || durum.buyume < 1) return;
+    durum.bakis = ((durum.bakis + 1.5 + 180) % 360) - 180;
+    if (bakisKaydir) bakisKaydir.value = Math.round(durum.bakis);
+    ciz(); var o = el('[data-okuma="vr"]'); if (o) o.innerHTML = vrOkuma(durum.model);
+  }, 90);
 
   // Öğrenme modunda vurgulanan öğeyi sırayla değiştir
   setInterval(function () {

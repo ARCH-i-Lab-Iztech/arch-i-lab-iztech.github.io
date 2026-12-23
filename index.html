@@ -67,6 +67,10 @@ sahne: true
         {%- elsif y.id == "ogrenme" %}
         <canvas class="ag-tuval" aria-hidden="true"></canvas>
         <div data-okuma="ogrenme" aria-live="polite"></div>
+        {%- elsif y.id == "vr" %}
+        <label class="kaydirici" for="bakis-yonu"><span class="l-tr">Bakış yönü</span><span class="l-en" lang="en">Gaze direction</span></label>
+        <input id="bakis-yonu" type="range" min="-180" max="180" step="1" value="35" data-bakis>
+        <div data-okuma="vr"></div>
         {%- else %}
         <canvas class="pareto-tuval" role="img" aria-label="Pareto: yoğunluk ve güneş erişimi / density vs solar access"></canvas>
         <div class="satir-dugmeler">
