@@ -12,10 +12,10 @@
   grup_en: "PhD"
 # Not: id "yuksek-lisans" olarak kaldı (üye dosyalarındaki kademe: değeri bu), görünen ad değişti.
 - id: yuksek-lisans
-  tr: "Yüksek Lisans"
+  tr: "Master"
   en: "MSc"
-  grup_tr: "Yüksek Lisans"
-  grup_en: "MSc"
+  grup_tr: "Master Adayı"
+  grup_en: "MSc Candidate"
 - id: mezun
   tr: "Mezun"
   en: "Alumnus"
