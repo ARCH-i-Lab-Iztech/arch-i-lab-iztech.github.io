@@ -6,16 +6,16 @@
   grup_tr: "Lab Head"
   grup_en: "Lab Head"
 - id: doktora
-  tr: "Doktora araştırmacısı"
-  en: "PhD researcher"
-  grup_tr: "Doktora araştırmacıları"
-  grup_en: "PhD researchers"
+  tr: "Doktora"
+  en: "PhD"
+  grup_tr: "Doktora"
+  grup_en: "PhD"
 # Not: id "yuksek-lisans" olarak kaldı (üye dosyalarındaki kademe: değeri bu), görünen ad değişti.
 - id: yuksek-lisans
-  tr: "Lisansüstü araştırmacı"
-  en: "Graduate researcher"
-  grup_tr: "Lisansüstü araştırmacılar"
-  grup_en: "Graduate researchers"
+  tr: "Yüksek Lisans
+  en: "Master"
+  grup_tr: "Yüksek Lisans"
+  grup_en: "Master"
 - id: mezun
   tr: "Mezun"
   en: "Alumnus"
