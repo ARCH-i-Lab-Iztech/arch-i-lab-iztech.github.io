@@ -1,12 +1,12 @@
 ---
-ad: "Prof. Dr. Zehra Tuğçe Kazanasmaz"
+ad: "Dr. Zehra Tuğçe Kazanasmaz"
 sira: 1
 unvan_tr: "Profesör"
 unvan_en: "Professor"
 kurum_tr: "İzmir Yüksek Teknoloji Enstitüsü, Mimarlık Fakültesi"
 kurum_en: "Izmir Institute of Technology, Faculty of Architecture"
-rol_tr: "Eş danışman"
-rol_en: "Co-advisor"
+#rol_tr: "Eş danışman"
+#rol_en: "Co-advisor"
 #web: ""
 #orcid: ""
 scholar: "https://scholar.google.com.tr/citations?user=LYFXg0UAAAAJ&hl=tr"
