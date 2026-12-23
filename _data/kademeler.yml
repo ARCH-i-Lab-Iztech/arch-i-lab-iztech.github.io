@@ -1,8 +1,8 @@
 # Üye dosyalarındaki "kademe:" alanının alabileceği değerler ve görünen adları.
 # Üyeler sayfası bu sırayla gruplanır. Boş gruplar sayfada görünmez.
 - id: lab-basi
-  tr: "Lab Head"
-  en: "Lab Head"
+  tr: "Baş Araştırmacı"
+  en: "Principal Investigator"
   grup_tr: "Lab Head"
   grup_en: "Lab Head"
 - id: doktora
