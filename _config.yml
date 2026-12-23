@@ -35,12 +35,12 @@ tema:
 collections:
   uyeler:
     output: true
-    permalink: /uyeler/:name/
+    permalink: /members/:name/
   calismalar:
     output: false
   haberler:
     output: true
-    permalink: /haberler/:name/
+    permalink: /news/:name/
   isbirlikcileri:
     output: false
 defaults:
