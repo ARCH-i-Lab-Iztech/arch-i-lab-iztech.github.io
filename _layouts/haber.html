@@ -4,7 +4,7 @@ layout: default
 {%- assign h = page -%}
 {%- assign kt = site.data.kategoriler | where: "id", h.kategori | first -%}
 <article class="kap haber-sayfa">
-  <a class="geri" href="{{ '/haberler/' | relative_url }}">{% include t.html k="tum_haberlere_don" %}</a>
+  <a class="geri" href="{{ '/news/' | relative_url }}">{% include t.html k="tum_haberlere_don" %}</a>
   <header class="yigin-dar">
     <div class="satir-kucuk">
       <span class="haber-kat">{% include iki.html tr=kt.tr en=kt.en %}</span>
