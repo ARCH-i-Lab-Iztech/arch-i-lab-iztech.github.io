@@ -1,10 +1,10 @@
 ---
-ad: "[MEMBER]"
+ad: "Sevim Sevde Güngör"
 kademe: yuksek-lisans
 sira: 103
 # BU SAYFA YER TUTUCUDUR. Aşağıdaki satırları doldurun; "#" kaldırınca satır etkinleşir.
-ad: "Ad Soyad"                       # yukarıdaki ad satırını değiştirin
-# kademe: yuksek-lisans                # doktora | yuksek-lisans | mezun
+ad: "Sevim Sevde Güngör"                       # yukarıdaki ad satırını değiştirin
+kademe: yuksek-lisans                # doktora | yuksek-lisans | mezun
 # konular: [gunisigi, enerji]          # gunisigi | konfor | enerji | mikroiklim | kinetik | uretken
 # alan_tr: ""
 # alan_en: ""
