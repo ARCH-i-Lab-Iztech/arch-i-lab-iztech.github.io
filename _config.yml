@@ -13,8 +13,8 @@ lang: tr
 iletisim:
   eposta: "berkekici@iyte.edu.tr"                       # örn. archilab@iyte.edu.tr  (boş bırakılırsa gösterilmez)
   github: "ARCH-i-Lab-Iztech"             # GitHub organizasyon adı
-  adres_tr: "İzmir Yüksek Teknoloji Enstitüsü, Mimarlık Fakültesi, Gülbahçe, Urla, İzmir"
-  adres_en: "Izmir Institute of Technology, Faculty of Architecture, Gülbahçe, Urla, Izmir, Türkiye"
+  adres_tr: "İzmir Yüksek Teknoloji Enstitüsü, Mimarlık Fakültesi, Gülbahçe, 35430 Urla, İzmir, Türkiye"
+  adres_en: "Izmir Institute of Technology, Faculty of Architecture, Gülbahçe, 35430 Urla, Izmir, Türkiye"
 
 # --- Renkler ---------------------------------------------------------
 # Bir renk kodunu değiştirmek bütün sitede o rengi değiştirir.
