@@ -3,7 +3,7 @@ ad: "[MEMBER]"
 kademe: yuksek-lisans
 sira: 103
 # BU SAYFA YER TUTUCUDUR. Aşağıdaki satırları doldurun; "#" kaldırınca satır etkinleşir.
-# ad: "Ad Soyad"                       # yukarıdaki ad satırını değiştirin
+ad: "Ad Soyad"                       # yukarıdaki ad satırını değiştirin
 # kademe: yuksek-lisans                # doktora | yuksek-lisans | mezun
 # konular: [gunisigi, enerji]          # gunisigi | konfor | enerji | mikroiklim | kinetik | uretken
 # alan_tr: ""
