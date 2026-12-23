@@ -55,3 +55,4 @@ isbirlikcileri_ust: { tr: "İşbirliği", en: "Collaboration" }
 isbirlikcileri_baslik: { tr: "İşbirliği yaptığımız hocalarımız", en: "Faculty we work with" }
 isbirlikcileri_giris: { tr: "Projeler, tezler ve yayınlarda birlikte çalıştığımız hocalarımız ", en: "Faculty we have worked with on projects, theses, and publications." }
 henuz_isbirlikci_yok: { tr: "Henüz iş birlikçi eklenmedi.", en: "No collaborators added yet." }
+tarihsiz:       { tr: "Tarihsiz", en: "Undated" }

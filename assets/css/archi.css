@@ -381,3 +381,44 @@ html { scroll-behavior: smooth; }
 .sahne-panel { max-height: calc(100% - 24px); overflow-y: auto; }
 .mod-metin { font-size: 0.86rem; line-height: 1.45; margin: 0 0 8px; }
 .sahne-panel > * { flex-shrink: 0; }
+
+/* ---- Üyenin labdaki süresi ---- */
+.uye-sure { display: flex; flex-direction: column; gap: 2px; margin-top: 2px; }
+.uye-onceki { font-family: var(--font-i); font-style: italic; font-size: 14px; line-height: 1.4; color: var(--soluk); }
+.uye-beri { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--vurgu); }
+.koyu-bant .uye-sure { margin: 2px 0 6px; }
+.koyu-bant .uye-onceki { color: var(--koyu-soluk); }
+.koyu-bant .uye-beri { color: var(--vurgu-koyu); }
+
+/* ---- Çalışmalar: yıl çubuğu, arama, yıl başlıkları ---- */
+.zaman { margin: 14px 0 22px; padding: 34px 8px 4px; }
+.zaman-ray { position: relative; height: 2px; background: var(--cizgi); margin: 0 14px; }
+.zaman-sec { position: absolute; top: 0; height: 2px; background: var(--vurgu); }
+.zaman-nokta { position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--vurgu); border: 2px solid var(--vurgu); }
+.zaman-nokta.disarda { background: var(--kart); border-color: var(--cizgi); }
+.zaman-yil { user-select: none; position: absolute; top: 16px; transform: translateX(-50%); font-family: var(--mono); font-size: 11px; color: var(--soluk); text-align: center; white-space: nowrap; }
+.zaman-yil i { display: block; font-style: normal; color: var(--vurgu); font-size: 10px; }
+.zaman-yil.gizli { visibility: hidden; }
+.zaman-yil.disarda { opacity: 0.45; }
+.zaman-balon { user-select: none; position: absolute; bottom: 20px; transform: translateX(-50%); background: var(--vurgu); color: #fff; font-family: var(--mono); font-size: 12px; line-height: 1.2; padding: 3px 8px; border-radius: 3px; pointer-events: none; }
+.zaman-balon::after { content: ""; position: absolute; left: 50%; top: 100%; margin-left: -4px; border: 4px solid transparent; border-top-color: var(--vurgu); }
+.zaman .zaman-giris { position: absolute; left: -9px; top: -8px; width: calc(100% + 18px); height: 18px; min-height: 0; margin: 0; padding: 0; background: none; -webkit-appearance: none; appearance: none; pointer-events: none; }
+.zaman-giris::-webkit-slider-runnable-track { background: transparent; height: 18px; }
+.zaman-giris::-moz-range-track { background: transparent; height: 18px; }
+.zaman-giris::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--kart); border: 2px solid var(--vurgu); box-shadow: 0 0 0 4px rgba(176, 58, 40, 0.12); cursor: grab; pointer-events: auto; }
+.zaman-giris::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--kart); border: 2px solid var(--vurgu); box-shadow: 0 0 0 4px rgba(176, 58, 40, 0.12); cursor: grab; pointer-events: auto; }
+.zaman-giris:focus-visible { outline: none; }
+.zaman-giris:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--vurgu); outline-offset: 3px; }
+.zaman-giris:focus-visible::-moz-range-thumb { outline: 2px solid var(--vurgu); outline-offset: 3px; }
+
+.arac { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin: 6px 0 4px; }
+.ara { flex: 1 1 280px; max-width: 420px; display: flex; align-items: center; gap: 10px; background: var(--kart); border: 1px solid var(--cizgi); border-radius: 999px; padding: 0 16px; color: var(--soluk); }
+.ara:focus-within { border-color: var(--metin); }
+.ara input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 15px; color: var(--metin); padding: 10px 0; outline: none; }
+.say { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--soluk); }
+
+.yil-baslik { display: flex; align-items: center; gap: 14px; margin: 34px 0 14px; }
+.yil-baslik h3 { margin: 0; font-family: var(--font-baslik); font-weight: 300; font-size: 34px; line-height: 1; }
+.yil-baslik > span:last-child { font-family: var(--mono); font-size: 12px; color: var(--soluk); }
+.yil-baslik::after { content: ""; flex: 1; height: 1px; background: var(--cizgi); order: 9; }
+.yil-baslik .yd { width: 11px; height: 11px; border-radius: 50%; background: var(--vurgu); flex: none; }

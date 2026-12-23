@@ -63,6 +63,79 @@
     var params = new URLSearchParams(location.search);
     var secim = { konu: params.get('konu') || '', yontem: params.get('yontem') || '', alt: params.get('alt') || '' };
 
+    // --- Yıl çubuğu + arama (çalışmalar sayfası) -------------------
+    function norm(t) {
+      return (t || '').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+    }
+    var araKutu = alan.querySelector('[data-ara-kutu]');
+    var sayEl = alan.querySelector('[data-say]');
+    var gruplar = alan.querySelectorAll('[data-yil-grup]');
+    var zaman = alan.querySelector('[data-zaman]');
+    var yillar = [], yilSayi = {};
+    ogeler.forEach(function (o) {
+      o._ara = norm(o.getAttribute('data-ara'));
+      var y = parseInt(o.getAttribute('data-cal-yil'), 10);
+      o._yil = isNaN(y) ? 0 : y;
+      if (o._yil) yilSayi[o._yil] = (yilSayi[o._yil] || 0) + 1;
+    });
+    Object.keys(yilSayi).forEach(function (y) { yillar.push(parseInt(y, 10)); });
+    yillar.sort(function (a, b) { return a - b; });
+    var ya = 0, yb = Math.max(yillar.length - 1, 0);      // seçili aralık (yillar dizisinde sıra)
+    var araMetin = params.get('ara') || '';
+    if (araKutu) araKutu.value = araMetin;
+    var yilParam = (params.get('yil') || '').split('-');
+    if (yillar.length > 1 && yilParam.length === 2) {
+      var ia = yillar.indexOf(parseInt(yilParam[0], 10)), ib = yillar.indexOf(parseInt(yilParam[1], 10));
+      if (ia > -1 && ib > -1 && ia <= ib) { ya = ia; yb = ib; }
+    }
+    var zGirA, zGirB, zSec, zBalA, zBalB, zRay, zTik = [];
+    function zamanKur() {
+      if (!zaman || yillar.length < 2) return;
+      zaman.hidden = false;
+      zRay = zaman.querySelector('[data-zaman-ray]');
+      zSec = zaman.querySelector('[data-zaman-sec]');
+      zBalA = zaman.querySelector('[data-zaman-bal-a]'); zBalB = zaman.querySelector('[data-zaman-bal-b]');
+      zGirA = zaman.querySelector('[data-zaman-a]'); zGirB = zaman.querySelector('[data-zaman-b]');
+      var n = yillar.length, adim = Math.ceil(n / 8);
+      [zGirA, zGirB].forEach(function (g) { g.min = 0; g.max = n - 1; });
+      yillar.forEach(function (y, i) {
+        var sol = (i / (n - 1) * 100) + '%';
+        var nokta = document.createElement('span'); nokta.className = 'zaman-nokta'; nokta.style.left = sol;
+        zRay.insertBefore(nokta, zSec.nextSibling);
+        var et = document.createElement('span'); et.className = 'zaman-yil'; et.style.left = sol;
+        if (i % adim !== 0 && i !== n - 1) et.classList.add('gizli');
+        et.innerHTML = y + '<i>' + yilSayi[y] + '</i>';
+        zRay.insertBefore(et, zSec.nextSibling);
+        zTik.push({ nokta: nokta, et: et });
+      });
+      function girdi(kim) {
+        var a = parseInt(zGirA.value, 10), b = parseInt(zGirB.value, 10);
+        if (kim === 'a' && a > b) a = b;
+        if (kim === 'b' && b < a) b = a;
+        ya = a; yb = b; yaz(); adresYaz();
+      }
+      zGirA.addEventListener('input', function () { girdi('a'); });
+      zGirB.addEventListener('input', function () { girdi('b'); });
+    }
+    function zamanCiz() {
+      if (!zGirA) return;
+      var n = yillar.length;
+      zGirA.value = ya; zGirB.value = yb;
+      var pa = ya / (n - 1) * 100, pb = yb / (n - 1) * 100;
+      zSec.style.left = pa + '%'; zSec.style.width = (pb - pa) + '%';
+      zBalA.style.left = pa + '%'; zBalB.style.left = pb + '%';
+      zBalA.textContent = yillar[ya]; zBalB.textContent = yillar[yb];
+      zBalA.hidden = zBalB.hidden = false;
+      if (ya === yb) zBalB.hidden = true;
+      zTik.forEach(function (t, i) {
+        var disarda = i < ya || i > yb;
+        t.nokta.classList.toggle('disarda', disarda); t.et.classList.toggle('disarda', disarda);
+      });
+      // iki uç üst üste gelirse sağdaki uç, ortanın sağındaysa soldakini öne al
+      zGirA.style.zIndex = ya > (n - 1) / 2 ? 3 : 1; zGirB.style.zIndex = 2;
+    }
+    function yilKisitli() { return yillar.length > 1 && (ya > 0 || yb < yillar.length - 1); }
+
     function ad(eksen, deger) {
       var k = alan.querySelector('[data-eksen="' + eksen + '"][data-deger="' + deger + '"] .mk-ad');
       if (!k) return deger;
@@ -71,14 +144,27 @@
       return (p || k).textContent.trim();
     }
     function yaz() {
-      var gorunen = 0;
+      var gorunen = 0, en = kok.classList.contains('en');
+      var kisitli = yilKisitli();
+      var araN = norm(araMetin).trim().split(/\s+/).filter(Boolean);
       ogeler.forEach(function (o) {
         var ko = (o.getAttribute('data-konu') || '').split(' ');
         var yo = (o.getAttribute('data-yontem') || '').split(' ');
-        var goster = (!secim.konu || ko.indexOf(secim.konu) > -1) && (!secim.yontem || yo.indexOf(secim.yontem) > -1) && (!secim.alt || o.getAttribute('data-alt') === secim.alt);
+        var yilTamam = !kisitli || (o._yil && o._yil >= yillar[ya] && o._yil <= yillar[yb]);
+        var araTamam = araN.every(function (k) { return o._ara.indexOf(k) > -1; });
+        var goster = (!secim.konu || ko.indexOf(secim.konu) > -1) && (!secim.yontem || yo.indexOf(secim.yontem) > -1) && (!secim.alt || o.getAttribute('data-alt') === secim.alt) && yilTamam && araTamam;
         o.hidden = !goster;
         if (goster) gorunen++;
       });
+      gruplar.forEach(function (g) {
+        var n = g.querySelectorAll('[data-konu]:not([hidden])').length;
+        g.hidden = n === 0;
+        var sy = g.querySelector('[data-yil-sayi]');
+        if (sy) sy.textContent = en ? (n + (n === 1 ? ' work' : ' works')) : (n + ' çalışma');
+      });
+      if (sayEl) sayEl.textContent = en ? (gorunen + ' / ' + ogeler.length + ' works listed') : (gorunen + ' / ' + ogeler.length + ' çalışma listeleniyor');
+      if (araKutu) araKutu.placeholder = araKutu.getAttribute(en ? 'data-ph-en' : 'data-ph-tr');
+      zamanCiz();
       kartlar.forEach(function (k) {
         k.setAttribute('aria-pressed', secim[k.getAttribute('data-eksen')] === k.getAttribute('data-deger') ? 'true' : 'false');
       });
@@ -87,9 +173,10 @@
       if (secim.konu) parca.push(ad('konu', secim.konu));
       if (secim.yontem) parca.push(ad('yontem', secim.yontem));
       if (secim.alt) parca.push(ad('alt', secim.alt));
+      if (kisitli) parca.push(yillar[ya] === yillar[yb] ? String(yillar[ya]) : yillar[ya] + '–' + yillar[yb]);
+      if (araMetin.trim()) parca.push('“' + araMetin.trim() + '”');
       if (durumKutu) {
         durumKutu.hidden = parca.length === 0;
-        var en = kok.classList.contains('en');
         durumMetin.textContent = (en ? 'Showing: ' : 'Gösterilen: ') + parca.join(' × ') + ' (' + gorunen + ')';
       }
     }
@@ -97,6 +184,8 @@
     function adresYaz() {
       var p = new URLSearchParams(location.search);
       ['konu', 'yontem', 'alt'].forEach(function (e) { if (secim[e]) p.set(e, secim[e]); else p.delete(e); });
+      if (yilKisitli()) p.set('yil', yillar[ya] + '-' + yillar[yb]); else p.delete('yil');
+      if (araMetin.trim()) p.set('ara', araMetin.trim()); else p.delete('ara');
       var q = p.toString();
       try { history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash); } catch (e) {}
     }
@@ -109,9 +198,11 @@
       });
     });
     var temizle = alan.querySelector('[data-matris-temizle]');
-    if (temizle) temizle.addEventListener('click', function () { secim.konu = ''; secim.yontem = ''; secim.alt = ''; yaz(); adresYaz(); });
+    if (temizle) temizle.addEventListener('click', function () { secim.konu = ''; secim.yontem = ''; secim.alt = ''; araMetin = ''; if (araKutu) araKutu.value = ''; ya = 0; yb = Math.max(yillar.length - 1, 0); yaz(); adresYaz(); });
+    if (araKutu) araKutu.addEventListener('input', function () { araMetin = araKutu.value; yaz(); adresYaz(); });
     // Sahnedeki yöntem sekmesi değişince tabloyu da o yönteme getir
     window.addEventListener('archi-yontem', function (ev) { secim.yontem = ev.detail; yaz(); adresYaz(); });
+    zamanKur();
     yaz();
   }
 })();

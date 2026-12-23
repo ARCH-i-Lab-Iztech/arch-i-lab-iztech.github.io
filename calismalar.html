@@ -27,9 +27,39 @@ baslik_sekme: Çalışmalar
     </div>
   </div>
   {%- if calismalar.size > 0 %}
-  <div class="kart-izgara">
-    {%- for c in calismalar %}{% include calisma-kart.html c=c %}{% endfor %}
+  <div class="zaman" data-zaman hidden aria-label="Yıl aralığı / Year range">
+    <div class="zaman-ray" data-zaman-ray>
+      <div class="zaman-sec" data-zaman-sec></div>
+      <span class="zaman-balon" data-zaman-bal-a></span>
+      <span class="zaman-balon" data-zaman-bal-b></span>
+      <input class="zaman-giris" type="range" min="0" max="1" step="1" value="0" data-zaman-a aria-label="Başlangıç yılı / From year">
+      <input class="zaman-giris" type="range" min="0" max="1" step="1" value="1" data-zaman-b aria-label="Bitiş yılı / To year">
+    </div>
   </div>
+  <div class="arac">
+    <label class="ara"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input type="search" data-ara-kutu data-ph-tr="Yazar, başlık, dergi veya yıl ara…" data-ph-en="Search by author, title, journal, year…" autocomplete="off"></label>
+    <span class="say" data-say aria-live="polite"></span>
+  </div>
+  {%- assign onceki_yil = "yok" -%}
+  {%- for c in calismalar %}
+  {%- assign yil = c.tarih | date: "%Y" -%}
+  {%- if yil != onceki_yil %}
+  {%- unless forloop.first %}
+    </div>
+  </div>
+  {%- endunless %}
+  <div class="yil-grup" data-yil-grup>
+    <div class="yil-baslik"><span class="yd" aria-hidden="true"></span><h3>{% if yil == "" or yil == nil %}{% include t.html k="tarihsiz" %}{% else %}{{ yil }}{% endif %}</h3><span data-yil-sayi></span></div>
+    <div class="kart-izgara">
+  {%- assign onceki_yil = yil -%}
+  {%- endif %}
+      {%- include calisma-kart.html c=c %}
+  {%- if forloop.last %}
+    </div>
+  </div>
+  {%- endif %}
+  {%- endfor %}
   <p class="bos" data-bos hidden>{% include t.html k="konu_ile_yok" %}</p>
   {%- else %}
   <p class="bos">{% include t.html k="henuz_calisma_yok" %}</p>

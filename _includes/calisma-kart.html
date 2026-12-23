@@ -2,7 +2,8 @@
 {%- assign tt = site.data.turler | where: "id", c.tur | first -%}
 {%- assign yt = site.data.yayin-turleri | where: "id", c.yayin_turu | first -%}
 {%- if c.baglanti -%}{%- assign link = c.baglanti -%}{%- elsif c.doi -%}{%- capture link -%}https://doi.org/{{ c.doi }}{%- endcapture -%}{%- else -%}{%- assign link = nil -%}{%- endif -%}
-<article class="calisma-kart" data-tur="{{ c.tur }}" data-alt="{{ c.yayin_turu | default: c.tur }}" data-konu="{{ c.konu | join: ' ' }}" data-yontem="{{ c.yontem | join: ' ' }}">
+{%- capture ara -%}{{ c.baslik }} {{ c.yazarlar }} {{ c.kunye }} {{ c.doi }} {{ c.tarih | date: "%Y" }} {{ c.aciklama_tr }} {% for s in c.uyeler %}{% assign m = site.uyeler | where: "slug", s | first %}{% if m %}{{ m.ad }}{% else %}{% assign ib = site.isbirlikcileri | where: "slug", s | first %}{% if ib %}{{ ib.ad }}{% endif %}{% endif %} {% endfor %}{%- endcapture -%}
+<article class="calisma-kart" data-cal-yil="{{ c.tarih | date: '%Y' }}" data-ara="{{ ara | strip_newlines | escape }}" data-tur="{{ c.tur }}" data-alt="{{ c.yayin_turu | default: c.tur }}" data-konu="{{ c.konu | join: ' ' }}" data-yontem="{{ c.yontem | join: ' ' }}">
   {%- if c.gorsel %}
   <img class="calisma-gorsel" src="{{ c.gorsel | relative_url }}" alt="" loading="lazy">
   {%- endif %}

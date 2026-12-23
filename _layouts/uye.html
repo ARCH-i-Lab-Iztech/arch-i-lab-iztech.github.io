@@ -18,6 +18,7 @@ layout: default
       <div class="bas-metin">
         <p class="ust-etiket vurgu-koyu">{% if u.unvan_tr %}{% include iki.html tr=u.unvan_tr en=u.unvan_en %}{% else %}{% include iki.html tr=kd.tr en=kd.en %}{% endif %}</p>
         <h1 class="dev">{{ u.ad }}</h1>
+        {%- include uye-sure.html u=u %}
         {%- if u.alan_tr %}<p class="acik">{% include iki.html tr=u.alan_tr en=u.alan_en %}</p>{% endif %}
         {%- if u.ozet_tr %}<p class="soluk-koyu okuma">{% include iki.html tr=u.ozet_tr en=u.ozet_en %}</p>{% endif %}
         {%- if u.konular %}

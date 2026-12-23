@@ -9,6 +9,12 @@ ad: "Ayşe Yılmaz"
 kademe: yuksek-lisans        # lab-basi | doktora | yuksek-lisans (lisansüstü) | mezun
 sira: 20                     # aynı gruptaki sıralama; küçük sayı önce gelir
 
+# Labdaki süre (hepsi isteğe bağlı; boş bırakılan satır sitede görünmez)
+baslangic: 2024              # lab'a katıldığı yıl  → "2024'ten beri"
+bitis:                       # ayrıldıysa / mezun olduysa yıl → "2022–2024 arasında lab üyesi"
+onceki_tr: ""                # örn. "Önceden yüksek lisans (2021–2023)"; kartta italik görünür
+onceki_en: ""                # örn. "Previously MSc student (2021–2023)"
+
 konular: [gunisigi]         # gunisigi | konfor | enerji | mikroiklim | kinetik | uretken | aydinlatma | bilissel | cfd (birden çok olabilir)
 alan_tr: "Tez konusu veya araştırma alanı, tek satır"
 alan_en: "Thesis topic or research area, one line"

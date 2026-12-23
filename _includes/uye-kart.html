@@ -12,6 +12,7 @@
     <div class="uye-ad">
       <h3><a href="{{ u.url | relative_url }}">{{ u.ad }}</a></h3>
       <span class="soluk">{% if u.unvan_tr %}{% include iki.html tr=u.unvan_tr en=u.unvan_en %}{% else %}{% include iki.html tr=kd.tr en=kd.en %}{% endif %}</span>
+      {%- include uye-sure.html u=u %}
     </div>
   </div>
   {%- if u.alan_tr %}

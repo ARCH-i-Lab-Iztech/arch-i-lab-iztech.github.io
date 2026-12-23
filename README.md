@@ -63,6 +63,8 @@ Görsel eklemek isterseniz (projeler için önerilir), önce `assets/img/calisma
 ## Üye eklemek ya da bilgilerini düzenlemek
 
 - **Yeni üye:** `sablonlar/uye.md` dosyasını kopyalayın, `_uyeler/` içine `ad-soyad.md` adıyla yeni dosya açın ve doldurun. Fotoğrafı `assets/img/uyeler/` klasörüne yükleyin; kare ve en az 400×400 piksel olsun.
+  - Labdaki süre isteğe bağlıdır: `baslangic: 2023` kartta "2023'ten beri" yazar. Ayrılan ya da mezun olan için `bitis: 2025` da yazın, "2023–2025 arasında lab üyesi" görünür. `onceki_tr:` / `onceki_en:` ile kartın altına italik bir "Önceden yüksek lisans (2021–2023)" satırı eklenebilir. Boş bıraktığınız satır görünmez.
+- **Çalışmalar sayfası:** Çalışmalar `tarih:` alanındaki yıla göre gruplanır. Sayfanın üstündeki yıl çubuğunun iki ucunu sürükleyerek yıl aralığı seçilir; arama kutusu yazar, başlık, künye ve yıl içinde arar. Çubuk, çalışmaların yıllarından kendiliğinden oluşur; ayrıca bir ayar gerekmez.
 - **Bilgi düzenleme:** `_uyeler/` içinde kendi dosyanızı açın ve kalem simgesine tıklayın.
 - **Üye çıkarma:** Dosyayı silmek yerine `kademe:` satırını `mezun` yapabilirsiniz. Böylece kişi Mezunlar başlığı altında kalır ve çalışmaları kaybolmaz.
 
