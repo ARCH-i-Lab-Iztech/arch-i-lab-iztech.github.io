@@ -10,7 +10,7 @@ kademe: yuksek-lisans                # doktora | yuksek-lisans | mezun
 # alan_en: ""
 # ozet_tr: ""
 # ozet_en: ""
-# github: ""
+github: "https://github.com/SevimSevde"
 # orcid: ""
 # scholar: ""
 # researchgate: ""
