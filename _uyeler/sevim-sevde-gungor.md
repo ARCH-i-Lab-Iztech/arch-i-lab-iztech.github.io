@@ -6,8 +6,8 @@ sira: 103
 ad: "Sevim Sevde Güngör"                       # yukarıdaki ad satırını değiştirin
 kademe: yuksek-lisans              # doktora | yuksek-lisans | mezun
 konular: [gunisigi, enerji, konfor]          # gunisigi | konfor | enerji | mikroiklim | kinetik | uretken
-# alan_tr: ""
-# alan_en: ""
+alan_tr: "Veri odaklı bina performansı ve insan odaklı tasarım"
+alan_en: "Data-driven building performance and human-centered design"
 ozet_tr: "Gün ışığı ve aydınlatma hesaplamaları, enerji performansı, kullanıcı konforu, sanal gerçeklik simülasyonları ve akıllı ev sistemleri üzerine çalışan yüksek lisans araştırmacısı."
 ozet_en: "Master's researcher working on daylighting and lighting calculations, energy performance, occupant comfort, virtual reality simulations, and smart home systems."
 github: "SevimSevde"
