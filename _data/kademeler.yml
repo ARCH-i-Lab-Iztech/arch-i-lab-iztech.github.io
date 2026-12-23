@@ -6,8 +6,8 @@
   grup_tr: "Lab Head"
   grup_en: "Lab Head"
 - id: doktora
-  tr: "Doktora"
-  en: "PhD"
+  tr: "Doktor Adayı"
+  en: "PhD Candidate"
   grup_tr: "Doktora"
   grup_en: "PhD"
 # Not: id "yuksek-lisans" olarak kaldı (üye dosyalarındaki kademe: değeri bu), görünen ad değişti.
