@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Jost:wght@300;400;500&family=Playfair+Display:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ '/assets/css/archi.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/archi.css' | relative_url }}?v={{ site.time | date: "%Y%m%d%H%M%S" }}">
   <link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
   <meta property="og:title" content="{% if sekme %}{{ sekme }} · {% endif %}{{ site.title }}">
@@ -42,8 +42,8 @@
 })();
 </script>
 {%- if page.sahne %}
-<script src="{{ '/assets/js/sahne.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/sahne.js' | relative_url }}?v={{ site.time | date: "%Y%m%d%H%M%S" }}"></script>
 {%- endif %}
-<script src="{{ '/assets/js/site.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: "%Y%m%d%H%M%S" }}"></script>
 </body>
 </html>
