@@ -3,7 +3,7 @@ nav_hakkinda:   { tr: "Hakkında",   en: "About" }
 nav_arastirma:  { tr: "Araştırma",  en: "Research" }
 nav_uyeler:     { tr: "Üyeler",     en: "Members" }
 nav_isbirlikcileri: { tr: "İşbirliği", en: "Collaboration" }
-nav_calismalar: { tr: "Çalışmalar", en: "Work" }
+nav_calismalar: { tr: "Çalışmalar", en: "Works" }
 nav_haberler:   { tr: "Haberler",   en: "News" }
 ana_menu:       { tr: "Ana menü",   en: "Main menu" }
 dil:            { tr: "Dil",        en: "Language" }
