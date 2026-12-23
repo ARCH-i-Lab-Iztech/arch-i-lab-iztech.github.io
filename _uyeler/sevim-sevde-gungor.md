@@ -1,6 +1,6 @@
 ---
 ad: "Sevim Sevde Güngör"
-kademe: yuksek-lisans
+kademe: doktora
 sira: 103
 # BU SAYFA YER TUTUCUDUR. Aşağıdaki satırları doldurun; "#" kaldırınca satır etkinleşir.
 ad: "Sevim Sevde Güngör"                       # yukarıdaki ad satırını değiştirin
