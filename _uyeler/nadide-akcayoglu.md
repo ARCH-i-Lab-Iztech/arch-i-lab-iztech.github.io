@@ -17,7 +17,7 @@ linkedin: "https://www.linkedin.com/in/nadide-ak%C3%A7ayo%C4%9Flu-3357691b7/"
 # web: ""
 # eposta: ""
 
-# foto: /assets/img/uyeler/nadide-akcayoglu.jpg   # fotoğrafı bu klasöre yükleyin; kare ve en az 400px olsun
+foto: /assets/img/uyeler/nadide-akcayoglu.jpg   # fotoğrafı bu klasöre yükleyin; kare ve en az 400px olsun
 
 # --- Labdaki süre (isteğe bağlı; satırın başındaki "#" işaretini kaldırınca etkinleşir) ---
 baslangic: 2025           # lab'a katıldığı yıl  → "2025'ten beri"
