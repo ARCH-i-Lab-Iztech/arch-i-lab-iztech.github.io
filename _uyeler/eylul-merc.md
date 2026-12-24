@@ -1,6 +1,6 @@
 ---
 ad: "Kevser Eylül Merç"
-kademe: doktora        # lab-basi | doktora | yuksek-lisans | mezun
+kademe: mezun        # lab-basi | doktora | yuksek-lisans | mezun
 sira: 4                     # aynı gruptaki sıralama; küçük sayı önce gelir
 
 konular: [enerji]   # gunisigi | konfor | enerji | mikroiklim | kinetik | uretken | aydinlatma | bilissel | cfd
