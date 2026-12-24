@@ -23,7 +23,7 @@ baslik_sekme: Üyeler
     <div class="foto foto-buyuk bas-harf koyu-harf" aria-hidden="true">{{ isim.first | slice: 0 }}{% if isim.size > 1 %}{{ isim.last | slice: 0 }}{% endif %}</div>
     {%- endif %}
     <div class="bas-metin">
-      <p class="ust-etiket vurgu-koyu">Lab Head</p>
+      <p class="ust-etiket vurgu-koyu">{% include iki.html tr="Baş Araştırmacı" en="Principal Investigator" %}</p>
       <h2 class="bas-ad"><a class="koyu-link-beyaz" href="{{ u.url | relative_url }}">{{ u.ad }}</a></h2>
       {%- if u.unvan_tr %}<p class="acik">{% include iki.html tr=u.unvan_tr en=u.unvan_en %}</p>{% endif %}
       {%- if u.ozet_tr %}<p class="soluk-koyu okuma">{% include iki.html tr=u.ozet_tr en=u.ozet_en %}</p>{% endif %}
