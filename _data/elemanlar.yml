@@ -1,7 +1,8 @@
 # Ana sayfadaki sahnenin ölçekleri. Hepsi aynı yapılı çevrenin parçasıdır; ölçek değişince yalnızca kamera hareket eder.
-# "grup:" ölçeğin _data/olcek_gruplari.yml içindeki grubudur. "mod:" altındaki metinler panelde, seçili ölçek ve yöntem için görünür.
+# "grup:" ölçeğin _data/olcek_gruplari.yml içindeki grubudur. "olcek:" cetvelde ve antette yazan çizim ölçeğidir. "mod:" altındaki metinler panelde, seçili ölçek ve yöntem için görünür.
 - id: mahalle
   grup: mahalle
+  olcek: "1/2000"
   kisa_tr: "Kentsel doku"
   kisa_en: "Urban fabric"
   ad_tr: "Mahalle: adalar, sokaklar ve yeşil alan"
@@ -24,6 +25,7 @@
       en: "You put on the headset inside an upper-floor flat. Through the window, the blocks, streets and park appear as a resident would see them."
 - id: ada
   grup: mahalle
+  olcek: "1/1000"
   kisa_tr: "Ada"
   kisa_en: "Block"
   ad_tr: "Ada: parsel, kütle ve sokak"
@@ -46,6 +48,7 @@
       en: "You put on the headset in a room facing the block. From inside, see how much of the view and the sky the massing takes away."
 - id: avlu
   grup: mahalle
+  olcek: "1/500"
   kisa_tr: "Avlu"
   kisa_en: "Yard"
   ad_tr: "Avlu: bitki örtüsü ve mikroiklim"
@@ -66,30 +69,9 @@
     vr:
       tr: "Zemin kattaki bir odadan avluya bakıyorsunuz. Ağaçların ve karşı cephenin içeriden nasıl bir manzara kurduğu görülüyor."
       en: "You look into the courtyard from a ground-floor room. See the view that the trees and the opposite façade make from inside."
-- id: plan
-  grup: bina
-  kisa_tr: "Plan"
-  kisa_en: "Plan"
-  ad_tr: "Plan: kat planı üretimi"
-  ad_en: "Plan: floor plan generation"
-  mod:
-    bilisimsel:
-      tr: "Üst katlar kalkıyor ve odak yapının bir dairesi görünüyor. Daire kurallarla odalara bölünüyor. Her odaya işlev, pencere ve kapı atanıyor. Yeniden ürettiğinizde başka bir plan çıkar."
-      en: "The upper floors lift off to show one flat of the focus building, divided into rooms by rules. Each room gets a function, windows and doors. Regenerate and a different plan appears."
-    performans:
-      tr: "Her oda, pencerelerinin baktığı yönlerin aldığı güneşe göre renkleniyor. Güneşin yönünü değiştirin."
-      en: "Each room is coloured by the sun its windows' orientations receive. Move the sun."
-    ogrenme:
-      tr: "Bir üretici ağ (GAN) planlar çiziyor, bir ayırt edici ağ onları değerlendiriyor. Pekiştirmeli öğrenme, gün ışığı gibi hedeflere ödül veriyor."
-      en: "A generator network (GAN) draws plans and a discriminator judges them. Reinforcement learning rewards goals such as daylight."
-    optimizasyon:
-      tr: "Plan varyantları gün ışığı ve oda oranı kalitesine göre karşılaştırılıyor. Pareto cephesindeki bir noktaya tıklayın."
-      en: "Plan variants are compared on daylight and room proportion quality. Click a point on the Pareto front."
-    vr:
-      tr: "Üretilen planın salonundasınız. Oda oranları, kapıların açıldığı yerler ve pencereler, planın kendisinden üç boyutlu kuruluyor."
-      en: "You are standing in the living room of the generated plan. Room proportions, doors and windows are built in 3D from the plan itself."
 - id: cati
   grup: bina
+  olcek: "1/200"
   kisa_tr: "Çatı"
   kisa_en: "Roof"
   ad_tr: "Çatı: yeşil çatı ve fotovoltaik paneller"
@@ -110,8 +92,32 @@
     vr:
       tr: "Gözlükle çatı terasına çıkıyorsunuz. PV panellerin ve yeşil çatının göz hizasında ne kadar yer tuttuğunu çevrenize bakarak deneyin."
       en: "The headset takes you onto the roof terrace. Look around to see how much room the PV panels and green roof take up at eye level."
+- id: plan
+  grup: bina
+  olcek: "1/100"
+  kisa_tr: "Plan"
+  kisa_en: "Plan"
+  ad_tr: "Plan: kat planı üretimi"
+  ad_en: "Plan: floor plan generation"
+  mod:
+    bilisimsel:
+      tr: "Üst katlar kalkıyor ve odak yapının bir dairesi görünüyor. Daire kurallarla odalara bölünüyor. Her odaya işlev, pencere ve kapı atanıyor. Yeniden ürettiğinizde başka bir plan çıkar."
+      en: "The upper floors lift off to show one flat of the focus building, divided into rooms by rules. Each room gets a function, windows and doors. Regenerate and a different plan appears."
+    performans:
+      tr: "Her oda, pencerelerinin baktığı yönlerin aldığı güneşe göre renkleniyor. Güneşin yönünü değiştirin."
+      en: "Each room is coloured by the sun its windows' orientations receive. Move the sun."
+    ogrenme:
+      tr: "Bir üretici ağ (GAN) planlar çiziyor, bir ayırt edici ağ onları değerlendiriyor. Pekiştirmeli öğrenme, gün ışığı gibi hedeflere ödül veriyor."
+      en: "A generator network (GAN) draws plans and a discriminator judges them. Reinforcement learning rewards goals such as daylight."
+    optimizasyon:
+      tr: "Plan varyantları gün ışığı ve oda oranı kalitesine göre karşılaştırılıyor. Pareto cephesindeki bir noktaya tıklayın."
+      en: "Plan variants are compared on daylight and room proportion quality. Click a point on the Pareto front."
+    vr:
+      tr: "Üretilen planın salonundasınız. Oda oranları, kapıların açıldığı yerler ve pencereler, planın kendisinden üç boyutlu kuruluyor."
+      en: "You are standing in the living room of the generated plan. Room proportions, doors and windows are built in 3D from the plan itself."
 - id: cephe
   grup: elemanlar
+  olcek: "1/50"
   kisa_tr: "Cephe"
   kisa_en: "Façade"
   ad_tr: "Cephe: kinetik gölgeleme, PV, yeşil cephe ve cam"
@@ -134,6 +140,7 @@
       en: "You are in the room behind the façade. Change the shading system, window ratio and glazing transmittance, and the view and the light inside change with them."
 - id: duvar
   grup: elemanlar
+  olcek: "1/10"
   kisa_tr: "Duvar katmanları"
   kisa_en: "Wall layers"
   ad_tr: "Duvar: taşıyıcı, yalıtım ve kaplama"
