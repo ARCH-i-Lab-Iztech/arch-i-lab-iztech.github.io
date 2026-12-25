@@ -1,21 +1,29 @@
 # Üye dosyalarındaki "kademe:" alanının alabileceği değerler ve görünen adları.
-# Üyeler sayfası bu sırayla gruplanır. Boş gruplar sayfada görünmez.
+#   tr / en            → kişi kartında adın altında yazan unvan
+#   grup_tr / grup_en  → Üyeler sayfasındaki grup başlığı
+#   bosken_goster      → true ise grupta üye yokken de başlık görünür (yoksa boş grup gizlenir)
+# Üyeler sayfası bu sırayla gruplanır.
 - id: lab-basi
   tr: "Baş Araştırmacı"
   en: "Principal Investigator"
   grup_tr: "Lab Head"
   grup_en: "Lab Head"
 - id: doktora
-  tr: "Doktor Adayı"
+  tr: "Doktora Adayı"
   en: "PhD Candidate"
-  grup_tr: "Doktora"
-  grup_en: "PhD"
-# Not: id "yuksek-lisans" olarak kaldı (üye dosyalarındaki kademe: değeri bu), görünen ad değişti.
+  grup_tr: "Doktora Adayları"
+  grup_en: "PhD Candidates"
 - id: yuksek-lisans
-  tr: "Master Adayı"
-  en: "MSc Candidate"
-  grup_tr: "Master"
-  grup_en: "MSc"
+  tr: "Yüksek Lisans Öğrencisi"
+  en: "MSc Student"
+  grup_tr: "Yüksek Lisans Öğrencileri"
+  grup_en: "MSc Students"
+- id: lisans
+  tr: "Lisans Öğrencisi"
+  en: "Undergraduate Student"
+  grup_tr: "Lisans Öğrencileri"
+  grup_en: "Undergraduate Students"
+  bosken_goster: true
 - id: mezun
   tr: "Mezun"
   en: "Alumnus"

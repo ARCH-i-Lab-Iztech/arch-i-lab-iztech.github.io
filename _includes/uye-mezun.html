@@ -1,0 +1,7 @@
+{%- comment -%} "Yüksek Lisans Mezunu, 2025" satırı {%- endcomment -%}
+{%- assign _y = "" -%}{%- if include.u.mezun_yili -%}{%- assign _y = include.u.mezun_yili | prepend: ", " -%}{%- endif -%}
+{%- case include.u.mezun_derece -%}
+{%- when "doktora" -%}<span class="l-tr">Doktora Mezunu{{ _y }}</span><span class="l-en" lang="en">PhD Graduate{{ _y }}</span>
+{%- when "lisans" -%}<span class="l-tr">Lisans Mezunu{{ _y }}</span><span class="l-en" lang="en">Undergraduate Alumnus{{ _y }}</span>
+{%- else -%}<span class="l-tr">Yüksek Lisans Mezunu{{ _y }}</span><span class="l-en" lang="en">MSc Graduate{{ _y }}</span>
+{%- endcase -%}

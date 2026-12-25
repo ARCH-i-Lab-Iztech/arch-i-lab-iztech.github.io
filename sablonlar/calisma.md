@@ -11,7 +11,7 @@ uyeler: [ayse-yilmaz]        # üye dosyalarının adları (.md olmadan); birden
 
 # Konu etiketleri: ana sayfadaki "Konu × Yöntem" tablosu bunlara göre süzer ve sayar.
 # Yalnızca aşağıda yazılı değerler geçerlidir; başka bir yazım etiket olarak görünmez.
-konu: [mikroiklim]           # gunisigi | konfor | enerji | mikroiklim | kinetik | uretken | aydinlatma | bilissel | cfd   (birden çok olabilir: [gunisigi, enerji])
+konu: [mikroiklim]           # gunisigi | konfor | enerji | verimlilik | yenileme | surdurulebilir | mikroiklim | kinetik | uretken | aydinlatma | bilissel | insan | akilli | cfd   (birden çok olabilir: [gunisigi, enerji])
 yontem: [bilisimsel]         # bilisimsel | performans | ogrenme | optimizasyon | vr   (birden çok olabilir)
 
 aciklama_tr: "Bir iki cümlelik açıklama."

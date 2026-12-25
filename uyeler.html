@@ -17,7 +17,9 @@ baslik_sekme: Üyeler
 {%- assign isim = u.ad | remove: "Prof. " | remove: "Doç. " | remove: "Dr. " | remove: "Öğr. Üyesi " | split: " " -%}
 <section class="kap bolum-ust">
   <article class="bas-kart">
-    {%- if u.foto %}
+    {%- comment %} Fotoğraf dosyası henüz yüklenmemişse baş harfler gösterilir. {% endcomment %}
+    {%- assign foto_dosya = site.static_files | where: 'path', u.foto | first %}
+    {%- if u.foto and foto_dosya %}
     <img class="foto foto-buyuk" src="{{ u.foto | relative_url }}" alt="{{ u.ad }}" width="152" height="152">
     {%- else %}
     <div class="foto foto-buyuk bas-harf koyu-harf" aria-hidden="true">{{ isim.first | slice: 0 }}{% if isim.size > 1 %}{{ isim.last | slice: 0 }}{% endif %}</div>
@@ -39,11 +41,16 @@ baslik_sekme: Üyeler
 {%- for kd in site.data.kademeler %}
 {%- if kd.id == "lab-basi" %}{% continue %}{% endif %}
 {%- assign grup = tum | where: "kademe", kd.id -%}
-{%- if grup.size == 0 %}{% continue %}{% endif %}
+{%- comment %} Labdan mezun olup devam edenler (mezun_derece dolu) Mezunlar grubunda ikinci bir kart alır {% endcomment %}
+{%- assign devam = "" | split: "" -%}
+{%- if kd.id == "mezun" -%}{%- assign devam = tum | where_exp: "u", "u.mezun_derece" | where_exp: "u", "u.kademe != 'mezun'" -%}{%- endif -%}
+{%- assign sayi = grup.size | plus: devam.size -%}
+{%- if sayi == 0 and kd.bosken_goster != true %}{% continue %}{% endif %}
 <section class="kap bolum-grup yigin">
   <h2 class="grup-baslik">{% include iki.html tr=kd.grup_tr en=kd.grup_en %}</h2>
-  {%- if grup.size > 0 %}
+  {%- if sayi > 0 %}
   <div class="kart-izgara uc">
+    {%- for u in devam %}{% include uye-kart.html u=u mezun_karti=true %}{% endfor %}
     {%- for u in grup %}{% include uye-kart.html u=u %}{% endfor %}
   </div>
   {%- else %}

@@ -1,9 +1,10 @@
 ---
 ad: "Ayten Değer"
-kademe: yuksek-lisans        # lab-basi | doktora | yuksek-lisans | mezun
+kademe: yuksek-lisans        # lab-basi | doktora | yuksek-lisans | lisans | mezun
 sira: 1                     # aynı gruptaki sıralama; küçük sayı önce gelir
 
-konular: [uretken]   # gunisigi | konfor | enerji | mikroiklim | kinetik | uretken | aydinlatma | bilissel | cfd
+konular: [uretken]   # gunisigi | konfor | enerji | verimlilik | yenileme | surdurulebilir | mikroiklim | kinetik | uretken | aydinlatma | bilissel | insan | akilli | cfd
+# yontemler: []   # bilisimsel | performans | ogrenme | optimizasyon | vr
 # alan_tr: ""
 # alan_en: ""
 # ozet_tr: ""
@@ -22,6 +23,7 @@ github: "aytendeger"      # yalnızca kullanıcı adı
 # --- Labdaki süre (isteğe bağlı; satırın başındaki "#" işaretini kaldırınca etkinleşir) ---
 # baslangic: 2024           # lab'a katıldığı yıl  → "2024'ten beri"
 # bitis: 2026               # ayrıldıysa / mezun olduysa yıl
-# onceki_tr: ""             # örn. "Önceden yüksek lisans (2021–2023)"
-# onceki_en: ""             # örn. "Previously MSc student (2021–2023)"
+# --- Bu labdan mezun olup devam edenler (derece başka yerde alındıysa boş bırakın): aşağıdaki satırlar Mezunlar grubunda ikinci bir kart açar ---
+# mezun_derece: yuksek-lisans   # labda tamamladığı derece: lisans | yuksek-lisans | doktora
+# mezun_yili: 2025              # mezuniyet yılı
 ---
