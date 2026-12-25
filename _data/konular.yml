@@ -13,8 +13,8 @@
 - id: enerji
   tr: "Enerji ve yenilenebilir sistemler"
   en: "Energy and renewable systems"
-  kisa_tr: "Bina enerjisi, PV paneller, yenileme"
-  kisa_en: "Building energy, PV panels, retrofit"
+  kisa_tr: "Bina enerji performansı, güneş enerjisi, PV paneller"
+  kisa_en: "Building energy performance, solar energy, PV panels"
 - id: mikroiklim
   tr: "Kentsel mikroiklim ve dirençli mahalleler"
   en: "Urban microclimate and resilient neighbourhoods"
@@ -45,3 +45,28 @@
   en: "Computational fluid dynamics (CFD)"
   kisa_tr: "Rüzgâr, hava akışı, havalandırma simülasyonu"
   kisa_en: "Wind, airflow and ventilation simulation"
+- id: verimlilik
+  tr: "Enerji verimliliği"
+  en: "Energy efficiency"
+  kisa_tr: "Enerji etkin tasarım, tüketimi azaltan stratejiler"
+  kisa_en: "Energy-efficient design, strategies that cut demand"
+- id: yenileme
+  tr: "Bina yenileme"
+  en: "Building retrofit"
+  kisa_tr: "Mevcut binalarda cephe ve enerji iyileştirmesi"
+  kisa_en: "Envelope and energy upgrades in existing buildings"
+- id: surdurulebilir
+  tr: "Sürdürülebilir mimari tasarım"
+  en: "Sustainable architectural design"
+  kisa_tr: "Çevresel etkiyi azaltan tasarım kararları"
+  kisa_en: "Design decisions that lower environmental impact"
+- id: insan
+  tr: "İnsan odaklı tasarım"
+  en: "Human-centered design"
+  kisa_tr: "Kullanıcı ihtiyacından yola çıkan mekân"
+  kisa_en: "Spaces that start from user needs"
+- id: akilli
+  tr: "Akıllı ev ve bina sistemleri"
+  en: "Smart home and building systems"
+  kisa_tr: "Algılayan ve uyum sağlayan bina donanımı"
+  kisa_en: "Building systems that sense and adapt"

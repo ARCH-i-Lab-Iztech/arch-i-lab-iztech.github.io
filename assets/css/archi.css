@@ -156,7 +156,7 @@ main { flex: 1 0 auto; }
 .sahne[data-aktif-mod="vr"] .sahne-panel { border-left: 3px solid var(--y-vr); }
 .sahne-ust { margin: 0; font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--soluk); }
 .sahne-sekmeler { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-.sahne-sekme { font: inherit; text-align: left; background: transparent; border: 1px solid var(--cizgi); border-radius: 4px; padding: 8px 10px; min-height: 44px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; color: var(--metin); }
+.sahne-sekme { font: inherit; text-align: left; background: transparent; border: 1px solid var(--cizgi); border-radius: 4px; padding: 5px 8px; min-height: 44px; cursor: pointer; display: flex; align-items: center; gap: 8px; color: var(--metin); }
 .sahne-sekme:hover { border-color: #8a7b70; }
 .sahne-sekme:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .sahne-sekme[aria-selected="true"] { background: var(--metin); border-color: var(--metin); color: #fff; }
@@ -372,7 +372,7 @@ html { scroll-behavior: smooth; }
 @media (max-width: 560px) { .acilim-kod { font-size: 20px; } .acilim-no { display: none; } }
 
 /* Sahne: yapı öğesi seçici */
-.sahne-ogeler { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 0 0 6px; }
+.sahne-ogeler { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 0 0 6px; }
 .ogeler-dugme { font: 500 12px/1 var(--mono, "IBM Plex Mono", ui-monospace, monospace); min-height: 36px; padding: 6px 2px; border: 1px solid var(--cizgi, #241e1a); background: #fff; color: inherit; cursor: pointer; }
 .ogeler-dugme:hover { background: #f4f1ed; }
 .ogeler-dugme[aria-pressed="true"] { background: #241e1a; color: #fff; }
@@ -384,10 +384,8 @@ html { scroll-behavior: smooth; }
 
 /* ---- Üyenin labdaki süresi ---- */
 .uye-sure { display: flex; flex-direction: column; gap: 2px; margin-top: 2px; }
-.uye-onceki { font-family: var(--font-i); font-style: italic; font-size: 14px; line-height: 1.4; color: var(--soluk); }
 .uye-beri { font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--vurgu); }
 .koyu-bant .uye-sure { margin: 2px 0 6px; }
-.koyu-bant .uye-onceki { color: var(--koyu-soluk); }
 .koyu-bant .uye-beri { color: var(--vurgu-koyu); }
 
 /* ---- Çalışmalar: yıl çubuğu, arama, yıl başlıkları ---- */
@@ -417,3 +415,20 @@ html { scroll-behavior: smooth; }
 .ara input { flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 15px; color: var(--metin); padding: 10px 0; outline: none; }
 .say { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--soluk); }
 
+/* ---- Sahne: cephe ve çatı tasarım seçenekleri, VR sürükleme ---- */
+.sahne-ayar { display: flex; flex-direction: column; gap: 6px; padding: 10px; border: 1px solid var(--cizgi); border-radius: 4px; background: var(--zemin); }
+.sahne-ayar[hidden] { display: none; }
+.ayar-secenek { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
+.ayar-dugme { font: inherit; font-size: 12.5px; line-height: 1.2; min-height: 36px; padding: 4px 6px; border: 1px solid var(--cizgi); border-radius: 4px; background: #fff; color: var(--metin); cursor: pointer; }
+.ayar-dugme:hover { border-color: #8a7b70; }
+.ayar-dugme[aria-pressed="true"] { background: var(--metin); border-color: var(--metin); color: #fff; }
+.ayar-dugme:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+.ayar-satir { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--metin-2); }
+.ayar-satir output { font-family: var(--mono); color: var(--metin); }
+.sahne-ayar input[type="range"] { width: 100%; margin: 0; accent-color: var(--vurgu); }
+.sahne[data-aktif-mod="vr"] .sahne-tuval { cursor: grab; touch-action: pan-y; }
+.sahne[data-aktif-mod="vr"] .sahne-tuval:active { cursor: grabbing; }
+.gun-grafik canvas { width: 100%; height: 96px; display: block; }
+.gun-ad { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0 0 4px; font: 500 11px/1.4 var(--mono); color: var(--metin-2); }
+.gun-ad span::before { content: ""; display: inline-block; width: 14px; margin-right: 5px; vertical-align: middle; border-top: 2px solid var(--vurgu); }
+.gun-ad .gun-b::before { border-top: 1.5px dashed var(--soluk); }

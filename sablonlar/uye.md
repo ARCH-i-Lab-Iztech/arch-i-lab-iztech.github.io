@@ -6,16 +6,20 @@
 # "#" ile başlayan satırlar açıklamadır, sitede görünmez. Kullanmadığınız satırları silebilirsiniz.
 
 ad: "Ayşe Yılmaz"
-kademe: yuksek-lisans        # lab-basi | doktora | yuksek-lisans (lisansüstü) | mezun
+kademe: yuksek-lisans        # lab-basi | doktora | yuksek-lisans | lisans | mezun
 sira: 20                     # aynı gruptaki sıralama; küçük sayı önce gelir
 
 # Labdaki süre (hepsi isteğe bağlı; boş bırakılan satır sitede görünmez)
 baslangic: 2024              # lab'a katıldığı yıl  → "2024'ten beri"
-bitis:                       # ayrıldıysa / mezun olduysa yıl → "2022–2024 arasında lab üyesi"
-onceki_tr: ""                # örn. "Önceden yüksek lisans (2021–2023)"; kartta italik görünür
-onceki_en: ""                # örn. "Previously MSc student (2021–2023)"
+bitis:                       # ayrıldıysa / mezun olduysa yıl → "2022–2024"
 
-konular: [gunisigi]         # gunisigi | konfor | enerji | mikroiklim | kinetik | uretken | aydinlatma | bilissel | cfd (birden çok olabilir)
+# Bu labdan mezun olup devam edenler (derece başka yerde alındıysa boş bırakın; örn. yüksek lisansı bitirip doktoraya başlayan):
+# "kademe:" yeni durumu yazar (doktora); aşağıdaki iki satır Mezunlar grubunda ikinci bir kart açar.
+# mezun_derece: yuksek-lisans   # labda tamamladığı derece: lisans | yuksek-lisans | doktora
+# mezun_yili: 2025              # mezuniyet yılı
+
+konular: [gunisigi]         # gunisigi | konfor | enerji | verimlilik | yenileme | surdurulebilir | mikroiklim | kinetik | uretken | aydinlatma | bilissel | insan | akilli | cfd (birden çok olabilir)
+yontemler: []                # bilisimsel | performans | ogrenme | optimizasyon | vr (kullandığı yöntemler; boş kalabilir)
 alan_tr: "Tez konusu veya araştırma alanı, tek satır"
 alan_en: "Thesis topic or research area, one line"
 ozet_tr: "İki üç cümlelik kısa tanıtım."
@@ -29,7 +33,7 @@ linkedin: ""
 web: ""
 eposta: ""
 
-foto: /assets/img/uyeler/ayse-yilmaz.jpg   # fotoğrafı bu klasöre yükleyin; kare ve en az 400px olsun
+foto: /assets/img/uyeler/ayse-yilmaz.jpg   # dosya yüklenene kadar baş harfler görünür; fotoğrafı bu klasöre yükleyin; kare ve en az 400px olsun
 ---
 
 Buraya isterseniz daha uzun bir özgeçmiş yazabilirsiniz (Türkçe). Boş bırakılabilir.

@@ -10,7 +10,9 @@ layout: default
   <div class="kap uye-bas">
     <a class="koyu-link geri" href="{{ '/members/' | relative_url }}">{% include t.html k="tum_uyeler" %}</a>
     <div class="uye-bas-ic">
-      {%- if u.foto %}
+      {%- comment %} Fotoğraf dosyası henüz yüklenmemişse baş harfler gösterilir. {% endcomment %}
+      {%- assign foto_dosya = site.static_files | where: 'path', u.foto | first %}
+      {%- if u.foto and foto_dosya %}
       <img class="foto foto-buyuk" src="{{ u.foto | relative_url }}" alt="{{ u.ad }}" width="152" height="152">
       {%- else %}
       <div class="foto foto-buyuk bas-harf koyu-harf" aria-hidden="true">{% if u.ad contains "[" %}?{% else %}{{ isim.first | slice: 0 }}{% if isim.size > 1 %}{{ isim.last | slice: 0 }}{% endif %}{% endif %}</div>
@@ -24,6 +26,7 @@ layout: default
         {%- if u.konular %}
         <ul class="etiketler etiketler-koyu" aria-label="Konular">
           {%- for k in u.konular %}{% assign x = site.data.konular | where: "id", k | first %}{% if x %}<li class="etiket etiket-konu">{% include iki.html tr=x.tr en=x.en %}</li>{% endif %}{% endfor %}
+          {%- for k in u.yontemler %}{% assign x = site.data.yontemler | where: "id", k | first %}{% if x %}<li class="etiket etiket-yontem etiket-{{ k }}">{% include iki.html tr=x.tr en=x.en %}</li>{% endif %}{% endfor %}
         </ul>
         {%- endif %}
         <div class="satir-baglanti">

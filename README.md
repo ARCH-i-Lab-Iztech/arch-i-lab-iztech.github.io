@@ -26,9 +26,9 @@ Kod bilmenize gerek yok. Bütün içerik basit metin dosyalarında duruyor.
 | `_haberler/` | Her haber/duyuru için bir dosya |
 | `assets/img/` | Fotoğraflar ve görseller (`uyeler/`, `calismalar/`, `haberler/`) |
 | `_data/lab.yml` | Ana sayfadaki lab metinleri (Hakkında, Vizyon) |
-| `_data/yontemler.yml`, `_data/konular.yml` | Beş yöntem ve dokuz araştırma konusu; adları ve kısa açıklamaları |
-| `_data/elemanlar.yml` | Ana sayfadaki sahnenin beş yapı öğesi (ada, cephe, çatı, avlu, plan) ve her öğe için panel metinleri |
-| `assets/js/sahne.js` | Ana sayfadaki etkileşimli ada sahnesi |
+| `_data/yontemler.yml`, `_data/konular.yml` | Beş yöntem ve on dört araştırma konusu; adları ve kısa açıklamaları |
+| `_data/elemanlar.yml` | Ana sayfadaki sahnenin altı ölçeği (mahalle, ada, cephe, çatı, avlu, plan) ve her öğe için panel metinleri |
+| `assets/js/sahne.js` | Ana sayfadaki etkileşimli sahne |
 | `_config.yml` | Renkler ve iletişim bilgileri |
 | `sablonlar/` | Kopyalayıp doldurulacak hazır şablonlar |
 
@@ -53,7 +53,7 @@ Bitti. Berk Hoca onaylayınca çalışma hem sizin sayfanızda hem Çalışmalar
 
 Ana sayfadaki **Konu × Yöntem** tablosu çalışmaları bu iki satıra göre sayar ve süzer:
 
-- `konu:` → `gunisigi`, `konfor`, `enerji` (PV dahil), `mikroiklim`, `kinetik`, `uretken` (üretken yapay zekâ), `aydinlatma` (aydınlatma ve ışık ortamı), `bilissel` (bilişsel performans), `cfd` (hesaplamalı akışkanlar dinamiği)
+- `konu:` → `gunisigi`, `konfor`, `enerji` (PV dahil), `verimlilik` (enerji verimliliği), `yenileme` (bina yenileme), `surdurulebilir` (sürdürülebilir tasarım), `mikroiklim`, `kinetik`, `uretken` (üretken yapay zekâ), `aydinlatma` (aydınlatma ve ışık ortamı), `bilissel` (bilişsel performans), `insan` (insan odaklı tasarım), `akilli` (akıllı ev ve bina sistemleri), `cfd` (hesaplamalı akışkanlar dinamiği)
 - `yontem:` → `bilisimsel`, `performans`, `ogrenme` (makine öğrenimi), `optimizasyon`, `vr` (sanal gerçeklik)
 
 Birden çok değer yazılabilir: `yontem: [ogrenme, performans]`. Tablodaki bir karta tıklanınca adres de değişir (örneğin `?yontem=ogrenme`). Bu adresi paylaşırsanız sayfa doğrudan o konuyla açılır.
@@ -63,12 +63,12 @@ Görsel eklemek isterseniz (projeler için önerilir), önce `assets/img/calisma
 ## Üye eklemek ya da bilgilerini düzenlemek
 
 - **Yeni üye:** `sablonlar/uye.md` dosyasını kopyalayın, `_uyeler/` içine `ad-soyad.md` adıyla yeni dosya açın ve doldurun. Fotoğrafı `assets/img/uyeler/` klasörüne yükleyin; kare ve en az 400×400 piksel olsun.
-  - Labdaki süre isteğe bağlıdır: `baslangic: 2023` kartta "2023'ten beri" yazar. Ayrılan ya da mezun olan için `bitis: 2025` da yazın, "2023–2025 arasında lab üyesi" görünür. `onceki_tr:` / `onceki_en:` ile kartın altına italik bir "Önceden yüksek lisans (2021–2023)" satırı eklenebilir. Boş bıraktığınız satır görünmez.
+  - Labdaki süre isteğe bağlıdır: `baslangic: 2023` kartta "2023'ten beri" yazar. Ayrılan ya da mezun olan için `bitis: 2025` da yazın, "2023–2025" görünür. Labda bir dereceyi bitirip devam eden üye için (örneğin yüksek lisanstan sonra doktora) `kademe: doktora` yazın ve `mezun_derece: yuksek-lisans` ile `mezun_yili: 2025` satırlarını ekleyin; üyenin hem Doktora Adayları hem Mezunlar grubunda kartı olur. Boş bıraktığınız satır görünmez.
 - **Çalışmalar sayfası:** Çalışmalar `tarih:` alanına göre yeniden eskiye sıralanır; yeni eklenen çalışma kendiliğinden doğru yere girer. Sayfanın üstündeki yıl çubuğunun iki ucunu sürükleyerek yıl aralığı seçilir; arama kutusu yazar, başlık, künye ve yıl içinde arar. Çubuk, çalışmaların yıllarından kendiliğinden oluşur; ayrıca bir ayar gerekmez.
 - **Bilgi düzenleme:** `_uyeler/` içinde kendi dosyanızı açın ve kalem simgesine tıklayın.
 - **Üye çıkarma:** Dosyayı silmek yerine `kademe:` satırını `mezun` yapabilirsiniz. Böylece kişi Mezunlar başlığı altında kalır ve çalışmaları kaybolmaz.
 
-`kademe:` şu değerlerden birini alır: `lab-basi`, `doktora`, `yuksek-lisans` (lisansüstü araştırmacılar), `mezun`.
+`kademe:` şu değerlerden birini alır: `lab-basi`, `doktora`, `yuksek-lisans`, `lisans`, `mezun`.
 
 ## İş birlikçi (eş danışman) eklemek
 
@@ -95,4 +95,4 @@ Dosyadaki bir yazım hatası (örneğin kapanmayan bir tırnak) sitenin güncell
 
 ## Ana sayfadaki sahne
 
-Sahne beş yapı öğesini (ada, cephe, çatı, avlu, plan) beş yöntemle (bilişimsel tasarım, performans, makine öğrenimi, optimizasyon, VR) gösterir. Panel metinleri `_data/elemanlar.yml` dosyasındadır; çizimler `assets/js/sahne.js` içinde, tarayıcıda üretilir. Sahnedeki sayılar temsilidir, gerçek bir analizin çıktısı değildir. Adrese `?eleman=cati&yontem=ogrenme` eklenirse sayfa doğrudan o öğe ve yöntemle açılır (öğe kodları: `ada`, `cephe`, `cati`, `avlu`, `plan`).
+Sahne altı ölçeği (mahalle, ada, cephe, çatı, avlu, plan) beş yöntemle (bilişimsel tasarım, performans, makine öğrenimi, optimizasyon, VR) gösterir. Panel metinleri `_data/elemanlar.yml` dosyasındadır; çizimler `assets/js/sahne.js` içinde, tarayıcıda üretilir. Sahnedeki sayılar temsilidir, gerçek bir analizin çıktısı değildir. Cephede gölgeleme sistemi, pencere/duvar oranı ve cam geçirgenliği; çatıda PV payı, yeşil çatı payı ve panel eğimi ziyaretçi tarafından değiştirilebilir. VR yöntemi, sahneyi bir VR gözlüğünün içinden, iç mekândan gösterir. Adrese `?eleman=cati&yontem=ogrenme` eklenirse sayfa doğrudan o öğe ve yöntemle açılır (öğe kodları: `mahalle`, `ada`, `cephe`, `cati`, `avlu`, `plan`).

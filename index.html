@@ -36,7 +36,7 @@ sahne: true
 
 <section class="kap sahne-bolum" aria-labelledby="sahne-baslik">
   <div class="sahne" data-sahne data-aktif-mod="bilisimsel">
-    <canvas class="sahne-tuval" role="img" aria-label="Kurallarla üretilmiş yapı öğesinin çizimi: ada, cephe, çatı, avlu ya da plan / Drawing of a rule-generated building element: block, façade, roof, courtyard or plan"></canvas>
+    <canvas class="sahne-tuval" role="img" aria-label="Kurallarla üretilmiş yapı öğesinin çizimi: mahalle, ada, cephe, çatı, avlu ya da plan / Drawing of a rule-generated scene: neighbourhood, block, façade, roof, courtyard or plan"></canvas>
     <div class="sahne-panel">
       <h2 id="sahne-baslik" class="sahne-ust">{% include t.html k="sahne_baslik" %}</h2>
       <div class="sahne-ogeler" role="group" aria-label="{{ site.data.metin.eleman_etiket.tr }} / {{ site.data.metin.eleman_etiket.en }}">
@@ -53,6 +53,26 @@ sahne: true
         </button>
         {%- endfor %}
       </div>
+      <div class="sahne-ayar" data-ayar-grubu="cephe" role="group" aria-label="Cephe tasarım seçenekleri / Façade design options" hidden>
+        <div class="ayar-secenek">
+          <button type="button" class="ayar-dugme" data-sistem="kinetik" aria-pressed="false">{% include iki.html tr="Kinetik gölgeleme" en="Kinetic shading" %}</button>
+          <button type="button" class="ayar-dugme" data-sistem="pv" aria-pressed="false">{% include iki.html tr="PV panel" en="PV panels" %}</button>
+          <button type="button" class="ayar-dugme" data-sistem="yesil" aria-pressed="false">{% include iki.html tr="Yeşil cephe" en="Green façade" %}</button>
+          <button type="button" class="ayar-dugme" data-sistem="sabit" aria-pressed="false">{% include iki.html tr="Sabit gölgeleme" en="Fixed shading" %}</button>
+        </div>
+        <label class="ayar-satir" for="ayar-wwr"><span>{% include iki.html tr="Pencere/duvar oranı (WWR)" en="Window-to-wall ratio (WWR)" %}</span><output data-ayar-deger="wwr"></output></label>
+        <input id="ayar-wwr" type="range" min="15" max="85" step="1" data-ayar="wwr">
+        <label class="ayar-satir" for="ayar-tv"><span>{% include iki.html tr="Cam geçirgenliği (Tvis)" en="Glazing transmittance (Tvis)" %}</span><output data-ayar-deger="tv"></output></label>
+        <input id="ayar-tv" type="range" min="15" max="85" step="1" data-ayar="tv">
+      </div>
+      <div class="sahne-ayar" data-ayar-grubu="cati" role="group" aria-label="Çatı tasarım seçenekleri / Roof design options" hidden>
+        <label class="ayar-satir" for="ayar-pv"><span>{% include iki.html tr="PV payı" en="PV share" %}</span><output data-ayar-deger="pv"></output></label>
+        <input id="ayar-pv" type="range" min="0" max="100" step="1" data-ayar="pv">
+        <label class="ayar-satir" for="ayar-yesil"><span>{% include iki.html tr="Kalan alanda yeşil çatı" en="Green roof on the rest" %}</span><output data-ayar-deger="yesil"></output></label>
+        <input id="ayar-yesil" type="range" min="0" max="100" step="1" data-ayar="yesil">
+        <label class="ayar-satir" for="ayar-egim"><span>{% include iki.html tr="Panel eğimi" en="Panel tilt" %}</span><output data-ayar-deger="egim"></output></label>
+        <input id="ayar-egim" type="range" min="0" max="45" step="1" data-ayar="egim">
+      </div>
       {%- for y in site.data.yontemler %}
       <div class="sahne-mod" id="mod-{{ y.id }}" role="tabpanel" aria-labelledby="sekme-{{ y.id }}" data-mod-icerik="{{ y.id }}"{% unless forloop.first %} hidden{% endunless %}>
         <h3 class="mod-baslik">{% include iki.html tr=y.tr en=y.en %}</h3>
@@ -64,12 +84,14 @@ sahne: true
         <div data-okuma="performans" aria-live="polite"></div>
         <label class="kaydirici" for="gunes-yonu"><span class="l-tr">Güneşin yönü</span><span class="l-en" lang="en">Sun direction</span></label>
         <input id="gunes-yonu" type="range" min="-20" max="110" step="1" value="25" data-gunes>
+        <div class="gun-grafik" data-gun hidden><p class="gun-ad" data-gun-ad></p><canvas aria-hidden="true"></canvas></div>
         {%- elsif y.id == "ogrenme" %}
         <canvas class="ag-tuval" aria-hidden="true"></canvas>
         <div data-okuma="ogrenme" aria-live="polite"></div>
         {%- elsif y.id == "vr" %}
         <label class="kaydirici" for="bakis-yonu"><span class="l-tr">Bakış yönü</span><span class="l-en" lang="en">Gaze direction</span></label>
-        <input id="bakis-yonu" type="range" min="-180" max="180" step="1" value="35" data-bakis>
+        <input id="bakis-yonu" type="range" min="-180" max="180" step="1" value="0" data-bakis>
+        <p class="soluk kucuk"><span class="l-tr">Görüntüyü sürükleyerek de çevrenize bakabilirsiniz.</span><span class="l-en" lang="en">You can also drag the image to look around.</span></p>
         <div data-okuma="vr"></div>
         {%- else %}
         <canvas class="pareto-tuval" role="img" aria-label="Pareto: yoğunluk ve güneş erişimi / density vs solar access"></canvas>

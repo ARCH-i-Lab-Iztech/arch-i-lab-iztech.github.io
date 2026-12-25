@@ -1,9 +1,10 @@
 ---
 ad: "Mertcan Güldilek"
-kademe: doktora        # lab-basi | doktora | yuksek-lisans | mezun
+kademe: doktora        # lab-basi | doktora | yuksek-lisans | lisans | mezun
 sira: 5                     # aynı gruptaki sıralama; küçük sayı önce gelir
 
-konular: [uretken]   # gunisigi | konfor | enerji | mikroiklim | kinetik | uretken | aydinlatma | bilissel | cfd
+konular: [uretken, insan]   # gunisigi | konfor | enerji | verimlilik | yenileme | surdurulebilir | mikroiklim | kinetik | uretken | aydinlatma | bilissel | insan | akilli | cfd
+yontemler: [bilisimsel, ogrenme]   # bilisimsel | performans | ogrenme | optimizasyon | vr
 alan_tr: "Yapay zekâ destekli üretken mimari tasarım, derin öğrenme, GAN, pekiştirmeli öğrenme ve insan odaklı kat planı üretimi."
 alan_en: "AI-driven generative architectural design, deep learning, generative adversarial networks (GANs), reinforcement learning, and human-centered floor plan generation."
 ozet_tr: "Araştırmaları yapay zekâ destekli üretken mimari tasarım, derin öğrenme ve hesaplamalı tasarım yöntemleri üzerine yoğunlaşmaktadır. Özellikle üretici çekişmeli ağları (GAN) ve pekiştirmeli öğrenme yöntemlerini bir araya getirerek kullanıcı ihtiyaçlarına uygun, insan odaklı mimari plan üretimi üzerine çalışmaktadır."
@@ -22,6 +23,7 @@ eposta: "mertcanguldilek@iyte.edu.tr"
 # --- Labdaki süre (isteğe bağlı; satırın başındaki "#" işaretini kaldırınca etkinleşir) ---
 baslangic: 2025           # lab'a katıldığı yıl  → "2025'ten beri"
 # bitis: 2026               # ayrıldıysa / mezun olduysa yıl
-onceki_tr: "Önceden yüksek lisans (2025)"
-onceki_en: "Previously MSc student (2025)"
+# --- Bu labdan mezun olup devam edenler (derece başka yerde alındıysa boş bırakın): aşağıdaki satırlar Mezunlar grubunda ikinci bir kart açar ---
+mezun_derece: yuksek-lisans   # labda tamamladığı derece: lisans | yuksek-lisans | doktora
+mezun_yili: 2025              # mezuniyet yılı
 ---

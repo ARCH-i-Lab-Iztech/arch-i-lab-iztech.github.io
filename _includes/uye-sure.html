@@ -1,16 +1,15 @@
 {%- comment -%}
-  Üyenin "önceden…" ve "…'den beri" satırları. Hepsi isteğe bağlıdır; alan boşsa satır görünmez.
-  Alanlar (üye dosyasında): baslangic: 2023 · bitis: 2025 · onceki_tr / onceki_en
+  Üyenin "…'den beri" satırı. İsteğe bağlıdır; alan boşsa satır görünmez.
+  Alanlar (üye dosyasında): baslangic: 2023 · bitis: 2025
 {%- endcomment -%}
 {%- assign u = include.u -%}
-{%- if u.onceki_tr or u.baslangic -%}
+{%- if u.baslangic -%}
 <div class="uye-sure">
-  {%- if u.onceki_tr %}{% assign onceki_en = u.onceki_en | default: u.onceki_tr %}<span class="uye-onceki">{% include iki.html tr=u.onceki_tr en=onceki_en %}</span>{% endif %}
   {%- if u.baslangic %}
   {%- assign son = u.baslangic | modulo: 10 -%}
   {%- case son -%}{%- when 0 or 6 or 9 -%}{%- assign ek = "dan" -%}{%- when 3 or 4 or 5 -%}{%- assign ek = "ten" -%}{%- else -%}{%- assign ek = "den" -%}{%- endcase %}
   <span class="uye-beri">
-    {%- if u.bitis %}<span class="l-tr">{{ u.baslangic }}–{{ u.bitis }} arasında lab üyesi</span><span class="l-en" lang="en">Lab member {{ u.baslangic }}–{{ u.bitis }}</span>
+    {%- if u.bitis %}{{ u.baslangic }}–{{ u.bitis }}
     {%- else %}<span class="l-tr">{{ u.baslangic }}’{{ ek }} beri</span><span class="l-en" lang="en">Since {{ u.baslangic }}</span>{% endif -%}
   </span>
   {%- endif %}

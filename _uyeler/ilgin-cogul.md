@@ -1,9 +1,10 @@
 ---
 ad: "Ilgın Çataroğlu Coğul"
-kademe: doktora        # lab-basi | doktora | yuksek-lisans | mezun
+kademe: doktora        # lab-basi | doktora | yuksek-lisans | lisans | mezun
 sira: 3                     # aynı gruptaki sıralama; küçük sayı önce gelir
 
-konular: [gunisigi, konfor]   # gunisigi | konfor | enerji | mikroiklim | kinetik | uretken | aydinlatma | bilissel | cfd
+konular: [gunisigi, konfor, enerji, surdurulebilir, insan]   # gunisigi | konfor | enerji | verimlilik | yenileme | surdurulebilir | mikroiklim | kinetik | uretken | aydinlatma | bilissel | insan | akilli | cfd
+yontemler: [bilisimsel, optimizasyon]   # bilisimsel | performans | ogrenme | optimizasyon | vr
 alan_tr: "Sürdürülebilir mimari tasarım, günışığı, görsel konfor, güneş enerjisi ve kullanıcı odaklı çevresel performans optimizasyonu"
 alan_en: "Sustainable architectural design, daylighting, visual comfort, solar energy, and human-centered environmental performance optimization"
 ozet_tr: "Araştırmaları sürdürülebilir mimari tasarım, günışığı, görsel konfor ve çevresel performans üzerine yoğunlaşmaktadır. Hesaplamalı tasarım yöntemleriyle insan odaklı ve sürdürülebilir yaşam çevreleri geliştirmeyi amaçlamaktadır."
@@ -22,6 +23,7 @@ eposta: "ilgincataroglu@iyte.edu.tr"
 # --- Labdaki süre (isteğe bağlı; satırın başındaki "#" işaretini kaldırınca etkinleşir) ---
 baslangic: 2025           # lab'a katıldığı yıl  → "2025'ten beri"
 # bitis: 2026               # ayrıldıysa / mezun olduysa yıl
-onceki_tr: "Önceden yüksek lisans (2023)"
-onceki_en: "Previously MSc student (2023)"
+# --- Bu labdan mezun olup devam edenler (derece başka yerde alındıysa boş bırakın): aşağıdaki satırlar Mezunlar grubunda ikinci bir kart açar ---
+# mezun_derece: yuksek-lisans   # labda tamamladığı derece: lisans | yuksek-lisans | doktora
+# mezun_yili: 2025              # mezuniyet yılı
 ---
