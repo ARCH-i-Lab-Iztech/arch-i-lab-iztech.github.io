@@ -8,6 +8,9 @@ uyeler: [ece-ozyilmaz]
 konu: [konfor, enerji]
 yontem: [performans]
 
+aciklama_tr: "Akdeniz ikliminde stüdyo tipi bir konutun aşırı ısınma sorunu için yenileme senaryolarını inceliyor. Aşırı ısınma; soğutma yükü, karbon salımı ve ısıl konforsuzlukla birlikte ele alınıyor."
+aciklama_en: "Examines retrofit scenarios for overheating in a studio-type home in the Mediterranean climate. Overheating is considered alongside cooling loads, carbon emissions and thermal discomfort."
+
 baglanti: "https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4663418"
 
 yazarlar: "Ece Özyılmaz, Zeynep Durmuş Arsan"

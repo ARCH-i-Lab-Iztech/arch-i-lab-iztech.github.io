@@ -14,6 +14,7 @@ uyeler: [ayse-yilmaz]        # üye dosyalarının adları (.md olmadan); birden
 konu: [mikroiklim]           # gunisigi | konfor | enerji | verimlilik | yenileme | surdurulebilir | mikroiklim | kinetik | uretken | aydinlatma | bilissel | insan | akilli | cfd   (birden çok olabilir: [gunisigi, enerji])
 yontem: [bilisimsel]         # bilisimsel | performans | ogrenme | optimizasyon | vr   (birden çok olabilir)
 
+# Kısa özet: çalışmanın adına basınca açılan pencerede görünür.
 aciklama_tr: "Bir iki cümlelik açıklama."
 aciklama_en: "One or two sentence description."
 

@@ -2,7 +2,7 @@
 {%- assign tt = site.data.turler | where: "id", c.tur | first -%}
 {%- assign yt = site.data.yayin-turleri | where: "id", c.yayin_turu | first -%}
 {%- if c.baglanti -%}{%- assign link = c.baglanti -%}{%- elsif c.doi -%}{%- capture link -%}https://doi.org/{{ c.doi }}{%- endcapture -%}{%- else -%}{%- assign link = nil -%}{%- endif -%}
-{%- capture ara -%}{{ c.baslik }} {{ c.yazarlar }} {{ c.kunye }} {{ c.doi }} {{ c.tarih | date: "%Y" }} {{ c.aciklama_tr }} {% for s in c.uyeler %}{% assign m = site.uyeler | where: "slug", s | first %}{% if m %}{{ m.ad }}{% else %}{% assign ib = site.isbirlikcileri | where: "slug", s | first %}{% if ib %}{{ ib.ad }}{% endif %}{% endif %} {% endfor %}{%- endcapture -%}
+{%- capture ara -%}{{ c.baslik }} {{ c.yazarlar }} {{ c.kunye }} {{ c.doi }} {{ c.tarih | date: "%Y" }} {{ c.aciklama_tr }} {{ c.aciklama_en }} {% for s in c.uyeler %}{% assign m = site.uyeler | where: "slug", s | first %}{% if m %}{{ m.ad }}{% else %}{% assign ib = site.isbirlikcileri | where: "slug", s | first %}{% if ib %}{{ ib.ad }}{% endif %}{% endif %} {% endfor %}{%- endcapture -%}
 <article class="calisma-kart" data-cal-yil="{{ c.tarih | date: '%Y' }}" data-ara="{{ ara | strip_newlines | escape }}" data-tur="{{ c.tur }}" data-alt="{{ c.yayin_turu | default: c.tur }}" data-konu="{{ c.konu | join: ' ' }}" data-yontem="{{ c.yontem | join: ' ' }}">
   {%- if c.gorsel %}
   <img class="calisma-gorsel" src="{{ c.gorsel | relative_url }}" alt="" loading="lazy">
@@ -12,26 +12,48 @@
       <span class="cip">{% if yt %}{% include iki.html tr=yt.tr en=yt.en %}{% else %}{% include iki.html tr=tt.tr en=tt.en %}{% endif %}</span>
       {%- if c.tarih %}<span class="soluk kucuk sayisal">{{ c.tarih | date: "%Y" }}</span>{% endif %}
     </div>
-    <h3>{% if link %}<a href="{{ link }}">{{ c.baslik }}</a>{% else %}{{ c.baslik }}{% endif %}</h3>
-    {%- if c.yazarlar %}<p class="metin-ikinci kucuk">{{ c.yazarlar }}</p>{% endif %}
-    {%- if c.aciklama_tr %}<p class="metin-ikinci">{% include iki.html tr=c.aciklama_tr en=c.aciklama_en %}</p>{% endif %}
-    {%- if c.kunye %}<p class="soluk kucuk">{{ c.kunye }}{% if c.doi %} · DOI: {{ c.doi }}{% endif %}</p>{% elsif c.doi %}<p class="soluk kucuk">DOI: {{ c.doi }}</p>{% endif %}
-    {%- if c.konu or c.yontem %}
-    <ul class="etiketler" aria-label="Konular">
-      {%- for o in c.konu %}{% assign x = site.data.konular | where: "id", o | first %}{% if x %}<li class="etiket etiket-konu">{% include iki.html tr=x.tr en=x.en %}</li>{% endif %}{% endfor %}
-      {%- for y in c.yontem %}{% assign x = site.data.yontemler | where: "id", y | first %}{% if x %}<li class="etiket etiket-yontem etiket-{{ y }}">{% include iki.html tr=x.tr en=x.en %}</li>{% endif %}{% endfor %}
-    </ul>
-    {%- endif %}
-    <div class="calisma-alt">
-      {%- unless include.uyesiz -%}
-      <span class="soluk kucuk">
+    {%- comment -%} Başlığa basınca aşağıdaki pencere açılır (assets/js/site.js); betik çalışmazsa başlık doğrudan yayına gider. {%- endcomment -%}
+    <h3><a href="{{ link | default: '#' }}" data-detay-ac aria-haspopup="dialog">{{ c.baslik }}</a></h3>
+    {%- if c.yazarlar %}<p class="calisma-yazar metin-ikinci kucuk">{{ c.yazarlar }}</p>{% endif %}
+  </div>
+  <dialog class="detay" aria-label="{{ c.baslik | escape }}">
+    <div class="detay-ic">
+      <div class="calisma-ust">
+        <span class="satir-kucuk"><span class="cip">{% if yt %}{% include iki.html tr=yt.tr en=yt.en %}{% else %}{% include iki.html tr=tt.tr en=tt.en %}{% endif %}</span>
+        {%- if c.tarih %} <span class="soluk kucuk sayisal">{{ c.tarih | date: "%Y" }}</span>{% endif %}</span>
+        <button type="button" class="detay-kapat" data-detay-kapat aria-label="{{ site.data.metin.kapat.tr }} / {{ site.data.metin.kapat.en }}">×</button>
+      </div>
+      <h2>{{ c.baslik }}</h2>
+      {%- if c.yazarlar %}<p class="metin-ikinci">{{ c.yazarlar }}</p>{% endif %}
+      {%- if c.aciklama_tr %}
+      <div><h3 class="detay-alt">{% include t.html k="detay_ozet" %}</h3><p>{% include iki.html tr=c.aciklama_tr en=c.aciklama_en %}</p></div>
+      {%- endif %}
+      {%- if c.kunye %}
+      <div><h3 class="detay-alt">{% include t.html k="detay_kunye" %}</h3><p>{{ c.kunye }}</p></div>
+      {%- endif %}
+      {%- if c.doi %}
+      <div><h3 class="detay-alt">DOI</h3><p><a href="https://doi.org/{{ c.doi }}" target="_blank" rel="noopener">{{ c.doi }}</a></p></div>
+      {%- endif %}
+      {%- if c.uyeler.size > 0 %}
+      <div><h3 class="detay-alt">{% include t.html k="detay_uyeler" %}</h3><p>
         {%- for s in c.uyeler -%}
           {%- assign m = site.uyeler | where: "slug", s | first -%}
-          {%- if m %}<a class="sessiz" href="{{ m.url | relative_url }}">{{ m.ad }}</a>{% else %}{% assign ib = site.isbirlikcileri | where: "slug", s | first %}{% if ib %}{{ ib.ad }}{% else %}{{ s }}{% endif %}{% endif %}{% unless forloop.last %}, {% endunless %}
+          {%- if m %}<a href="{{ m.url | relative_url }}">{{ m.ad }}</a>{% else %}{% assign ib = site.isbirlikcileri | where: "slug", s | first %}{% if ib %}{{ ib.ad }}{% else %}{{ s }}{% endif %}{% endif %}{% unless forloop.last %}, {% endunless %}
         {%- endfor -%}
-      </span>
-      {%- endunless -%}
-      {%- if link %}<a class="guclu" href="{{ link }}">{% include iki.html tr=tt.baglanti_tr en=tt.baglanti_en %}</a>{% endif %}
+      </p></div>
+      {%- endif %}
+      {%- if c.konu or c.yontem %}
+      <ul class="etiketler" aria-label="Konular / Topics">
+        {%- for o in c.konu %}{% assign x = site.data.konular | where: "id", o | first %}{% if x %}<li class="etiket etiket-konu">{% include iki.html tr=x.tr en=x.en %}</li>{% endif %}{% endfor %}
+        {%- for y in c.yontem %}{% assign x = site.data.yontemler | where: "id", y | first %}{% if x %}<li class="etiket etiket-yontem etiket-{{ y }}">{% include iki.html tr=x.tr en=x.en %}</li>{% endif %}{% endfor %}
+      </ul>
+      {%- endif %}
+      {%- if link %}
+      <a class="detay-git" href="{{ link }}" target="_blank" rel="noopener">
+        {%- if c.tur == "kod" %}{% unless link contains "github.com" %}{% assign tt = nil %}{% endunless %}{% endif -%}
+        {%- if tt %}{% include iki.html tr=tt.baglanti_tr en=tt.baglanti_en %}{% else %}{% include t.html k="detay_siteye_git" %}{% endif -%}
+      </a>
+      {%- endif %}
     </div>
-  </div>
+  </dialog>
 </article>
