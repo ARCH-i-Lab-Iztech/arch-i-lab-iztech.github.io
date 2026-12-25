@@ -28,7 +28,7 @@ Kod bilmenize gerek yok. Bütün içerik basit metin dosyalarında duruyor.
 | `_data/lab.yml` | Ana sayfadaki lab metinleri (Hakkında, Vizyon) |
 | `_data/yontemler.yml`, `_data/konular.yml` | Beş yöntem ve on dört araştırma konusu; adları ve kısa açıklamaları |
 | `_data/elemanlar.yml` | Ana sayfadaki sahnenin yedi ölçeği (mahalle, ada, avlu, plan, çatı, cephe, duvar) ve her ölçek için panel metinleri |
-| `_data/olcek_gruplari.yml` | Ölçeklerin toplandığı üç grup: mahalle, bina, yapı elemanları |
+| `_data/olcek_gruplari.yml` | Ölçek cetvelinin üç grubu: mahalle, bina, yapı elemanları |
 | `assets/js/sahne.js` | Ana sayfadaki etkileşimli sahne |
 | `_config.yml` | Renkler ve iletişim bilgileri |
 | `sablonlar/` | Kopyalayıp doldurulacak hazır şablonlar |
@@ -96,6 +96,6 @@ Dosyadaki bir yazım hatası (örneğin kapanmayan bir tırnak) sitenin güncell
 
 ## Ana sayfadaki sahne
 
-Sahne tek bir yapılı çevre üretir ve onu üç grupta yedi ölçekte gösterir: **Mahalle** (mahalle, ada, avlu), **Bina** (plan, çatı) ve **Yapı elemanları** (cephe, duvar katmanları). Bütün ölçekler aynı çevrenin parçasıdır: odak yapı odak adanın, odak ada mahallenin içindedir. Ölçek değişince görüntü değişmez, kamera hareket eder. Beş yöntem (bilişimsel tasarım, performans, makine öğrenimi, optimizasyon, VR) her ölçekte çalışır.
+Sahne tek bir yapılı çevre üretir ve onu üç grupta yedi ölçekte gösterir: **Mahalle** (mahalle, ada, avlu), **Bina** (çatı, plan) ve **Yapı elemanları** (cephe, duvar katmanları). Bütün ölçekler aynı çevrenin parçasıdır: odak yapı odak adanın, odak ada mahallenin içindedir. Ölçek değişince görüntü değişmez, kamera hareket eder. Beş yöntem (bilişimsel tasarım, performans, makine öğrenimi, optimizasyon, VR) her ölçekte çalışır.
 
-Panel metinleri `_data/elemanlar.yml`, grup adları `_data/olcek_gruplari.yml` dosyasındadır; çizimler `assets/js/sahne.js` içinde, tarayıcıda üretilir. Sahnedeki sayılar temsilidir, gerçek bir analizin çıktısı değildir. Ziyaretçi cephede gölgeleme sistemini, pencere/duvar oranını ve cam geçirgenliğini; duvarda yalıtımı, kalınlığını ve taşıyıcıyı; çatıda PV payını, yeşil çatı payını ve panel eğimini değiştirebilir. VR yöntemi, sahneyi bir VR gözlüğünün içinden, iç mekândan gösterir. Adrese `?eleman=cati&yontem=ogrenme` eklenirse sayfa doğrudan o ölçek ve yöntemle açılır (ölçek kodları: `mahalle`, `ada`, `avlu`, `plan`, `cati`, `cephe`, `duvar`).
+Sahne bir mimari pafta gibi düzenlenmiştir: sağdaki antette çizimin adı, ölçeği, yöntemler ve numaralı pozların listesi, altta ölçek cetveli bulunur. Bir ölçeğin cetvelde yazan değeri (`1/200` gibi) `_data/elemanlar.yml` içindeki `olcek:` alanından gelir. Panel metinleri de `_data/elemanlar.yml`, grup adları `_data/olcek_gruplari.yml` dosyasındadır; çizimler `assets/js/sahne.js` içinde, tarayıcıda üretilir. Sahnedeki sayılar temsilidir, gerçek bir analizin çıktısı değildir. Ziyaretçi cephede gölgeleme sistemini, pencere/duvar oranını ve cam geçirgenliğini; duvarda yalıtımı, kalınlığını ve taşıyıcıyı; çatıda PV payını, yeşil çatı payını ve panel eğimini değiştirebilir. VR yöntemi, sahneyi bir VR gözlüğünün içinden, iç mekândan gösterir. Adrese `?eleman=cati&yontem=ogrenme` eklenirse sayfa doğrudan o ölçek ve yöntemle açılır (ölçek kodları: `mahalle`, `ada`, `avlu`, `plan`, `cati`, `cephe`, `duvar`).
