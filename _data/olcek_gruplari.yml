@@ -1,0 +1,17 @@
+# Ana sayfadaki sahnede ölçeklerin toplandığı üç grup. Hepsi aynı yapılı çevrenin parçasıdır.
+# Bir ölçeğin hangi gruba girdiği _data/elemanlar.yml dosyasındaki "grup:" alanından gelir.
+- id: mahalle
+  tr: "Mahalle"
+  en: "Neighbourhood"
+  kisa_tr: "Yapılar arası ilişki, güneş, mikroiklim"
+  kisa_en: "Buildings together, sun, microclimate"
+- id: bina
+  tr: "Bina"
+  en: "Building"
+  kisa_tr: "Mekân kurgusu ve enerji üreten çatı"
+  kisa_en: "Spatial layout and an energy-producing roof"
+- id: elemanlar
+  tr: "Yapı elemanları"
+  en: "Building components"
+  kisa_tr: "Gölgeleme, cam, yalıtım ve malzeme"
+  kisa_en: "Shading, glazing, insulation and materials"
