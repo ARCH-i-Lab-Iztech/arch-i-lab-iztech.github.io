@@ -298,14 +298,30 @@ input[type="range"] { width: 100%; accent-color: var(--vurgu); min-height: 32px;
 /* Çalışma kartı */
 .calisma-kart { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 4px; display: flex; flex-direction: column; overflow: hidden; }
 .calisma-gorsel { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-bottom: 1px solid var(--cizgi); }
-.calisma-govde { padding: 22px 24px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.calisma-govde { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .calisma-ust { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.calisma-kart h3 { margin: 0; font-family: var(--font-baslik); font-weight: 500; font-size: 20px; line-height: 1.3; }
+.calisma-kart h3 { margin: 0; font-family: var(--font-baslik); font-weight: 500; font-size: 18px; line-height: 1.3; }
 .calisma-kart h3 a { color: var(--metin); text-decoration: none; }
 .calisma-kart h3 a:hover { color: var(--vurgu); text-decoration: underline; }
-.calisma-alt { margin-top: auto; padding-top: 6px; border-top: 1px solid var(--cizgi); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 16px; }
-.calisma-alt > a { padding: 10px 0; display: inline-block; }
 .cip { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--metin); border: 1px solid var(--metin); border-radius: 3px; padding: 3px 8px; }
+.calisma-kart .calisma-govde h3 a, .calisma-yazar { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.calisma-kart .calisma-govde h3 a { -webkit-line-clamp: 4; }
+.calisma-yazar { -webkit-line-clamp: 2; }
+
+/* Çalışma ayrıntı penceresi (başlığa basınca açılır) */
+.detay { width: min(640px, calc(100vw - 32px)); max-height: 85vh; max-height: 85dvh; padding: 0; border: 0; border-radius: 6px; background: var(--kart); color: var(--metin); box-shadow: 0 24px 64px rgba(36,30,26,0.35); overflow-y: auto; overscroll-behavior: contain; }
+.detay::backdrop { background: rgba(30,25,21,0.6); }
+html:has(.detay[open]) { overflow: hidden; }
+.detay-ic { padding: 0 28px 28px; display: flex; flex-direction: column; gap: 16px; overflow-wrap: anywhere; }
+.detay-ic p { margin: 0; }
+.detay-ic h2 { margin: 0; font-family: var(--font-baslik); font-weight: 500; font-size: 24px; line-height: 1.3; }
+.detay-ic .calisma-ust { position: sticky; top: 0; background: var(--kart); padding: 14px 0 8px; margin-right: -12px; }
+.calisma-kart .detay-alt { margin: 0 0 4px; font-family: var(--font-govde); font-size: 13px; font-weight: 600; color: var(--soluk); }
+.detay-kapat { width: 44px; height: 44px; border: 0; background: none; color: var(--metin); font-size: 28px; line-height: 1; cursor: pointer; border-radius: 4px; }
+.detay-kapat:hover { color: var(--vurgu); }
+.detay-git { align-self: flex-start; background: var(--koyu); color: #fff; text-decoration: none; font-weight: 600; padding: 12px 20px; border-radius: 4px; }
+.detay-git:hover { background: var(--vurgu); color: #fff; }
+@media (max-width: 520px) { .detay-ic { padding: 0 20px 22px; } .detay-ic h2 { font-size: 21px; } }
 
 /* Üye kartı */
 .uye-kart { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 4px; padding: 24px 24px 8px; display: flex; flex-direction: column; gap: 14px; }

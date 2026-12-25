@@ -56,3 +56,8 @@ isbirlikcileri_ust: { tr: "İşbirliği", en: "Collaboration" }
 isbirlikcileri_baslik: { tr: "İşbirliği yaptığımız hocalarımız", en: "Faculty we work with" }
 isbirlikcileri_giris: { tr: "Projeler, tezler ve yayınlarda birlikte çalıştığımız hocalarımız ", en: "Faculty we have worked with on projects, theses, and publications." }
 henuz_isbirlikci_yok: { tr: "Henüz iş birlikçi eklenmedi.", en: "No collaborators added yet." }
+detay_ozet: { tr: "Özet", en: "Summary" }
+detay_kunye: { tr: "Künye", en: "Citation" }
+detay_uyeler: { tr: "Lab üyeleri ve iş birlikçiler", en: "Lab members and collaborators" }
+detay_siteye_git: { tr: "Siteye git →", en: "Visit the page →" }
+kapat: { tr: "Kapat", en: "Close" }

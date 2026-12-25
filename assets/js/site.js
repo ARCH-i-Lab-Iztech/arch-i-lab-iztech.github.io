@@ -50,6 +50,20 @@
     dugmeler.forEach(function (d) { d.addEventListener('click', function () { uygula(d.getAttribute('data-filtre')); }); });
   });
 
+  // --- Çalışma ayrıntı penceresi -----------------------------------
+  document.querySelectorAll('[data-detay-ac]').forEach(function (a) {
+    var pencere = a.closest('.calisma-kart').querySelector('.detay');
+    if (!pencere || !pencere.showModal) return;
+    a.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;   // yeni sekmede açma isteği yayına gider
+      e.preventDefault();
+      pencere.showModal();
+      pencere.scrollTop = 0;
+    });
+    pencere.querySelector('[data-detay-kapat]').addEventListener('click', function () { pencere.close(); });
+    pencere.addEventListener('click', function (e) { if (e.target === pencere) pencere.close(); });
+  });
+
   // --- Konu × yöntem tablosu ---------------------------------
   // Kartlar çalışmaları süzer, adresi ?konu=…&yontem=… olarak günceller
   // ve ana sayfadaki sahneyle (yöntem sekmeleri) eşlenir.
