@@ -36,23 +36,10 @@ sahne: true
 
 <section class="kap sahne-bolum" aria-labelledby="sahne-baslik">
   <div class="sahne" data-sahne data-aktif-mod="bilisimsel">
-    <canvas class="sahne-tuval" role="img" aria-label="Kurallarla üretilmiş yapı öğesinin çizimi: mahalle, ada, cephe, çatı, avlu ya da plan / Drawing of a rule-generated scene: neighbourhood, block, façade, roof, courtyard or plan"></canvas>
+    <canvas class="sahne-tuval" role="img" aria-label="Kurallarla üretilmiş bir yapılı çevrenin çizimi; seçilen ölçeğe göre kamera mahalleden duvar katmanlarına kadar yaklaşır / Drawing of a rule-generated built environment; the camera moves from the neighbourhood down to the wall layers with the chosen scale"></canvas>
     <div class="sahne-panel">
       <h2 id="sahne-baslik" class="sahne-ust">{% include t.html k="sahne_baslik" %}</h2>
-      <div class="sahne-ogeler" role="group" aria-label="{{ site.data.metin.eleman_etiket.tr }} / {{ site.data.metin.eleman_etiket.en }}">
-        {%- for e in site.data.elemanlar %}
-        <button type="button" class="ogeler-dugme" data-eleman="{{ e.id }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{% include iki.html tr=e.kisa_tr en=e.kisa_en %}</button>
-        {%- endfor %}
-      </div>
       <p class="eleman-not" data-eleman-not aria-live="polite"></p>
-      <div class="sahne-sekmeler" role="tablist" aria-label="{{ site.data.metin.yontem.tr }}">
-        {%- for y in site.data.yontemler %}
-        <button type="button" role="tab" id="sekme-{{ y.id }}" class="sahne-sekme ss-{{ y.id }}" data-mod="{{ y.id }}" aria-controls="mod-{{ y.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %}>
-          <span class="sekme-no sayisal">0{{ forloop.index }}</span>
-          <span class="sekme-ad">{% include iki.html tr=y.tr en=y.en %}</span>
-        </button>
-        {%- endfor %}
-      </div>
       <div class="sahne-ayar" data-ayar-grubu="cephe" role="group" aria-label="Cephe tasarım seçenekleri / Façade design options" hidden>
         <div class="ayar-secenek">
           <button type="button" class="ayar-dugme" data-sistem="kinetik" aria-pressed="false">{% include iki.html tr="Kinetik gölgeleme" en="Kinetic shading" %}</button>
@@ -64,6 +51,23 @@ sahne: true
         <input id="ayar-wwr" type="range" min="15" max="85" step="1" data-ayar="wwr">
         <label class="ayar-satir" for="ayar-tv"><span>{% include iki.html tr="Cam geçirgenliği (Tvis)" en="Glazing transmittance (Tvis)" %}</span><output data-ayar-deger="tv"></output></label>
         <input id="ayar-tv" type="range" min="15" max="85" step="1" data-ayar="tv">
+      </div>
+      <div class="sahne-ayar" data-ayar-grubu="duvar" role="group" aria-label="Duvar tasarım seçenekleri / Wall design options" hidden>
+        <p class="ayar-baslik">{% include iki.html tr="Yalıtım" en="Insulation" %}</p>
+        <div class="ayar-secenek">
+          <button type="button" class="ayar-dugme" data-secenek="yal:tasyunu" aria-pressed="false">{% include iki.html tr="Taş yünü" en="Stone wool" %}</button>
+          <button type="button" class="ayar-dugme" data-secenek="yal:eps" aria-pressed="false">{% include iki.html tr="EPS köpük" en="EPS foam" %}</button>
+          <button type="button" class="ayar-dugme" data-secenek="yal:odun" aria-pressed="false">{% include iki.html tr="Odun lifi" en="Wood fibre" %}</button>
+          <button type="button" class="ayar-dugme" data-secenek="yal:miselyum" aria-pressed="false">{% include iki.html tr="Miselyum" en="Mycelium" %}</button>
+        </div>
+        <label class="ayar-satir" for="ayar-kalinlik"><span>{% include iki.html tr="Yalıtım kalınlığı" en="Insulation thickness" %}</span><output data-ayar-deger="kalinlik"></output></label>
+        <input id="ayar-kalinlik" type="range" min="4" max="24" step="1" data-ayar="kalinlik">
+        <p class="ayar-baslik">{% include iki.html tr="Taşıyıcı" en="Structure" %}</p>
+        <div class="ayar-secenek uc">
+          <button type="button" class="ayar-dugme" data-secenek="tas:tugla" aria-pressed="false">{% include iki.html tr="Tuğla" en="Brick" %}</button>
+          <button type="button" class="ayar-dugme" data-secenek="tas:gazbeton" aria-pressed="false">{% include iki.html tr="Gazbeton" en="Aerated" %}</button>
+          <button type="button" class="ayar-dugme" data-secenek="tas:clt" aria-pressed="false">{% include iki.html tr="Ahşap" en="Timber" %}</button>
+        </div>
       </div>
       <div class="sahne-ayar" data-ayar-grubu="cati" role="group" aria-label="Çatı tasarım seçenekleri / Roof design options" hidden>
         <label class="ayar-satir" for="ayar-pv"><span>{% include iki.html tr="PV payı" en="PV share" %}</span><output data-ayar-deger="pv"></output></label>
@@ -104,6 +108,41 @@ sahne: true
         {%- endif %}
       </div>
       {%- endfor %}
+    </div>
+    <div class="sahne-secim">
+      <p class="secim-baslik"><span class="secim-no" aria-hidden="true">01</span> {% include t.html k="yapili_cevre" %}</p>
+      <div class="olcek-gruplar" role="group" aria-label="{{ site.data.metin.eleman_etiket.tr }} / {{ site.data.metin.eleman_etiket.en }}">
+        {%- for g in site.data.olcek_gruplari %}
+        <div class="olcek-grup{% if forloop.first %} secili{% endif %}" data-grup="{{ g.id }}">
+          <button type="button" class="grup-ac" data-grup-ac data-ad-tr="{{ g.tr }}" data-ad-en="{{ g.en }}">
+            <span class="grup-simge" aria-hidden="true">
+              {%- case g.id -%}
+              {%- when "mahalle" -%}<svg viewBox="0 0 24 24"><path d="M2 20h20M3 20v-8l4-3 4 3v8M11 20V6l4-3 4 3v14M14 9h2M14 13h2M6 14h2"/></svg>
+              {%- when "bina" -%}<svg viewBox="0 0 24 24"><path d="M12 9l8 4-8 4-8-4zM4 13v4l8 4 8-4v-4M12 2l8 4-8 4-8-4z"/></svg>
+              {%- else -%}<svg viewBox="0 0 24 24"><path d="M3 7l4-3v13l-4 3zM10 7l4-3v13l-4 3zM17 7l4-3v13l-4 3z"/></svg>
+              {%- endcase -%}
+            </span>
+            <span class="grup-ad">{% include iki.html tr=g.tr en=g.en %}</span>
+            <span class="grup-alt">{% include iki.html tr=g.kisa_tr en=g.kisa_en %}</span>
+          </button>
+          <div class="grup-olcekler">
+            {%- assign olcekler = site.data.elemanlar | where: "grup", g.id %}
+            {%- for e in olcekler %}
+            <button type="button" class="ogeler-dugme" data-eleman="{{ e.id }}" aria-pressed="false">{% include iki.html tr=e.kisa_tr en=e.kisa_en %}</button>
+            {%- endfor %}
+          </div>
+        </div>
+        {%- endfor %}
+      </div>
+      <p class="secim-baslik"><span class="secim-no" aria-hidden="true">02</span> {% include t.html k="yontem" %}</p>
+      <div class="sahne-sekmeler" role="tablist" aria-label="{{ site.data.metin.yontem.tr }} / {{ site.data.metin.yontem.en }}">
+        {%- for y in site.data.yontemler %}
+        <button type="button" role="tab" id="sekme-{{ y.id }}" class="sahne-sekme ss-{{ y.id }}" data-mod="{{ y.id }}" aria-controls="mod-{{ y.id }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"{% unless forloop.first %} tabindex="-1"{% endunless %}>
+          <span class="sekme-ad">{% include iki.html tr=y.tr en=y.en %}</span>
+          <span class="sekme-alt">{% include iki.html tr=y.kisa_tr en=y.kisa_en %}</span>
+        </button>
+        {%- endfor %}
+      </div>
     </div>
   </div>
   <p class="sahne-not">{% include t.html k="sahne_aciklama" %}</p>

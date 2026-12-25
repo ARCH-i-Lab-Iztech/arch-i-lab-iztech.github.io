@@ -43,7 +43,8 @@ yontem:         { tr: "Yöntem", en: "Method" }
 suzgeci_temizle: { tr: "Süzgeci temizle", en: "Clear filter" }
 gosterilen:     { tr: "Gösterilen", en: "Showing" }
 konu_ile_yok:   { tr: "Bu konuda henüz çalışma yok.", en: "No work on this topic yet." }
-sahne_baslik:   { tr: "Altı ölçek, beş yöntem", en: "Six scales, five methods" }
+sahne_baslik:   { tr: "Tek yapılı çevre, beş yöntem", en: "One built environment, five methods" }
+yapili_cevre:   { tr: "Yapılı çevre ölçekleri", en: "Scales of the built environment" }
 eleman_etiket:  { tr: "Ölçek", en: "Scale" }
 sahne_aciklama: { tr: "Sahne temsilidir: üretilen yerleşimler, güneş değerleri ve tahminler tarayıcıda basit kurallarla hesaplanır. Lab'ın yöntemlerini göstermek içindir, gerçek bir analiz değildir.", en: "The scene is illustrative: generated layouts, solar values and predictions are computed in your browser with simple rules. It shows the lab's methods; it is not a real analysis." }
 yeniden_uret:   { tr: "Yeniden üret", en: "Regenerate" }
