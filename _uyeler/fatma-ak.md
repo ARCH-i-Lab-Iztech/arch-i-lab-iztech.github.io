@@ -4,10 +4,9 @@
 # (Türkçe karakter ve boşluk kullanmadan: ayse-yilmaz.md gibi).
 # Dosya adı, üyenin kimliğidir: çalışma ve haber dosyalarında üyeyi bu adla anarsınız.
 # "#" ile başlayan satırlar açıklamadır, sitede görünmez. Kullanmadığınız satırları silebilirsiniz.
-
 ad: "Fatma Ak"
 kademe: mezun        # lab-basi | doktora | yuksek-lisans | lisans | mezun
-sira: 20                     # aynı gruptaki sıralama; küçük sayı önce gelir
+sira: 5                     # aynı gruptaki sıralama; küçük sayı önce gelir
 
 # Labdaki süre (hepsi isteğe bağlı; boş bırakılan satır sitede görünmez)
 baslangic: 2023              # lab'a katıldığı yıl  → "2024'ten beri"
