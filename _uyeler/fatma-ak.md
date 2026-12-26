@@ -5,7 +5,7 @@
 # Dosya adı, üyenin kimliğidir: çalışma ve haber dosyalarında üyeyi bu adla anarsınız.
 # "#" ile başlayan satırlar açıklamadır, sitede görünmez. Kullanmadığınız satırları silebilirsiniz.
 
-ad: "Ayşe Yılmaz"
+ad: "Fatma Ak"
 kademe: mezun        # lab-basi | doktora | yuksek-lisans | lisans | mezun
 sira: 20                     # aynı gruptaki sıralama; küçük sayı önce gelir
 
