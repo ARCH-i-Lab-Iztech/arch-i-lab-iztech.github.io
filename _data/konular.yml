@@ -70,3 +70,8 @@
   en: "Smart home and building systems"
   kisa_tr: "Algılayan ve uyum sağlayan bina donanımı"
   kisa_en: "Building systems that sense and adapt"
+- id: deprem
+  tr: "Taşıyıcı sistem ve deprem"
+  en: "Structural systems and earthquakes"
+  kisa_tr: "Sistem seçimi, deprem davranışı, dayanıklı yapı"
+  kisa_en: "Structural system choice, seismic behaviour, resilient buildings"

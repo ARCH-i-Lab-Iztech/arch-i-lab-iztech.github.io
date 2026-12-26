@@ -81,6 +81,20 @@ sahne: true
           <button type="button" class="ayar-dugme" data-secenek="tas:clt" aria-pressed="false">{% include iki.html tr="Ahşap" en="Timber" %}</button>
         </div>
       </div>
+      <div class="sahne-ayar" data-ayar-grubu="tasiyici" role="group" aria-label="Taşıyıcı sistem seçenekleri / Structural system options" hidden>
+        <p class="ayar-baslik">{% include iki.html tr="Taşıyıcı sistem" en="Structural system" %}</p>
+        <div class="ayar-secenek">
+          <button type="button" class="ayar-dugme" data-sistem="cerceve" aria-pressed="false">{% include iki.html tr="Çerçeve" en="Moment frame" %}</button>
+          <button type="button" class="ayar-dugme" data-sistem="perde" aria-pressed="false">{% include iki.html tr="Perde duvar" en="Shear wall" %}</button>
+          <button type="button" class="ayar-dugme" data-sistem="capraz" aria-pressed="false">{% include iki.html tr="Çelik çapraz" en="Steel brace" %}</button>
+          <button type="button" class="ayar-dugme" data-sistem="yalitim" aria-pressed="false">{% include iki.html tr="Yalıtıcı" en="Base isolation" %}</button>
+        </div>
+        <label class="ayar-satir" for="ayar-kolon"><span>{% include iki.html tr="Kolon kesiti" en="Column size" %}</span><output data-ayar-deger="kolon"></output></label>
+        <input id="ayar-kolon" type="range" min="40" max="90" step="5" data-ayar="kolon">
+        <label class="ayar-satir" for="ayar-pga"><span>{% include iki.html tr="En büyük yer ivmesi" en="Peak ground acceleration" %}</span><output data-ayar-deger="pga"></output></label>
+        <input id="ayar-pga" type="range" min="10" max="60" step="5" data-ayar="pga">
+        <button type="button" class="sahne-dugme" data-deprem-baslat hidden>{% include iki.html tr="Depremi yeniden oynat" en="Replay the earthquake" %}</button>
+      </div>
       <div class="sahne-ayar" data-ayar-grubu="cati" role="group" aria-label="Çatı tasarım seçenekleri / Roof design options" hidden>
         <label class="ayar-satir" for="ayar-pv"><span>{% include iki.html tr="PV payı" en="PV share" %}</span><output data-ayar-deger="pv"></output></label>
         <input id="ayar-pv" type="range" min="0" max="100" step="1" data-ayar="pv">
@@ -97,8 +111,8 @@ sahne: true
         <div data-okuma="bilisimsel" aria-live="polite"></div>
         {%- elsif y.id == "performans" %}
         <div data-okuma="performans" aria-live="polite"></div>
-        <label class="kaydirici" for="gunes-yonu"><span class="l-tr">Güneşin yönü</span><span class="l-en" lang="en">Sun direction</span></label>
-        <input id="gunes-yonu" type="range" min="-20" max="110" step="1" value="25" data-gunes>
+        <label class="kaydirici" data-gunes-alan for="gunes-yonu"><span class="l-tr">Güneşin yönü</span><span class="l-en" lang="en">Sun direction</span></label>
+        <input id="gunes-yonu" type="range" min="-20" max="110" step="1" value="25" data-gunes data-gunes-alan>
         <div class="gun-grafik" data-gun hidden><p class="gun-ad" data-gun-ad></p><canvas aria-hidden="true"></canvas></div>
         {%- elsif y.id == "ogrenme" %}
         <canvas class="ag-tuval" aria-hidden="true"></canvas>

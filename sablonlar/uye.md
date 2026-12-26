@@ -18,7 +18,7 @@ bitis:                       # ayrıldıysa / mezun olduysa yıl → "2022–202
 # mezun_derece: yuksek-lisans   # labda tamamladığı derece: lisans | yuksek-lisans | doktora
 # mezun_yili: 2025              # mezuniyet yılı
 
-konular: [gunisigi]         # gunisigi | konfor | enerji | verimlilik | yenileme | surdurulebilir | mikroiklim | kinetik | uretken | aydinlatma | bilissel | insan | akilli | cfd (birden çok olabilir)
+konular: [gunisigi]         # gunisigi | konfor | enerji | verimlilik | yenileme | surdurulebilir | mikroiklim | kinetik | uretken | aydinlatma | bilissel | insan | akilli | cfd | deprem (birden çok olabilir)
 yontemler: []                # bilisimsel | performans | ogrenme | optimizasyon | vr (kullandığı yöntemler; boş kalabilir)
 alan_tr: "Tez konusu veya araştırma alanı, tek satır"
 alan_en: "Thesis topic or research area, one line"

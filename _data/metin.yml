@@ -46,7 +46,7 @@ konu_ile_yok:   { tr: "Bu konuda henüz çalışma yok.", en: "No work on this t
 sahne_baslik:   { tr: "Tek yapılı çevre, beş yöntem", en: "One built environment, five methods" }
 cizim:          { tr: "Çizim", en: "Drawing" }
 eleman_etiket:  { tr: "Ölçek", en: "Scale" }
-sahne_aciklama: { tr: "Sahne temsilidir: çizim ölçekleri yaklaşıktır; üretilen yerleşimler, güneş değerleri ve tahminler tarayıcıda basit kurallarla hesaplanır. Lab'ın yöntemlerini göstermek içindir, gerçek bir analiz değildir.", en: "The scene is illustrative: drawing scales are approximate; generated layouts, solar values and predictions are computed in your browser with simple rules. It shows the lab's methods; it is not a real analysis." }
+sahne_aciklama: { tr: "Sahne temsilidir: çizim ölçekleri yaklaşıktır; üretilen yerleşimler, güneş değerleri, deprem hareketi ve tahminler tarayıcıda basit kurallarla hesaplanır. Lab'ın yöntemlerini göstermek içindir, gerçek bir analiz değildir.", en: "The scene is illustrative: drawing scales are approximate; generated layouts, solar values, earthquake movement and predictions are computed in your browser with simple rules. It shows the lab's methods; it is not a real analysis." }
 yeniden_uret:   { tr: "Yeniden üret", en: "Regenerate" }
 arastirma_konulari: { tr: "Araştırma konuları", en: "Research topics" }
 onay_notu:      { tr: "Bu sayfada yalnızca Lab Head tarafından onaylanmış çalışmalar yer alır.", en: "Only work approved by the Lab Head appears on this page." }
