@@ -16,8 +16,8 @@ linkedin: "https://www.linkedin.com/in/arda-bayraktar-193120333/"
 eposta: "ardabayraktar100@gmail.com"
 foto: /assets/img/uyeler/arda-bayraktar.jpg
 # --- Labdaki süre (isteğe bağlı; satırın başındaki "#" işaretini kaldırınca etkinleşir) ---
-# baslangic: 2024           # lab'a katıldığı yıl  → "2024'ten beri"
-bitis: "2024-2026"              
+baslangic: 2024          
+bitis: 2026              
 # --- Bu labdan mezun olup devam edenler (derece başka yerde alındıysa boş bırakın): aşağıdaki satırlar Mezunlar grubunda ikinci bir kart açar ---
 # mezun_derece: yuksek-lisans   # labda tamamladığı derece: lisans | yuksek-lisans | doktora
 # mezun_yili: 2025              # mezuniyet yılı
