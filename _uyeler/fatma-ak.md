@@ -32,7 +32,8 @@ linkedin: "linkedin.com/in/fatma-ak-450164210"
 web: ""
 eposta: "arcfatmaak@hotmail.com"
 
-foto: <img width="744" height="744" alt="fatt" src="https://github.com/user-attachments/assets/24074ab2-f788-432b-9cb1-e24a258f4295" />
+foto: /assets/img/uyeler/fatma-ak.jpg <img width="744" height="744" alt="ff" src="https://github.com/user-attachments/assets/0d6d5263-ea31-4805-9ce4-cd7760c7fa02" />
+
    # dosya yüklenene kadar baş harfler görünür; fotoğrafı bu klasöre yükleyin; kare ve en az 400px olsun
 ---
 
