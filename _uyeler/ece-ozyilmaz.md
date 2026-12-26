@@ -1,6 +1,6 @@
 ---
 ad: "Ece Özyılmaz"
-kademe: yuksek-lisans        # lab-basi | doktora | yuksek-lisans | lisans | mezun
+kademe: doktora        # lab-basi | doktora | yuksek-lisans | lisans | mezun
 sira: 2                     # aynı gruptaki sıralama; küçük sayı önce gelir
 
 konular: [enerji, konfor, verimlilik, yenileme]   # gunisigi | konfor | enerji | verimlilik | yenileme | surdurulebilir | mikroiklim | kinetik | uretken | aydinlatma | bilissel | insan | akilli | cfd
