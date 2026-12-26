@@ -19,7 +19,7 @@ linkedin: "https://www.linkedin.com/in/sevim-sevde-g%C3%BCng%C3%B6r-668244268/"
 eposta: "sevimgungor@iyte.edu.tr"
 foto: /assets/img/uyeler/sevim-sevde-gungor.jpg
 # --- Labdaki süre (isteğe bağlı; satırın başındaki "#" işaretini kaldırınca etkinleşir) ---
-# baslangic: 2024           # lab'a katıldığı yıl  → "2024'ten beri"
+baslangic: 2024           # lab'a katıldığı yıl  → "2024'ten beri"
 # bitis: 2026               # ayrıldıysa / mezun olduysa yıl → "2024–2026"
 # --- Bu labdan mezun olup devam edenler (derece başka yerde alındıysa boş bırakın): aşağıdaki satırlar Mezunlar grubunda ikinci bir kart açar ---
 # mezun_derece: yuksek-lisans   # labda tamamladığı derece: lisans | yuksek-lisans | doktora
