@@ -18,7 +18,7 @@ bitis: 2026                       # ayrıldıysa / mezun olduysa yıl → "2022�
 # mezun_derece: yuksek-lisans   # labda tamamladığı derece: lisans | yuksek-lisans | doktora
 # mezun_yili: 2026              # mezuniyet yılı
 
-konular: [gunisigi]         # gunisigi | konfor | enerji | verimlilik | yenileme | surdurulebilir | mikroiklim | kinetik | uretken | aydinlatma | bilissel | insan | akilli | cfd (birden çok olabilir)
+konular: []         # gunisigi | konfor | enerji | verimlilik | yenileme | surdurulebilir | mikroiklim | kinetik | uretken | aydinlatma | bilissel | insan | akilli | cfd (birden çok olabilir)
 yontemler: [ogrenme] [optimizasyon][performans]               # bilisimsel | performans | ogrenme | optimizasyon | vr (kullandığı yöntemler; boş kalabilir)
 alan_tr: "Erken Mimari Tasarım Aşamasında Sismik Performans Değerlendirmesi"
 alan_en: "Seismic Performance Assessment During the Early Architectural Design Phase"
