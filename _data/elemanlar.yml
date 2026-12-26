@@ -92,6 +92,29 @@
     vr:
       tr: "Gözlükle çatı terasına çıkıyorsunuz. PV panellerin ve yeşil çatının göz hizasında ne kadar yer tuttuğunu çevrenize bakarak deneyin."
       en: "The headset takes you onto the roof terrace. Look around to see how much room the PV panels and green roof take up at eye level."
+- id: tasiyici
+  grup: bina
+  olcek: "1/150"
+  kisa_tr: "Taşıyıcı ve deprem"
+  kisa_en: "Structure and quakes"
+  ad_tr: "Taşıyıcı sistem ve deprem"
+  ad_en: "Structural system and earthquakes"
+  mod:
+    bilisimsel:
+      tr: "Yapının kabuğu kalkıyor, taşıyıcısı görünüyor. Kolon aralığı ve sistem kurallarla kuruluyor; çerçeve, perde duvar, çelik çapraz ya da deprem yalıtıcısını kendiniz de seçebilirsiniz."
+      en: "The building's skin comes off and its structure shows. Rules set the column grid and the system; you can also pick a moment frame, shear walls, steel braces or base isolation yourself."
+    performans:
+      tr: "Yapı, yapay bir deprem kaydıyla sarsılıyor. Bir kat ne kadar çok ötelenirse kolonları o kadar turuncuya dönüyor. Hareket görülebilsin diye 8 kat büyütüldü."
+      en: "The building is shaken by a synthetic earthquake record. The more a storey drifts, the more orange its columns turn. Movement is drawn 8 times larger so you can see it."
+    ogrenme:
+      tr: "Farklı taşıyıcılar aynı depremle hesaplanıp bir ağa öğretiliyor. Ağ, her katın en büyük ötelenmesini uzun hesabı beklemeden tahmin ediyor."
+      en: "Different structures are run through the same earthquake and used to train a network. It predicts each storey's peak drift without waiting for the full calculation."
+    optimizasyon:
+      tr: "Taşıyıcı varyantları az malzeme ve az kat ötelenmesine göre karşılaştırılıyor. Pareto cephesindeki bir noktaya tıklayınca o taşıyıcı kuruluyor."
+      en: "Structural variants are compared on using less material and drifting less. Click a point on the Pareto front to build that structure."
+    vr:
+      tr: "Gözlüğü takıp dördüncü kattaki bir odada depremi yaşıyorsunuz. Lambanın ve pencereden görünen sokağın hareketi, seçtiğiniz taşıyıcıya göre değişiyor."
+      en: "You put on the headset and sit through the earthquake in a fourth-floor room. How much the lamp and the street outside move depends on the structure you picked."
 - id: plan
   grup: bina
   olcek: "1/100"

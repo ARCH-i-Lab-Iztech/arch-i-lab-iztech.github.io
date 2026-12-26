@@ -470,3 +470,4 @@ html { scroll-behavior: smooth; }
 .gun-ad { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0 0 4px; font: 500 13px/1.4 var(--font-baslik); color: var(--metin-2); }
 .gun-ad span::before { content: ""; display: inline-block; width: 14px; margin-right: 5px; vertical-align: middle; border-top: 2px solid var(--vurgu); }
 .gun-ad .gun-b::before { border-top: 1.5px dashed var(--soluk); }
+.gun-ad .gun-c::before { border-top-color: var(--metin); }
