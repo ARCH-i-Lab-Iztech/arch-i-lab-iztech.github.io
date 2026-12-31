@@ -3,14 +3,12 @@ ad: "Ayten Değer"
 kademe: yuksek-lisans        # lab-basi | doktora | yuksek-lisans | lisans | mezun
 sira: 1                     # aynı gruptaki sıralama; küçük sayı önce gelir
 
-konular: [konfor] [cfd]   # gunisigi | konfor | enerji | verimlilik | yenileme | surdurulebilir | mikroiklim | kinetik | uretken | aydinlatma | bilissel | insan | akilli | cfd
-yontemler: [optimizasyon] [ogrenme]  # bilisimsel | performans | ogrenme | optimizasyon | vr
-alan_tr: "Rüzgâr, makine öğrenmesi, tasarım optimizasyonu, dış mekân termal konforu
-"
-alan_en: "Wind flow, machine learning, design optimization, outdoor thermal comfort
-"
+konular: [konfor, cfd]   # gunisigi | konfor | enerji | verimlilik | yenileme | surdurulebilir | mikroiklim | kinetik | uretken | aydinlatma | bilissel | insan | akilli | cfd
+yontemler: [optimizasyon, ogrenme]  # bilisimsel | performans | ogrenme | optimizasyon | vr
+alan_tr: "Rüzgâr, makine öğrenmesi, tasarım optimizasyonu, dış mekân termal konforu"
+alan_en: "Wind flow, machine learning, design optimization, outdoor thermal comfort"
 ozet_tr: "Araştırmaları rüzgâr akışı, dış mekânda termal konfor ve makine öğrenmesi tabanlı tasarım optimizasyonu üzerine odaklanmaktadır"
-ozet_en: "Her research focuses on wind flow, outside thermal comfort and machine learning based design optimization"
+ozet_en: "Her research focuses on wind flow, outdoor thermal comfort and machine learning based design optimization"
 
 github: "aytendeger"      # yalnızca kullanıcı adı
 # orcid: ""
