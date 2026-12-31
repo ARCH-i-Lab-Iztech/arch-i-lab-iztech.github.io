@@ -3,20 +3,22 @@ ad: "Ayten Değer"
 kademe: yuksek-lisans        # lab-basi | doktora | yuksek-lisans | lisans | mezun
 sira: 1                     # aynı gruptaki sıralama; küçük sayı önce gelir
 
-konular: [uretken]   # gunisigi | konfor | enerji | verimlilik | yenileme | surdurulebilir | mikroiklim | kinetik | uretken | aydinlatma | bilissel | insan | akilli | cfd
-# yontemler: []   # bilisimsel | performans | ogrenme | optimizasyon | vr
-# alan_tr: ""
-# alan_en: ""
-# ozet_tr: ""
-# ozet_en: ""
+konular: [konfor] [cfd]   # gunisigi | konfor | enerji | verimlilik | yenileme | surdurulebilir | mikroiklim | kinetik | uretken | aydinlatma | bilissel | insan | akilli | cfd
+yontemler: [optimizasyon] [ogrenme]  # bilisimsel | performans | ogrenme | optimizasyon | vr
+alan_tr: "Rüzgâr, makine öğrenmesi, tasarım optimizasyonu, dış mekân termal konforu
+"
+alan_en: "Wind flow, machine learning, design optimization, outdoor thermal comfort
+"
+ozet_tr: "Araştırmaları rüzgâr akışı, dış mekânda termal konfor ve makine öğrenmesi tabanlı tasarım optimizasyonu üzerine odaklanmaktadır"
+ozet_en: "Her research focuses on wind flow, outside thermal comfort and machine learning based design optimization"
 
 github: "aytendeger"      # yalnızca kullanıcı adı
 # orcid: ""
 # scholar: ""
-# researchgate: ""
-# linkedin: ""
+researchgate: "https://www.researchgate.net/profile/Ayten-Deger"
+linkedin: "https://www.linkedin.com/in/aytende%C4%9Fer"
 # web: ""
-# eposta: ""
+eposta: "degerayten1@gmail.com"
 
 # foto: /assets/img/uyeler/ayten-deger.jpg   # fotoğrafı bu klasöre yükleyin; kare ve en az 400px olsun
 
