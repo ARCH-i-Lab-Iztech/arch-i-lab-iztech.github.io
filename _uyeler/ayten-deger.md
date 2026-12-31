@@ -18,7 +18,7 @@ linkedin: "https://www.linkedin.com/in/aytende%C4%9Fer"
 # web: ""
 eposta: "degerayten1@gmail.com"
 
-# foto: /assets/img/uyeler/ayten-deger.jpg   # fotoğrafı bu klasöre yükleyin; kare ve en az 400px olsun
+foto: /assets/img/uyeler/ayten-deger.jpg   # fotoğrafı bu klasöre yükleyin; kare ve en az 400px olsun
 
 # --- Labdaki süre (isteğe bağlı; satırın başındaki "#" işaretini kaldırınca etkinleşir) ---
 # baslangic: 2024           # lab'a katıldığı yıl  → "2024'ten beri"
