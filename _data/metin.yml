@@ -49,7 +49,7 @@ eleman_etiket:  { tr: "Ölçek", en: "Scale" }
 sahne_aciklama: { tr: "Sahne temsilidir: çizim ölçekleri yaklaşıktır; üretilen yerleşimler, güneş değerleri, deprem hareketi ve tahminler tarayıcıda basit kurallarla hesaplanır. Lab'ın yöntemlerini göstermek içindir, gerçek bir analiz değildir.", en: "The scene is illustrative: drawing scales are approximate; generated layouts, solar values, earthquake movement and predictions are computed in your browser with simple rules. It shows the lab's methods; it is not a real analysis." }
 yeniden_uret:   { tr: "Yeniden üret", en: "Regenerate" }
 arastirma_konulari: { tr: "Araştırma konuları", en: "Research topics" }
-onay_notu:      { tr: "Bu sayfada yalnızca Lab Head tarafından onaylanmış çalışmalar yer alır.", en: "Only work approved by the Lab Head appears on this page." }
+onay_notu:      { tr: "Bu sayfada yalnızca Baş Araştırmacı tarafından onaylanmış çalışmalar yer alır.", en: "Only work approved by the Principal Investigator appears on this page." }
 sayfa_bulunamadi: { tr: "Aradığınız sayfa bulunamadı.", en: "We couldn't find that page." }
 ana_sayfaya_don: { tr: "Ana sayfaya dön", en: "Back to the home page" }
 isbirlikcileri_ust: { tr: "İşbirliği", en: "Collaboration" }
