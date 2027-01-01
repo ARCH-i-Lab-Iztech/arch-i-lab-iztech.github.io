@@ -1,5 +1,5 @@
 ---
-ad: "Dr. Berk Ekici"
+ad: "Berk Ekici"
 kademe: lab-basi
 sira: 1
 unvan_tr: Öğretim Üyesi      # örn. "Doç. Dr., İYTE Mimarlık Fakültesi" (boşsa "Lab Head" yazar)
